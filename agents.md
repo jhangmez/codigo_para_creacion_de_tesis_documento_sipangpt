@@ -44,6 +44,7 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.9. Hito 9: Consolidación dinámica del Capítulo 8 (Referencias) con 33 fuentes APA 7ma edición](#89-hito-9-consolidación-dinámica-del-capítulo-8-referencias-con-33-fuentes-apa-7ma-edición)
   - [8.10. Hito 10: Actualización del RESUMEN y ABSTRACT con métricas de la Segunda Tanda](#810-hito-10-actualización-del-resumen-y-abstract-con-métricas-de-la-segunda-tanda)
   - [8.11. Hito 11: Anonimización institucional, neutralización de marcas y definición cultural formal](#811-hito-11-anonimización-institucional-neutralización-de-marcas-y-definición-cultural-formal)
+  - [8.12. Hito 12: Validación integral de auditoría de jurado, Cuarta Tanda de benchmark y calibración de arquitectura híbrida](#812-hito-12-validación-integral-de-auditoría-de-jurado-cuarta-tanda-de-benchmark-y-calibración-de-arquitectura-híbrida)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -837,6 +838,14 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
   > *«Asimismo, cabe precisar que las denominaciones técnicas «SipánGPT» (asignada a la plataforma conversacional) y «Sipán-STAIR» (asignada a la arquitectura de recuperación jerárquica) corresponden a nombres clave de desarrollo asignados en honor y reconocimiento al patrimonio histórico, arqueológico y cultural de la región Lambayeque (asociado al Señor de Sipán y a la cultura Mochica), desvinculando formalmente dicha designación de cualquier entidad educativa privada o marca institucional en particular.»*
 * **Automatización y validación:** Implementación del script multiplataforma `scripts/anonymize_institution.py` y verificación mediante `scripts/audit_style_grammar.py` (confirmando 0 menciones residuales, 0 comas Oxford, 0 em-dashes y 0 citas numéricas).
 * **Flujo Git exclusivo en `feature/V1`:** Todos los cambios y el desarrollo integral del proyecto se concentran y versionan exclusivamente en la rama `feature/V1`.
+
+### 8.12. Hito 12: Validación integral de auditoría de jurado, Cuarta Tanda de benchmark y calibración de arquitectura híbrida
+* **Validación de la Cuarta Tanda Oficial del Benchmark:** Se verificó la suite científica en `codigo_para_evaluar_sipangpt_benchmark`, constatando el desempeño oficial vigente con `gemini-3.8-flash`:
+  - **Sipán-STAIR (RAG):** 99,00% de exactitud fáctica (49 C, 1 P, 0 I) con récord de 0,0% de alucinaciones y latencia media de 45,00 s (justificada por el razonamiento profundo y reranking semántico).
+  - **Gemma-4 Fine-Tuned:** 5,00% de exactitud fáctica (1 C, 3 P, 46 I) en clúster remoto (`ai-desa.sipangpt.com`) con 92,0% de alucinaciones y latencia media de 13,64 s.
+  - **Ventaja Fáctica:** +94,00% a favor de Sipán-STAIR RAG.
+* **Calibración conceptual de Green AI y Edge vs. Cloud:** Se identificó la necesidad de delimitar con precisión la dualidad arquitectónica: el Fine-Tuning cuantizado a 4 bits (`Q4_K_M`) opera en el borde (*Edge Computing*) sobre hardware local (*Apple Silicon M4*) bajo bajo consumo (14,6 W) y privacidad total; mientras que Sipán-STAIR (RAG) es una solución aumentada en la nube que consulta modelos de frontera (`gemini-3.8-flash`) y bases vectoriales para garantizar el 99,00% de fidelidad normativa institucional.
+* **Diagnóstico de observaciones de jurado (Checklist):** Validación de la incorporación obligatoria de las 22 fuentes de antecedentes en el Capítulo 8, remoción de la autocitación de tesistas como fuente externa formal, unificación de la nomenclatura de anexos a formato literal y partición canónica de los 25 antecedentes en 2.1.1 (Nacionales) y 2.1.2 (Internacionales).
 
 ---
 
