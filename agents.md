@@ -855,6 +855,9 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
 * **Reclasificación de Antecedente Nacional (Espinosa-Luna et al., 2023):** Se reubicó el estudio de Espinosa-Luna et al. (2023), ejecutado en la Universidad Nacional de Trujillo (UNT, Perú), dentro del acápite `2.1.1. Antecedentes Nacionales`, estableciendo una distribución balanceada de 10 antecedentes nacionales y 15 antecedentes internacionales.
 * **Resolución de Colisión de Anexos (Creación de Anexo H):** Se detectó que la entrevista diagnóstica aplicada al personal de TI estaba referenciada erróneamente como Anexo G (el cual corresponde formalmente al Cuestionario de Usabilidad SUS). Se creó formalmente el `Anexo H. Guía de entrevista diagnóstica aplicada al personal de operaciones de TI`, actualizando el índice general y las citas en las secciones 1.1 y 1.4 a `(ver Anexo H)`.
 * **Auditoría de Estilo y Gramática Exitosa:** El script `scripts/audit_style_grammar.py` ratificó 0 comas Oxford, 0 em-dashes (`—`) y 0 citas entre corchetes (`[1]`) en ambos documentos.
+* **Calibración Fina de Auditoría Cruzada (PDF vs. COMPILACION_RESULTADOS_MARCO_TEORICO.md):**
+  - **Asgari et al. (2025):** Se ajustó la redacción en la sección `2.2.2.2.b` para reflejar con exactitud literal la evidencia científica: plataforma CREOLA, taxonomía de errores sobre 12 999 oraciones anotadas por especialistas, cuantificación conjunta de la tasa de alucinación (*hallucination rate*, 1,47%) y tasa de omisión (*omission rate*, 3,45%).
+  - **Babar et al. (2025):** Se alineó el nombre de la revista en las referencias al encabezado literal del PDF descargado bajo DOI `10.63125/grqtf978`: *Journal of Sustainable Development and Policy*, 1(1), 65–89.
 
 ---
 
