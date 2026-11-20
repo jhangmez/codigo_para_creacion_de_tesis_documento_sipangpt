@@ -47,6 +47,7 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.12. Hito 12: Validación integral de auditoría de jurado, Cuarta Tanda de benchmark y calibración de arquitectura híbrida](#812-hito-12-validación-integral-de-auditoría-de-jurado-cuarta-tanda-de-benchmark-y-calibración-de-arquitectura-híbrida)
   - [8.13. Hito 13: Subsanación rigurosa de referencias reales desde outputs, eliminación de duplicado Green AI, reclasificación de antecedentes y creación de Anexo H](#813-hito-13-subsanación-rigurosa-de-referencias-reales-desde-outputs-eliminación-de-duplicado-green-ai-reclasificación-de-antecedentes-y-creación-de-anexo-h)
   - [8.14. Hito 14: Corrección de imprecisiones conceptuales, armonización a 7 capítulos, brecha de antecedentes y transcripción depurada de Anexo H](#814-hito-14-corrección-de-imprecisiones-conceptuales-armonización-a-7-capítulos-brecha-de-antecedentes-y-transcripción-depurada-de-anexo-h)
+  - [8.15. Hito 15: Subsanación de erratas en Antecedentes (tilde en Ramírez, pleonasmo) y estandarización de siglas APA 7 en Referencias (LLMs, human-AI)](#815-hito-15-subsanación-de-erratas-en-antecedentes-tilde-en-ramírez-pleonasmo-y-estandarización-de-siglas-apa-7-en-referencias-llms-human-ai)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -873,6 +874,15 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
   - En la sección 2.2.3 se sustituyó la mención prematura de *"fidelidad fáctica del 99,00%"* por *"fidelidad fáctica casi absoluta"*, evitando adelantar resultados del Capítulo 4 en el marco teórico.
   - En el antecedente de Neumann et al. (2025) se corrigió la imposibilidad matemática de `$R^2 = 1,0699$` (donde $R^2$ no puede exceder 1), formalizándolo rigurosamente como coeficiente de regresión `$\beta = 1,0699$` ($p = 0,000$).
 * **Validación Documental (Items 3 y 4):** Se ratificó al 100% contra el texto de la tesis la existencia de las erratas en Antecedentes (falta de tilde en Ramírez y pleonasmo en "muestras muestrales") y de las siglas en minúsculas en Referencias (`llms` y `human-ai`), confirmando su corrección según APA 7.
+
+### 8.15. Hito 15: Subsanación de erratas en Antecedentes (tilde en Ramírez, pleonasmo) y estandarización de siglas APA 7 en Referencias (LLMs, human-AI)
+* **Tilde ortográfica en Ramírez (Sección 2.1.1):** En la página 20 (numerada 8) se corrigió `Carrizales y Ramirez (2019)` a `Carrizales y Ramírez (2019)` alineándose rigurosamente con la lista de referencias del Capítulo 8 y el registro formal del repositorio institucional de la UPC.
+* **Erradicación de pleonasmo en Okonkwo y Ade-Ibijola (Sección 2.1.2):** En la página 31 (numerada 19) se sustituyó la redundancia léxica `muestras muestrales representativas` por la forma canónica `muestras representativas`.
+* **Estandarización de siglas en mayúsculas en Referencias (APA 7):** En los títulos de artículos en inglés (página 59 / numerada 47), se corrigieron las siglas que aparecían en minúsculas para cumplir estrictamente la norma APA 7:
+  - Asgari et al. (2025): `...rates of llms for...` -> `...rates of LLMs for...`.
+  - Babar et al. (2025): `...review of human-ai collaboration...` -> `...review of human-AI collaboration...`.
+  - Chavan et al. (2024): `Faster and lighter llms:` -> `Faster and lighter LLMs:`.
+* **Protocolo de Sincronía Espejo Dual:** Ambas versiones (`TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx` y `TESIS.md`) fueron sincronizadas al 100% mediante scripts quirúrgicos sin alterar estilos ni metadatos, superando la auditoría automática de estilo y gramática (`scripts/audit_style_grammar.py`) con 0 comas Oxford, 0 em-dashes y 0 citas numéricas entre corchetes.
 
 ---
 

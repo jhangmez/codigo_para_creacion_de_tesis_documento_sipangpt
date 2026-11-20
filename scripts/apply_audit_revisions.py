@@ -66,11 +66,11 @@ TEXTO_P228_ANEXO_H = (
 # =========================================================================
 REFERENCIAS_ORIGINALES_VERDADERAS = [
     "Adamopoulou, E., & Moussiades, L. (2020). Chatbots: History, technology, and applications. *Machine Learning with Applications*, 2, Artículo 100006. https://doi.org/10.1016/j.mlwa.2020.100006",
-    "Asgari, E., Montaña-Brown, N., Dubois, M., Khalil, S., Balloch, J., Yeung, J. A., & Pimenta, D. (2025). A framework to assess clinical safety and hallucination rates of llms for medical text summarisation. *npj Digital Medicine*, 8(1), Artículo 274. https://doi.org/10.1038/s41746-025-01670-7",
-    "Babar, Z., Paul, R., Rahman, M. A., & Barua, T. (2025). A systematic review of human-ai collaboration in IT support services: Enhancing user experience and workflow automation. *Journal of Sustainable Development and Policy*, 1(1), 65–89. https://doi.org/10.63125/grqtf978",
+    "Asgari, E., Montaña-Brown, N., Dubois, M., Khalil, S., Balloch, J., Yeung, J. A., & Pimenta, D. (2025). A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation. *npj Digital Medicine*, 8(1), Artículo 274. https://doi.org/10.1038/s41746-025-01670-7",
+    "Babar, Z., Paul, R., Rahman, M. A., & Barua, T. (2025). A systematic review of human-AI collaboration in IT support services: Enhancing user experience and workflow automation. *Journal of Sustainable Development and Policy*, 1(1), 65–89. https://doi.org/10.63125/grqtf978",
     "Banu, A. (2023). The impact of technology integration in educational management and administration. *International Journal for Multidisciplinary Research (IJFMR)*, 5(6), 1–8. https://doi.org/10.36948/ijfmr.2023.v05i06.10858",
     "Brown, A., Roman, M., & Devereux, B. (2025). A systematic literature review of retrieval-augmented generation: Techniques, metrics, and challenges. *Big Data and Cognitive Computing*, 9(12), Artículo 320. https://doi.org/10.3390/bdcc9120320",
-    "Chavan, A., Magazine, R., Kushwaha, S., Debbah, M., & Gupta, D. K. (2024). Faster and lighter llms: A survey on current challenges and way forward. *Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence (IJCAI-24)*, 8345–8354. https://doi.org/10.24963/ijcai.2024/883",
+    "Chavan, A., Magazine, R., Kushwaha, S., Debbah, M., & Gupta, D. K. (2024). Faster and lighter LLMs: A survey on current challenges and way forward. *Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence (IJCAI-24)*, 8345–8354. https://doi.org/10.24963/ijcai.2024/883",
     "Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E. (2024). Large legal fictions: Profiling legal hallucinations in large language models. *Journal of Legal Analysis*, 16(1), 64–93. https://doi.org/10.1093/jla/laae003",
     "Farahani, M., & Johansson, R. (2024). Deciphering the interplay of parametric and non-parametric memory in retrieval-augmented language models. *Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing*, 16966–16977. https://doi.org/10.18653/v1/2024.emnlp-main.943",
     "Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., Dai, Y. Q., Sun, J., Wang, M., & Wang, H. (2023). Retrieval-augmented generation for large language models: A survey. *arXiv preprint arXiv:2312.10997*. https://doi.org/10.48550/arXiv.2312.10997",
@@ -158,7 +158,7 @@ def fix_markdown(md_file: Path):
         internacionales = []
         for p in paras:
             if any(p.startswith(n) for n in [
-                "Espinosa-Luna et al", "Anaya y Rodríguez", "Veliz y Velásquez", "Carrizales y Ramirez",
+                "Espinosa-Luna et al", "Anaya y Rodríguez", "Veliz y Velásquez", "Carrizales y Ramírez", "Carrizales y Ramirez",
                 "Choque (2018)", "Musayón (2023)", "Lopez y Segura", "Quispe (2024)",
                 "De La Cruz y Mere", "Vallejos (2023)"
             ]):
@@ -279,7 +279,7 @@ def fix_docx(docx_file: Path):
                 if pt in ["2.1.1. Antecedentes Nacionales", "2.1.2. Antecedentes Internacionales"]:
                     continue
                 if any(pt.startswith(n) for n in [
-                    "Espinosa-Luna et al", "Anaya y Rodríguez", "Veliz y Velásquez", "Carrizales y Ramirez",
+                    "Espinosa-Luna et al", "Anaya y Rodríguez", "Veliz y Velásquez", "Carrizales y Ramírez", "Carrizales y Ramirez",
                     "Choque (2018)", "Musayón (2023)", "Lopez y Segura", "Quispe (2024)",
                     "De La Cruz y Mere", "Vallejos (2023)"
                 ]):
