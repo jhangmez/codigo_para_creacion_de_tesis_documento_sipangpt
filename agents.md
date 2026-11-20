@@ -50,6 +50,7 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.15. Hito 15: Subsanación de erratas en Antecedentes (tilde en Ramírez, pleonasmo) y estandarización de siglas APA 7 en Referencias (LLMs, human-AI)](#815-hito-15-subsanación-de-erratas-en-antecedentes-tilde-en-ramírez-pleonasmo-y-estandarización-de-siglas-apa-7-en-referencias-llms-human-ai)
   - [8.16. Hito 16: Reincorporación de la Hipótesis en Capítulo 1 y Aclaración de Muestra Documental en Resumen/Abstract frente al Proyecto Aprobado](#816-hito-16-reincorporación-de-la-hipótesis-en-capítulo-1-y-aclaración-de-muestra-documental-en-resumenabstract-frente-al-proyecto-aprobado)
   - [8.17. Hito 17: Concisión de Resumen y Abstract, Supresión de Página en Blanco en Preliminares y Subsanación Oficial de Referencia de Neumann et al. (IEEE Trans. Educ.)](#817-hito-17-concisión-de-resumen-y-abstract-supresión-de-página-en-blanco-en-preliminares-y-subsanación-oficial-de-referencia-de-neumann-et-al-ieee-trans-educ)
+  - [8.18. Hito 18: Cierre Completo del Capítulo 2 (19 Bases Teóricas, 2.3 Operacionalización, Tabla 2) y Adición de 28 Referencias Canónicas en Solo-Inserción](#818-hito-18-cierre-completo-del-capítulo-2-19-bases-teóricas-23-operacionalización-tabla-2-y-adición-de-28-referencias-canónicas-en-solo-inserción)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -912,6 +913,18 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
   - Se validó la cita textual en la Sección 2.1.2 de Antecedentes Internacionales (`Neumann et al., 2025` sobre MoodleBot en RWTH Aachen), manteniendo coherencia al 100% con las normas APA 7ma edición.
 * **Auditoría de Estilo y Gramática Exitosa:**
   - Ejecución de `scripts/audit_style_grammar.py` ratificando 0 comas Oxford, 0 em-dashes y 0 citas numéricas entre corchetes en ambos soportes documentales.
+
+### 8.18. Hito 18: Cierre Completo del Capítulo 2 (19 Bases Teóricas, 2.3 Operacionalización, Tabla 2) y Adición de 28 Referencias Canónicas en Solo-Inserción
+* **Completitud Integral de Bases Teóricas (Sección 2.2):**
+  - Se redactaron la introducción de `2.2` y las 19 subsecciones tecnológicas, evaluativas y de ingeniería de software que permanecían con marcadores de borrador, mediante el script maestro `scripts/apply_cap2_completo.py`.
+  - Se articularon estrictamente las fuentes canónicas recomendadas en la Sección 4 de `COMPILACION_RESULTADOS_MARCO_TEORICO.md` junto con los tres artículos fundacionales clave solicitados (*Wei et al., 2022* para Chain-of-Thought en `2.2.2.4`; *Malkov & Yashunin, 2020* para HNSW en `2.2.4.5`; y *Fawcett, 2006* / *Manning et al., 2008* en `2.2.2.2`), manteniendo anonimización institucional y cero cifras empíricas prematuras del Capítulo 4.
+* **Construcción de 2.3. Operacionalización de Variables y Tabla 2:**
+  - Se redactaron `2.3`, `2.3.1. Definición conceptual` y `2.3.2. Definición operativa` vinculando la estructura bivariable del anteproyecto aprobado con los indicadores e instrumentos realmente ejecutados (Exactitud Fáctica `C/P/I` en 50 casos mediante *Reference-Guided LLM-as-a-Judge*, validación auxiliar *System One* TypeSafe AI Jev, Tasa de Alucinación, Latencia Media en segundos, Escala SUS de Brooke y Encuesta de Satisfacción).
+  - Se insertó la **Tabla 2** en formato APA 7 (OpenXML `6×5`, ancho fijo `15,0 cm`, `<w:tblHeader/>`, `<w:cantSplit/>`, celdas fusionadas en columna 0 sin saltos vacíos) y equivalente Markdown, junto con su nota de fuente y salto limpio `page_break_before = True` hacia `3. DISEÑO METODOLÓGICO`.
+* **Regla de Solo-Inserción en Capítulo 8 (82 Referencias Totales):**
+  - Se preservaron intactas al 100% las 54 referencias ya validadas (verificadas byte a byte en DOCX y `TESIS.md`), insertando alfabéticamente mediante `addprevious` / `addnext` las 28 nuevas referencias canónicas APA 7 con sangría francesa (`1,27 cm`).
+* **Verificación Integral y Auditoría de Estilo:**
+  - Validación directa de 0 marcadores `[Redacción correspondiente a ...]` en todo el Capítulo 2, preservación íntegra de todos los marcadores `_Toc246085141` a `_Toc246085175`, ausencia de sintaxis cruda (`$`, `` ` ``) en Word y resultado `[AUDITORIA EXITOSA]` en `scripts/audit_style_grammar.py` (0 comas Oxford, 0 em-dashes, 0 citas numéricas).
 
 ---
 

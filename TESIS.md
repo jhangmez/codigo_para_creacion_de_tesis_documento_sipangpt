@@ -323,7 +323,7 @@ La síntesis crítica de los antecedentes examinados pone de manifiesto una brec
 
 ## 2.2. Bases teóricas
 
-[Redacción correspondiente a 2.2. Bases teóricas]
+Las bases teóricas que sustentan la presente investigación se articulan en cuatro ejes conceptuales y tecnológicos complementarios que fundamentan la concepción, el entrenamiento, la arquitectura de recuperación y la validación del asistente conversacional para las operaciones de TI de la institución bajo estudio. En primer término, se examinan los fundamentos de la gestión de servicios de tecnologías de la información (ITSM), los canales digitales de autoservicio estudiantil y los modelos de calidad del soporte técnico. En segundo lugar, se desarrollan los principios de la inteligencia artificial, el procesamiento del lenguaje natural, las métricas de evaluación de modelos de lenguaje, la arquitectura Transformer, el ajuste fino eficiente mediante LoRA, la Generación Aumentada por Recuperación jerárquica (Sipán-STAIR) y la evaluación automatizada guiada por referencias. Finalmente, se fundamentan las bases computacionales del entorno de inferencia local en el borde y los estándares de arquitectura, seguridad y despliegue continuo de software web.
 
 ### 2.2.1. Bases teóricas de Operaciones de TI en Educación Superior
 
@@ -339,27 +339,35 @@ Las mesas de ayuda y dependencias de soporte técnico en instituciones universit
 
 #### 2.2.1.3. Canales digitales de autoservicio estudiantil
 
-[Redacción correspondiente a 2.2.1.3. Canales digitales de autoservicio estudiantil]
+La incorporación de canales digitales de autoservicio en instituciones de educación superior responde a la necesidad de trasladar consultas operativas rutinarias desde mostradores presenciales hacia interfaces disponibles de forma ininterrumpida. De acuerdo con la conceptualización clásica de Meuter et al. (2000) sobre tecnologías de autoservicio (*Self-Service Technologies*, SST), estos canales constituyen interfaces tecnológicas que facultan al usuario para producir y resolver un servicio sin interacción directa con el personal de atención. Meuter et al. (2000) demostraron que la satisfacción con las SST se sustenta primordialmente en la inmediatez de la resolución, la conveniencia espacial y la disponibilidad continua durante las 24 horas del día, mientras que la insatisfacción emerge ante fallos tecnológicos del sistema, diseños poco intuitivos o respuestas imprecisas que obligan al usuario a escalar su solicitud por vías tradicionales.
+
+En el contexto universitario contemporáneo, los asistentes conversacionales inteligentes representan una evolución cualitativa frente a portales estáticos de preguntas frecuentes o formularios de tickets unidireccionales. Tal como documentan Adamopoulou y Moussiades (2020) así como Okonkwo y Ade-Ibijola (2021), la adopción de chatbots institucionales permite democratizar el acceso a información académica y procedimental mediante lenguaje natural, reduciendo la sobrecarga administrativa de las mesas de ayuda durante hitos críticos de demanda concurrente. En convergencia con los hallazgos de Babar et al. (2025) sobre colaboración entre humanos e inteligencia artificial en soporte de TI, un canal digital de autoservicio bien diseñado absorbe los requerimientos repetitivos de primer nivel (*Tier-1*) y reserva la capacidad cognitiva del equipo técnico para la atención de incidentes de infraestructura de mayor complejidad.
 
 #### 2.2.1.4. Calidad del servicio de soporte y tiempos de respuesta
 
-[Redacción correspondiente a 2.2.1.4. Calidad del servicio de soporte y tiempos de respuesta]
+La calidad del servicio en las operaciones de soporte tecnológico universitario depende de la correspondencia entre las expectativas de los usuarios finales y el desempeño efectivamente percibido en cada interacción. El modelo SERVQUAL formulado por Parasuraman et al. (1988) establece cinco dimensiones evaluativas transversales para cuantificar la calidad del servicio: fiabilidad (capacidad de ejecutar el servicio prometido de forma precisa y confiable), capacidad de respuesta (disposición para ayudar a los usuarios y proveer un servicio pronto), seguridad (conocimiento y veracidad transmitida), empatía y elementos tangibles. En los servicios de soporte de TI institucional, la fiabilidad de la información normativa y la capacidad de respuesta oportuna constituyen determinantes directos de la confianza comunitaria.
+
+Desde la perspectiva operativa de la gestión de servicios, el marco ITIL 4 (AXELOS, 2019) define indicadores temporales críticos para monitorear la eficiencia de la mesa de ayuda, destacando el Tiempo de Primera Respuesta (*First Response Time*, FRT), entendido como el intervalo transcurrido desde el registro de la consulta hasta la recepción de una orientación inicial útil, así como el Tiempo Medio de Resolución (*Mean Time to Resolve*, MTTR), que mide el tiempo total hasta el cierre efectivo del requerimiento. Como demostraron empíricamente Noguchi et al. (2016), la variabilidad e indeterminación en la longitud del tiempo de espera degradan significativamente la satisfacción global del usuario respecto a la operación completa del servicio. Por consiguiente, Serrano et al. (2021) destacan que la automatización estandarizada del primer contacto mediante sistemas conversacionales reduce drásticamente el FRT y homogeniza la calidad asistencial en organizaciones educativas.
 
 ### 2.2.2. Bases teóricas de Inteligencia Artificial y Procesamiento de Lenguaje Natural
 
-[Redacción correspondiente a 2.2.2. Bases teóricas de Inteligencia Artificial y Procesamiento de Lenguaje Natural]
+El Procesamiento de Lenguaje Natural (PLN) comprende el conjunto de teorías computacionales, representaciones matemáticas y algoritmos orientados a capacitar a los sistemas informáticos para analizar, interpretar y generar lenguaje humano con coherencia contextual y semántica (Jurafsky & Martin, 2025). Históricamente, la disciplina transitó desde sistemas simbólicos basados en reglas gramaticales y gramáticas formales hacia modelos estadísticos probabilísticos y posteriormente hacia representaciones vectoriales distribuidas entrenadas sobre grandes corpus textuales. Con la irrupción del aprendizaje profundo (*Deep Learning*), descrito formalmente por Goodfellow et al. (2016), las arquitecturas secuenciales basadas en redes neuronales recurrentes (RNN y LSTM) permitieron modelar dependencias temporales, aunque exhibieron severas limitaciones de paralelización y pérdida de contexto en secuencias extensas. La formulación de la arquitectura Transformer basada íntegramente en mecanismos de autoatención (Vaswani et al., 2017) superó estos cuellos de botella computacionales y consolidó el paradigma actual de la inteligencia artificial generativa conversacional (Jurafsky & Martin, 2025).
 
 #### 2.2.2.1. Inteligencia Artificial y Machine Learning
 
-[Redacción correspondiente a 2.2.2.1. Inteligencia Artificial y Machine Learning]
+Dentro de la taxonomía de la inteligencia artificial, el aprendizaje automático (*Machine Learning*) agrupa los métodos computacionales capaces de extraer patrones regulares a partir de datos empíricos sin requerir programación explícita para cada regla de decisión (Goodfellow et al., 2016). En el aprendizaje automático clásico, tanto bajo esquemas supervisados como no supervisados, el desempeño del modelo depende estrechamente de la calidad de las representaciones o características diseñadas manualmente por especialistas del dominio. Esta dependencia motivó la consolidación del aprendizaje profundo, el cual resuelve la extracción de atributos mediante jerarquías multicapa de representaciones no lineales en las que conceptos complejos se construyen progresivamente a partir de representaciones más simples (Goodfellow et al., 2016).
+
+En las tareas de lenguaje natural, la transición hacia el modelado generativo autorregresivo permitió entrenar modelos neuronales que estiman la distribución de probabilidad condicional del siguiente token dado todo el contexto precedente (Jurafsky & Martin, 2025). A diferencia de los clasificadores discriminativos convencionales restringidos a categorías discretas predefinidas, los modelos generativos preentrenados a gran escala adquieren capacidad para seguir instrucciones complejas, mantener coherencia en diálogos multiturno y adaptar su estilo discursivo mediante técnicas de ajuste fino supervisado o integración con sistemas de recuperación documental externa.
 
 #### 2.2.2.2. Métricas de Evaluación de Modelos de Lenguaje
 
-[Redacción correspondiente a 2.2.2.2. Métricas de Evaluación de Modelos de Lenguaje]
+La validación científica de asistentes conversacionales basados en modelos de lenguaje de gran escala aplicados a dominios normativos cerrados exige un enfoque de evaluación multidimensional que trascienda las métricas de superposición léxica superficial como BLEU o ROUGE (Zheng et al., 2023). En entornos de soporte técnico universitario, una respuesta puede compartir alta similitud terminológica con la normativa institucional y aun así invertir una condición reglamentaria crítica. En consecuencia, resulta indispensable articular tres familias complementarias de métricas: indicadores categóricos de exactitud fáctica sustentados en matrices de confusión y rúbricas guiadas por referencia (Fawcett, 2006; Zheng et al., 2023), métricas de seguridad generativa orientadas a cuantificar tasas de alucinación y omisión (Dahl et al., 2024; Asgari et al., 2025) y métricas formales de recuperación de información para auditar la pertinencia del contexto recuperado (Manning et al., 2008).
 
 ##### a. Matriz de confusión y Exactitud Fáctica (C / P / I)
 
-[Redacción correspondiente a a. Matriz de confusión y Exactitud Fáctica (C / P / I)]
+La matriz de confusión constituye la estructura analítica fundamental para evaluar el desempeño de modelos clasificadores mediante el contraste cruzado entre las etiquetas predichas y las clases reales de referencia, desglosando verdaderos positivos, falsos positivos, verdaderos negativos y falsos negativos para derivar métricas de exactitud, sensibilidad y precisión (Fawcett, 2006). Al trasladar este rigor evaluativo a la auditoría de respuestas abiertas en lenguaje natural mediante el protocolo *Reference-Guided LLM-as-a-Judge* formulado por Zheng et al. (2023), el veredicto respecto a la respuesta canónica certificada (*ground truth*) se discretiza en una rúbrica categórica ordinal de tres niveles mutuamente excluyentes: Correcta (`C`, equivalente a `1,0` punto), cuando la respuesta entrega el dato fáctico exacto y suficiencia operativa completa conforme a la fuente oficial con citas verificadas; Parcial (`P`, equivalente a `0,5` puntos), cuando ofrece orientación coherente pero omite un paso secundario sin incurrir en falsedad grave; e Incorrecta (`I`, equivalente a `0,0` puntos), cuando genera una alucinación fáctica, contradice la normativa vigente o emite una evasiva inoperante.
+
+A partir de esta escala ponderada sobre un banco de pruebas estructurado de $N = 50$ casos representativos, la exactitud fáctica global porcentual del sistema se calcula formalmente como: Exactitud Fáctica Global (%) = (Σ Puntos Obtenidos / (N × 1,0)) × 100. Esta formulación permite discriminar con rigor cuantitativo la suficiencia operativa real de arquitecturas generativas puras frente a sistemas asistidos por recuperación documental jerárquica, registrando en una matriz comparativa paralela tanto el acierto fáctico como la severidad de las desviaciones normativas.
 
 ##### b. Métricas de Generación y Tasa de Alucinación
 
@@ -367,7 +375,9 @@ En los sistemas conversacionales y modelos de lenguaje de gran escala aplicados 
 
 ##### c. Métricas de Recuperación de Información (Recall@K y Precisión)
 
-[Redacción correspondiente a c. Métricas de Recuperación de Información (Recall@K y Precisión)]
+En los sistemas de Generación Aumentada por Recuperación, la calidad final de la respuesta generada está condicionada directamente por la eficacia de la etapa previa de búsqueda documental. Siguiendo las formulaciones matemáticas canónicas de Manning et al. (2008), la métrica *Precision@K* cuantifica la proporción de fragmentos o documentos recuperados dentro de las primeras $K$ posiciones que resultan efectivamente relevantes para la consulta formulada, evaluando la pureza del conjunto contextual entregado al modelo generador. Complementariamente, *Recall@K* mide la fracción del total de documentos relevantes existentes en el corpus que logran ser capturados dentro de los primeros $K$ resultados devueltos, constituyendo un indicador crítico para garantizar que ningún artículo o requisito reglamentario indispensable quede excluido de la ventana de contexto.
+
+Adicionalmente, Manning et al. (2008) formalizan métricas sensibles al ordenamiento jerárquico de los resultados, entre las que destacan el Rango Recíproco Medio (*Mean Reciprocal Rank*, MRR), que promedia el inverso de la posición en que aparece el primer documento pertinente, así como la Ganancia Acumulada Descontada Normalizada (*nDCG@K*), que asigna mayor peso a los pasajes altamente relevantes ubicados en las posiciones iniciales mediante un descuento logarítmico posicional. Como señalan Gao et al. (2023), Sarthi et al. (2024) y Kumar et al. (2026), el seguimiento conjunto de *Recall@K*, *Precision@K* y *nDCG@K* resulta determinante para validar estrategias de poda de árbol de contenidos y reordenamiento semántico (*reranking*) en arquitecturas RAG avanzadas como Sipán-STAIR.
 
 #### 2.2.2.3. Arquitectura Transformer y Mecanismo de Autoatención
 
@@ -375,7 +385,9 @@ La arquitectura Transformer, introducida por Vaswani et al. (2017), revolucionó
 
 #### 2.2.2.4. Modelos de Lenguaje de Gran Escala (LLMs) y Modo de Razonamiento
 
-[Redacción correspondiente a 2.2.2.4. Modelos de Lenguaje de Gran Escala (LLMs) y Modo de Razonamiento]
+Los Modelos de Lenguaje de Gran Escala (LLMs) son arquitecturas neuronales basadas en decodificadores Transformer preentrenadas sobre corpus masivos de texto mediante aprendizaje autosupervisado para adquirir amplias capacidades de comprensión semántica, seguimiento de instrucciones y síntesis discursiva (Vaswani et al., 2017; Jurafsky & Martin, 2025). Paralelamente a los modelos propietarios de gran escala alojados en la nube, han emergido familias de modelos abiertos ligeros y compactos derivadas de investigación de frontera, como la familia Gemma (Gemma Team, 2024), cuya eficiencia paramétrica viabiliza la adaptación y el despliegue en hardware de cómputo local o servidores dedicados manteniendo sólidos estándares de coherencia lingüística.
+
+Sin embargo, los modelos autorregresivos estándar tienden a cometer errores lógicos cuando emiten respuestas inmediatas ante consultas procedimentales con múltiples restricciones condicionales. Para superar esta limitación, Wei et al. (2022) demostraron que la elicitación de cadenas de pensamiento (*Chain-of-Thought*) descompone un problema complejo en pasos intermedios explícitos de inferencia antes de formular la conclusión final, elevando sustancialmente la precisión en tareas de razonamiento aritmético, simbólico y lógico. En los LLMs modernos con modo de razonamiento integrado (*thinking process*) y en modelos aumentados con herramientas externas (Mialon et al., 2023), esta capacidad deliberativa permite contrastar los fragmentos normativos recuperados, verificar condiciones de elegibilidad reglamentaria y suprimir contradicciones antes de emitir la respuesta al usuario.
 
 #### 2.2.2.5. Ajuste Fino Eficiente (PEFT) mediante LoRA y Cuantización GGUF
 
@@ -399,63 +411,95 @@ La proliferación de modelos de inteligencia artificial y su creciente demanda d
 
 #### 2.2.3.1. Unidad de cómputo local: Apple Silicon M4 y Memoria Unificada
 
-[Redacción correspondiente a 2.2.3.1. Unidad de cómputo local: Apple Silicon M4 y Memoria Unificada]
+La ejecución local de flujos de ajuste fino supervisado e inferencia cuantizada de modelos de lenguaje demanda un ancho de banda de memoria elevado y baja latencia de transferencia entre unidades de procesamiento. La arquitectura de memoria unificada (*Unified Memory Architecture*, UMA) implementada en los procesadores Apple Silicon sobre arquitectura ARM64 integra la unidad central de procesamiento (CPU), la unidad de procesamiento gráfico (GPU) y el motor neuronal en un único espacio físico de direccionamiento de alta velocidad, eliminando la necesidad de duplicar tensores entre memoria principal y memoria de video a través del bus PCIe. A través del marco de trabajo *Metal Performance Shaders* (MPS), Apple Inc. (2024) provee primitivas de cómputo altamente optimizadas para multiplicar matrices densas y cuantizadas directamente sobre los núcleos gráficos unificados.
+
+Desde el enfoque de computación en el borde (*Edge Intelligence*) fundamentado por Zhou et al. (2019) y Wang et al. (2025), esta convergencia entre memoria unificada y aceleración local por hardware habilita un entrenamiento e inferencia autosuficientes con preservación estricta de la privacidad documental institucional. Asimismo, en coherencia con los principios de *Green AI* expuestos por Schwartz et al. (2020), el aprovechamiento de unidades de borde de bajo requerimiento energético reduce sustancialmente el costo computacional y la huella de carbono asociada al entrenamiento de modelos adaptados frente a clústeres convencionales de tarjetas gráficas discretas.
 
 #### 2.2.3.2. Motor de inferencia local: Ollama y Llama.cpp
 
-[Redacción correspondiente a 2.2.3.2. Motor de inferencia local: Ollama y Llama.cpp]
+El despliegue eficiente de modelos de lenguaje en infraestructura local o servidores institucionales dedicados requiere motores de ejecución ligeros libres de dependencias pesadas de entornos de entrenamiento. El proyecto de código abierto `llama.cpp`, desarrollado por Gerganov (2024), proporciona un motor de inferencia escrito en C y C++ optimizado para conjuntos de instrucciones vectoriales de procesador y aceleración por GPU mediante Metal y CUDA. Su contribución arquitectónica central radica en la especificación binaria GGUF (*GPT-Generated Unified Format*), la cual encapsula en un único archivo autocontenido los tensores cuantizados del modelo (como el esquema de 4 bits `Q4_K_M`), los hiperparámetros arquitectónicos y el vocabulario del tokenizador, habilitando carga rápida mediante mapeo directo en memoria (*mmap*) y reducción significativa del consumo de RAM (Chavan et al., 2024).
+
+Sobre esta base de bajo nivel, Ollama (2024) estructura una capa de orquestación, empaquetado declarativo (*Modelfile*) y servicio de interfaz REST y línea de comandos que estandariza la gestión del ciclo de vida de modelos abiertos como la familia Gemma (Gemma Team, 2024). Al encapsular el ajuste de la plantilla del sistema, la ventana de contexto y los parámetros de muestreo en puntos de acceso HTTP reproducibles, Ollama facilita tanto las pruebas locales controladas como el desacoplamiento de la inferencia del modelo adaptado hacia servidores remotos dedicados para su contrastación empírica frente a arquitecturas RAG.
 
 #### 2.2.3.3. Plataforma de Fine-Tuning: Unsloth
 
-[Redacción correspondiente a 2.2.3.3. Plataforma de Fine-Tuning: Unsloth]
+El ajuste fino supervisado de modelos fundacionales mediante Adaptación de Bajo Rango (LoRA, Hu et al., 2021) y su variante cuantizada de 4 bits QLoRA (Dettmers et al., 2023) reduce drásticamente el número de parámetros entrenables al congelar los pesos preentrenados e inyectar matrices adaptadoras compactas. No obstante, las implementaciones estándar de retropropagación en marcos de alto nivel incurren frecuentemente en sobrecargas de asignación de memoria y transferencias intermedias durante el cálculo del gradiente. Para optimizar este proceso, Unsloth AI (2024) reimplementó manualmente las derivadas analíticas de retropropagación y fusionó operaciones matemáticas críticas (como la normalización RMSNorm, las incrustaciones rotatorias RoPE y las proyecciones de atención y capas *feed-forward* MLP) en núcleos (*kernels*) personalizados escritos en Triton y CUDA.
+
+Esta ingeniería de bajo nivel acelera el entrenamiento y minimiza el consumo pico de memoria manteniendo exactitud numérica sin aproximaciones degradantes respecto al estándar QLoRA de Dettmers et al. (2023). Adicionalmente, Unsloth AI (2024) ofrece compatibilidad nativa con formatos conversacionales estructurados como ShareGPT para entrenamiento monoturno y multiturno, así como exportación directa del modelo adaptado y fusionado hacia el formato binario GGUF cuantizado, integrando de manera continua la fase experimental de adaptación con el entorno de inferencia basado en `llama.cpp` y Ollama.
 
 ### 2.2.4. Bases teóricas de desarrollo de software
 
-[Redacción correspondiente a 2.2.4. Bases teóricas de desarrollo de software]
+La construcción de una plataforma web conversacional institucional capaz de articular recuperación jerárquica de documentos, transmisión reactiva de respuestas y gestión segura de usuarios exige cimentarse en principios formales de ingeniería de software. De acuerdo con el estándar internacional ISO/IEC 25010:2023 (International Organization for Standardization [ISO], 2023), la calidad de un producto de software se define a través de características medibles entre las que destacan la adecuación funcional, la eficiencia de desempeño, la compatibilidad, la capacidad de interacción, la fiabilidad, la seguridad y la mantenibilidad. Para satisfacer estos atributos sin generar acoplamiento rígido con proveedores específicos de modelos de lenguaje o bases de datos, la ingeniería del sistema adopta arquitecturas modulares limpias con clara separación de responsabilidades (Martin, 2017), garantizando que las reglas del dominio institucional permanezcan aisladas y verificables a lo largo de la evolución tecnológica del proyecto.
 
 #### 2.2.4.1. Arquitectura de Software y Clean Architecture
 
-[Redacción correspondiente a 2.2.4.1. Arquitectura de Software y Clean Architecture]
+El patrón arquitectónico *Clean Architecture*, sistematizado por Martin (2017), propone organizar los sistemas de software complejos en capas concéntricas gobernadas por la Regla de Dependencia, según la cual todas las dependencias del código fuente deben apuntar exclusivamente hacia el interior, desde los detalles técnicos periféricos hacia las políticas y reglas de negocio centrales. En el núcleo residen las entidades y los casos de uso aplicacionales, rodeados por una capa de adaptadores de interfaz que traduce los formatos de datos entre el dominio interno y las capas externas de marcos web, motores de inferencia y sistemas de almacenamiento (Martin, 2017).
+
+Apoyado en los principios de diseño SOLID (especialmente el Principio de Responsabilidad Única y el Principio de Inversión de Dependencias), este enfoque desacopla la lógica de enrutamiento jerárquico y auditoría normativa de Sipán-STAIR respecto a las implementaciones concretas de almacenamiento vectorial o consumo de APIs generativas. En plena concordancia con las subcaracterísticas de modularidad, analizabilidad y capacidad de modificación del estándar ISO/IEC 25010:2023 (ISO, 2023), la separación de incumbencias permite sustituir modelos fundacionales, incorporar nuevos instrumentos de evaluación o escalar módulos académicos sin comprometer la integridad operativa del sistema.
 
 #### 2.2.4.2. API REST y Protocolo SSE (Server-Sent Events)
 
-[Redacción correspondiente a 2.2.4.2. API REST y Protocolo SSE (Server-Sent Events)]
+La comunicación desacoplada entre la interfaz de usuario del navegador y la lógica de recuperación y generación en el servidor se fundamenta en el estilo arquitectónico *Representational State Transfer* (REST), formalizado por Fielding (2000). REST restringe la arquitectura distribuida mediante principios como la interfaz uniforme sobre HTTP, la identificación inequívoca de recursos, la interacción sin estado (*stateless*) entre peticiones y la separación estricta cliente-servidor, propiedades que favorecen la escalabilidad, la visibilidad de trazas y la interoperabilidad de servicios web modernos.
+
+No obstante, la naturaleza secuencial de generación de texto de los modelos de lenguaje requiere entregar los tokens progresivamente al usuario a medida que se producen para evitar esperas opacas hasta el término completo de la inferencia. Para resolver este flujo unidireccional en tiempo real, el sistema emplea el protocolo estándar *Server-Sent Events* (SSE), especificado por la recomendación W3C de Hickson (2015), el cual establece un canal persistente sobre HTTP estándar mediante el tipo de contenido `text/event-stream`. A diferencia de *WebSockets*, diseñados para comunicación bidireccional de estado complejo con mayor sobrecarga de infraestructura en entornos serverless, SSE opera de forma nativa sobre HTTP/1.1 y HTTP/2, ofrece reconexión automática integrada y reduce la latencia percibida de primera respuesta en aplicaciones conversacionales.
 
 #### 2.2.4.3. Control de Acceso Basado en Roles (RBAC)
 
-[Redacción correspondiente a 2.2.4.3. Control de Acceso Basado en Roles (RBAC)]
+Dado que una plataforma institucional de soporte asistencial administra documentación normativa vigente, registros de conversaciones estudiantiles, métricas de auditoría y paneles de ingestión documental, resulta crítico gobernar estrictamente los permisos operativos dentro de la aplicación. El estándar ANSI/INCITS 359-2012 (InterNational Committee for Information Technology Standards [INCITS], 2012) formaliza el modelo de Control de Acceso Basado en Roles (*Role-Based Access Control*, RBAC), mediante el cual las autorizaciones no se asignan individualmente a cada cuenta sino a roles funcionales definidos dentro de la organización, simplificando la administración de seguridad y garantizando el principio de mínimo privilegio.
+
+La aplicación rigurosa de políticas RBAC segregadas en servidor para perfiles diferenciados (usuarios finales consultantes, administradores del repositorio documental y agentes automatizados de evaluación) mitiga de manera directa la vulnerabilidad crítica *A01:2021 – Broken Access Control*, clasificada en la primera posición de riesgo por OWASP Foundation (2021). De este modo, cada ruta de la API REST y cada acción de mutación documental verifica la identidad autenticada y la autorización explícita del rol antes de ejecutar consultas sobre los repositorios institucionales.
 
 #### 2.2.4.4. Next.js y React
 
-[Redacción correspondiente a 2.2.4.4. Next.js y React]
+La capa de presentación e interfaz web interactiva del asistente conversacional se sustenta en React 19 (Meta Platforms, 2024) integrado sobre el marco de aplicación completo *Next.js App Router* (Vercel, 2024). React 19 consolida un modelo declarativo de componentes reutilizables enriquecido con soporte nativo para acciones asíncronas, estados optimistas y renderizado progresivo mediante límites *Suspense*, optimizando la fluidez visual de hilos conversacionales extensos, citas desplegables y tablas administrativas en el navegador.
+
+Por su parte, la arquitectura híbrida de Next.js App Router (Vercel, 2024) introduce *React Server Components* (RSC) y *Route Handlers* ejecutados íntegramente en el servidor, permitiendo separar el código de interfaz interactiva en el cliente respecto al acceso privilegiado a la base de datos y a las credenciales de modelos generativos. Esta división arquitectónica reduce el volumen de JavaScript enviado al navegador, habilita *Streaming SSR* para carga inicial veloz y centraliza los puntos de enlace `/api/chat` con soporte directo para transmisión de eventos SSE.
 
 #### 2.2.4.5. PostgreSQL y Extensión pgvector
 
-[Redacción correspondiente a 2.2.4.5. PostgreSQL y Extensión pgvector]
+La persistencia transaccional y la indexación vectorial del sistema se unifican sobre PostgreSQL 16 (PostgreSQL Global Development Group, 2024), sistema gestor de bases de datos objeto-relacional de código abierto reconocido por su cumplimiento estricto de propiedades ACID (atomicidad, consistencia, aislamiento y durabilidad), integridad referencial y extensibilidad arquitectónica. Al integrar la extensión `pgvector` desarrollada por Kane (2024), PostgreSQL incorpora tipos de datos vectoriales nativos y operadores algebraicos de similitud (producto interno, distancia euclidiana L2 y distancia de coseno) dentro del mismo motor donde residen los metadatos del árbol de contenidos institucional (ToC), historiales conversacionales y usuarios, evitando la complejidad operativa de sincronizar bases vectoriales externas independientes.
+
+Para escalar la recuperación semántica con baja latencia sin degradar la precisión ante miles de fragmentos normativos, `pgvector` (Kane, 2024) implementa búsqueda aproximada de vecinos más cercanos (ANN) mediante dos estrategias de indexación, destacando los grafos jerárquicos navegables de mundo pequeño (*Hierarchical Navigable Small World*, HNSW), formulados por Malkov y Yashunin (2020). El algoritmo HNSW construye una estructura multicapa de grafos de proximidad que permite navegar desde saltos de largo alcance en capas superiores hasta vecindarios locales finos en la capa base con complejidad logarítmica, logrando un compromiso óptimo entre *Recall* de recuperación y tiempo de respuesta en la arquitectura Sipán-STAIR.
 
 #### 2.2.4.6. Prisma ORM
 
-[Redacción correspondiente a 2.2.4.6. Prisma ORM]
+La comunicación estructurada entre la aplicación backend en TypeScript y el motor relacional PostgreSQL se gestiona mediante Prisma ORM (Prisma Data, 2024), un mapeador objeto-relacional de nueva generación centrado en seguridad de tipos estática (*type-safety*). A partir de un archivo de esquema declarativo único que describe modelos, relaciones e índices institucionales, Prisma genera automáticamente un cliente de consultas fuertemente tipado que valida en tiempo de compilación la estructura de cada lectura y escritura, previniendo errores silenciosos de discrepancia entre tipos de dominio y columnas de base de datos.
+
+Adicionalmente, Prisma ORM (Prisma Data, 2024) incorpora un sistema determinístico de migraciones versionadas que garantiza la reproducibilidad exacta del esquema entre entornos de desarrollo, pruebas y producción, junto con un motor de consultas compilado en Rust y gestión eficiente de agrupamiento de conexiones (*connection pooling*). En sistemas *serverless* donde coexisten invocaciones concurrentes de consultas vectoriales y auditorías de diálogos, el manejo tipado de transacciones y la compatibilidad con consultas nativas parametrizadas para operadores de `pgvector` fortalecen la mantenibilidad y seguridad ante inyección SQL.
 
 #### 2.2.4.7. Integración y Despliegue Continuos (CI/CD con Vercel y Neon)
 
-[Redacción correspondiente a 2.2.4.7. Integración y Despliegue Continuos (CI/CD con Vercel y Neon)]
+La entrega continua de una plataforma conversacional académica requiere flujos automatizados que aseguren la trazabilidad entre cada revisión de código fuente y su puesta en producción sin interrupciones del servicio. La infraestructura de despliegue basada en Vercel (2024) automatiza la compilación, ejecución de validaciones de tipos y publicación inmutable sobre su red distribuida (*Vercel Edge Network*), generando entornos de vista previa aislados por cada rama de desarrollo para validar funcionalmente nuevas versiones del pipeline RAG antes de su promoción a producción.
+
+De manera complementaria, la capa de persistencia en la nube se apoya en Neon (2024), una arquitectura PostgreSQL *serverless* diseñada bajo la separación explícita entre unidades de cómputo sin estado y un almacenamiento distribuido basado en páginas de registro (*copy-on-write*). Esta arquitectura posibilita el escalamiento elástico automático de cómputo según la demanda académica, la activación instantánea y la ramificación lógica de bases de datos (*database branching*) sincronizada con las ramas de código en Git, consolidando un ecosistema CI/CD integral, costo-eficiente y de alta disponibilidad para el asistente institucional.
 
 ## 2.3. Operacionalización de variables
 
-[Redacción correspondiente a 2.3. Operacionalización de variables]
+La presente investigación se articula en torno a un esquema bivariable de relación causal-explicativa, conformado por una variable independiente ($X$: *Chatbot basado en Transformers*) y una variable dependiente ($Y$: *Eficiencia y calidad de la atención en operaciones de TI*). Tomando como punto de partida la matriz preliminar declarada en el proyecto de investigación aprobado, se actualizaron y precisaron sus dimensiones, indicadores e instrumentos para corresponder fielmente con la arquitectura experimental ejecutada y las mediciones empíricas reales del sistema: evaluación objetiva de Exactitud Fáctica (`C` / `P` / `I`), Tasa de Alucinación y Latencia Media en segundos sobre un banco de pruebas de 50 casos, complementada con evaluación de usabilidad en la escala SUS y satisfacción del usuario final.
 
 ### 2.3.1. Definición conceptual
 
-[Redacción correspondiente a 2.3.1. Definición conceptual]
+**Variable Independiente ($X$): Chatbot basado en Transformers.** Se define conceptualmente como un sistema de diálogo inteligente sustentado en arquitecturas neuronales de autoatención Transformer (Vaswani et al., 2017; Adamopoulou & Moussiades, 2020), diseñado para interpretar consultas en lenguaje natural y generar respuestas técnicas fundamentadas en conocimiento institucional oficial mediante estrategias de adaptación paramétrica por ajuste fino eficiente o Generación Aumentada por Recuperación documental (Lewis et al., 2020).
+
+**Variable Dependiente ($Y$): Eficiencia y calidad de la atención en operaciones de TI.** Se define conceptualmente como la capacidad organizacional y técnica de los servicios asistenciales de tecnologías de la información para resolver consultas, requerimientos e incidencias estudiantiles o administrativas de manera oportuna, fácticamente exacta, verificable y satisfactoria, en alineación con prácticas estructuradas de gestión de servicios de TI (AXELOS, 2019; Serrano et al., 2021) y dimensiones de calidad percibida del servicio (Parasuraman et al., 1988).
 
 ### 2.3.2. Definición operativa
 
-[Redacción correspondiente a 2.3.2. Definición operativa]
+La variable independiente ($X$) se operacionaliza mediante dos dimensiones observables: en primer lugar, la *Funcionalidad y desempeño técnico del chatbot*, evaluada sobre un banco ciego de 50 consultas representativas (70% monoturno y 30% multiturno distribuidas en cinco módulos operativos de TI) mediante el protocolo *Reference-Guided LLM-as-a-Judge* (Zheng et al., 2023) y validación experimental auxiliar *System One* (TypeSafe AI Jev), cuantificando la Exactitud Fáctica Global (`C = 1,0`, `P = 0,5`, `I = 0,0`), la Tasa de Alucinación (% de veredictos `I`) y la Latencia Media de respuesta en segundos; y en segundo lugar, la *Arquitectura e integración tecnológica*, verificada a través de la cobertura documental estructurada en árbol ToC (*Sipán-STAIR*) sobre los 13 manuales y reglamentos vigentes, la operatividad comparada entre el modelo adaptado con LoRA cuantizado a GGUF y el pipeline RAG modular sobre PostgreSQL con `pgvector`, así como la validación automatizada de API REST, flujo SSE y control de acceso RBAC.
+
+La variable dependiente ($Y$) se operacionaliza mediante tres dimensiones alineadas con los instrumentos efectivamente ejecutados en el estudio: (i) *Eficiencia operativa en el soporte*, medida por la reducción del tiempo de atención de primer contacto (FRT y latencia media en segundos frente al rango diagnóstico histórico de 5 minutos a 72 horas registrado en el Anexo H) junto con la disponibilidad continua 24/7 del canal digital; (ii) *Calidad y fidelidad de la atención asistencial*, medida por la tasa de resolución correcta en primer contacto con citación normativa verificable (Anexo F) y control efectivo de desinformación procedimental; y (iii) *Usabilidad y satisfacción del usuario final*, medida directamente en usuarios reales mediante la Escala de Usabilidad del Sistema (SUS, puntaje de 0 a 100; Brooke, 1996; Anexo G) y la encuesta de satisfacción del usuario final (Winkler et al., 2020).
 
 ### Tabla 2: Operacionalización de variables del proyecto
 
-[Redacción correspondiente a Tabla 2: Operacionalización de variables del proyecto]
+| Variable | Dimensiones | Indicadores | Escala / Unidad | Instrumentos |
+| :--- | :--- | :--- | :--- | :--- |
+| **Variable Independiente ($X$):** Chatbot basado en Transformers | Funcionalidad y desempeño técnico del chatbot | Exactitud Fáctica Global por rúbrica categórica (Correcta C = 1,0; Parcial P = 0,5; Incorrecta I = 0,0); Tasa de Alucinación fáctica (% de veredictos I); Latencia media de respuesta por consulta (s); Capacidad de manejo de diálogos monoturno (70%) y multiturno (30%) en cinco módulos de TI | Porcentaje (0% a 100%); Segundos (s) y milisegundos (ms); Conteo de casos y módulos (Razón) | Suite de evaluación Reference-Guided LLM-as-a-Judge (Zheng et al., 2023) sobre banco de pruebas de 50 casos; Validación auxiliar System One (TypeSafe AI Jev); Registros cronometrados (logs) de inferencia |
+| **Variable Independiente ($X$):** Chatbot basado en Transformers | Arquitectura e integración tecnológica | Cobertura documental estructurada en árbol ToC (Sipán-STAIR); Operatividad comparada entre ajuste fino LoRA cuantizado (GGUF Q4_K_M) y RAG modular (PostgreSQL + pgvector); Integración web vía API REST, flujo SSE y control RBAC | Conteo de documentos (13) y módulos (5); Verificación binaria de pruebas automatizadas (Nominal) | Matriz de cobertura documental institucional; Pruebas unitarias y de integración automatizadas; Ficha técnica de arquitectura |
+| **Variable Dependiente ($Y$):** Eficiencia y calidad de la atención en operaciones de TI | Eficiencia operativa en el soporte | Tiempo promedio de respuesta en consultas de primer contacto (FRT / latencia media) frente a canales tradicionales (5 min a 72 h); Disponibilidad continua del canal de autoservicio (24/7) | Segundos (s) y horas (h) (Razón); Porcentaje de disponibilidad (%) | Registros cronometrados del benchmark de 50 casos; Guía de entrevista diagnóstica al personal de operaciones de TI (Anexo H) |
+| **Variable Dependiente ($Y$):** Eficiencia y calidad de la atención en operaciones de TI | Calidad y fidelidad de la atención asistencial | Tasa de resolución fáctica correcta en primer contacto (etiqueta C con citación normativa); Reducción de respuestas erróneas o desinformación procedimental | Porcentaje (0% a 100%) (Razón); Escala categórica ordinal (C / P / I) | Matriz comparativa de evaluación Reference-Guided LLM-as-a-Judge (Anexo F); Contraste con manuales y reglamentos institucionales vigentes |
+| **Variable Dependiente ($Y$):** Eficiencia y calidad de la atención en operaciones de TI | Usabilidad y satisfacción del usuario final | Puntuación de usabilidad percibida en la Escala de Usabilidad del Sistema (SUS); Nivel global de satisfacción del usuario final con la atención automatizada | Puntaje continuo de 0 a 100 (Intervalo, ítems Likert 1 a 5); Porcentaje de satisfacción (0% a 100%) | Cuestionario estandarizado System Usability Scale (SUS, Brooke, 1996; Anexo G); Encuesta de satisfacción del usuario final (Winkler et al., 2020) |
+
+*Fuente:* Elaboración propia, adaptado de Adamopoulou y Moussiades (2020), Brooke (1996), Serrano et al. (2021) y Zheng et al. (2023).
 
 ---
 
@@ -675,11 +719,17 @@ Adamopoulou, E., & Moussiades, L. (2020). Chatbots: History, technology, and app
 
 Anaya Sánchez, J. D., & Rodríguez Mendoza, M. A. (2026). *Chatbot conversacional basado en inteligencia artificial para optimizar la atención de consultas frecuentes en el Área de Admisión de la Universidad Nacional Pedro Ruiz Gallo* [Tesis de pregrado, Universidad Nacional Pedro Ruiz Gallo]. Repositorio Institucional UNPRG.
 
+Apple Inc. (2024). *Metal Performance Shaders framework documentation*. Apple Developer Documentation. https://developer.apple.com/documentation/metalperformanceshaders
+
 Asgari, E., Montaña-Brown, N., Dubois, M., Khalil, S., Balloch, J., Yeung, J. A., & Pimenta, D. (2025). A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation. *npj Digital Medicine*, 8(1), Artículo 274. https://doi.org/10.1038/s41746-025-01670-7
+
+AXELOS. (2019). *ITIL Foundation: ITIL 4 edition*. The Stationery Office (TSO).
 
 Babar, Z., Paul, R., Rahman, M. A., & Barua, T. (2025). A systematic review of human-AI collaboration in IT support services: Enhancing user experience and workflow automation. *Journal of Sustainable Development and Policy*, *1*(1), 65–89. https://doi.org/10.63125/grqtf978
 
 Banu, A. (2023). The impact of technology integration in educational management and administration. *International Journal for Multidisciplinary Research (IJFMR)*, 5(6), 1–8. https://doi.org/10.36948/ijfmr.2023.v05i06.10858
+
+Brooke, J. (1996). SUS: A quick and dirty usability scale. En P. W. Jordan, B. Thomas, B. A. Weerdmeester, & I. L. McClelland (Eds.), *Usability evaluation in industry* (pp. 189–194). Taylor & Francis.
 
 Brown, A., Roman, M., & Devereux, B. (2025). A systematic literature review of retrieval-augmented generation: Techniques, metrics, and challenges. *Big Data and Cognitive Computing*, 9(12), Artículo 320. https://doi.org/10.3390/bdcc9120320
 
@@ -693,13 +743,25 @@ Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E. (2024). Large legal fictions: Prof
 
 De La Cruz De La Cruz, E., & Mere Hernández, F. A. (2023). *Chatbot interactivo con inteligencia artificial para el aprendizaje significativo del curso de Algoritmos en estudiantes de Ingeniería de Sistemas* [Tesis de pregrado, Universidad Nacional San Luis Gonzaga]. Repositorio Institucional UNICA.
 
+Dettmers, T., Pagnoni, A., Holtzman, A., & Zettlemoyer, L. (2023). QLoRA: Efficient finetuning of quantized LLMs. *Advances in Neural Information Processing Systems (NeurIPS 2023)*, 36, 10088–10115. https://doi.org/10.48550/arXiv.2305.14314
+
 Espinosa-Luna, B. H., Castillo-Oliva, J., Montañez-Díaz, B. A., & Mendoza-De los Santos, A. (2023). Implementación de un chatbot basado en modelo de lenguaje de inteligencia artificial para responder preguntas frecuentes de estudiantes universitarios. *Revista Científica de Sistemas e Informática*, 3(2), Artículo e570. https://doi.org/10.51252/rcsi.v3i2.570
 
 Farahani, M., & Johansson, R. (2024). Deciphering the interplay of parametric and non-parametric memory in retrieval-augmented language models. *Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing*, 16966–16977. https://doi.org/10.18653/v1/2024.emnlp-main.943
 
+Fawcett, T. (2006). An introduction to ROC analysis. *Pattern Recognition Letters*, 27(8), 861–874. https://doi.org/10.1016/j.patrec.2005.10.010
+
+Fielding, R. T. (2000). *Architectural styles and the design of network-based software architectures* [Tesis doctoral, University of California, Irvine]. https://roy.gbiv.com/pubs/dissertation/fielding_dissertation.pdf
+
 Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., Dai, Y. Q., Sun, J., Wang, M., & Wang, H. (2023). Retrieval-augmented generation for large language models: A survey. *arXiv preprint arXiv:2312.10997*. https://doi.org/10.48550/arXiv.2312.10997
 
 Garibay Ornelas, F. A. (2020). *Diseño e implementación de un asistente virtual (chatbot) para ofrecer atención a los clientes de una aerolínea mexicana por medio de sus canales conversacionales* [Tesis de maestría, INFOTEC Centro de Investigación e Innovación en Tecnologías de la Información y Comunicación]. Repositorio Institucional INFOTEC. http://infotec.repositorioinstitucional.mx/jspui/handle/1027/402
+
+Gemma Team. (2024). Gemma: Open models based on Gemini research and technology. *arXiv preprint arXiv:2403.08295*. https://doi.org/10.48550/arXiv.2403.08295
+
+Gerganov, G. (2024). *llama.cpp: LLM inference in C/C++ and GGUF specification* [Software de computadora]. GitHub. https://github.com/ggml-org/llama.cpp
+
+Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep learning*. MIT Press. http://www.deeplearningbook.org
 
 Green Software Foundation. (2024, 17 de octubre). *The EU AI Act: Insights from the Green AI Committee*. https://greensoftware.foundation/articles/the-eu-ai-act-insights-from-the-green-ai-committee/
 
@@ -707,9 +769,19 @@ Han, K., Xiao, A., Wu, E., Guo, J., Xu, C., & Wang, Y. (2021). Transformer in tr
 
 Hartono, C., Pratama, A. R., & Wibirama, S. (2025). Development and usability evaluation of open-source LLM-based question answering virtual assistant for university academic services. *Journal of King Saud University - Computer and Information Sciences*, 37(1), Artículo 102315. https://doi.org/10.1016/j.jksuci.2025.102315
 
+Hickson, I. (2015). *Server-Sent Events* (W3C Recommendation). World Wide Web Consortium (W3C). https://www.w3.org/TR/eventsource/
+
 Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2021). LoRA: Low-rank adaptation of large language models. *arXiv preprint arXiv:2106.09685*. https://doi.org/10.48550/arXiv.2106.09685
 
 Ibrahim, H., & Hamarash, I. I. (2025). Developing IT service management in higher education institutions: A case study of ITIL implementation in universities in the Kurdistan region of Iraq. *International Conference on Emerging Trends in Industry (ICETI 2024)*. https://doi.org/10.31972/iceti2024.008
+
+InterNational Committee for Information Technology Standards. (2012). *Information technology – Role based access control* (Estándar ANSI/INCITS 359-2012). American National Standards Institute.
+
+International Organization for Standardization. (2023). *Systems and software engineering: Systems and software Quality Requirements and Evaluation (SQuaRE) – Product quality model* (Estándar ISO/IEC 25010:2023). ISO.
+
+Jurafsky, D., & Martin, J. H. (2025). *Speech and language processing: An introduction to natural language processing, computational linguistics, and speech recognition with language models* (3.ª ed.). Stanford University. https://web.stanford.edu/~jurafsky/slp3/
+
+Kane, A. (2024). *pgvector: Open-source vector similarity search for Postgres* [Software de computadora]. GitHub. https://github.com/pgvector/pgvector
 
 Kuhail, M. A., Alturki, N., Alramlawi, S., & Alhejori, K. (2023). Interacting with educational chatbots: A systematic review. *Education and Information Technologies*, 28(1), 973–1018. https://doi.org/10.1007/s10639-022-11177-3
 
@@ -723,9 +795,21 @@ Lopez Huaringa, R. E., & Segura Ramos, E. J. (2023). *Chatbot con inteligencia a
 
 Majri, M. (2026). Structure-guided retrieval with LLM-directed table-of-contents navigation and precomputed semantic contagion: A hybrid RAG architecture. *SSRN Electronic Journal*. https://doi.org/10.2139/ssrn.7467558
 
+Malkov, Y. A., & Yashunin, D. A. (2020). Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 42(4), 824–836. https://doi.org/10.1109/TPAMI.2018.2889473
+
+Manning, C. D., Raghavan, P., & Schütze, H. (2008). *Introduction to information retrieval*. Cambridge University Press.
+
+Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
+
+Meta Platforms. (2024, 5 de diciembre). *React v19*. React Documentation. https://react.dev/blog/2024/12/05/react-19
+
+Meuter, M. L., Ostrom, A. L., Roundtree, R. I., & Bitner, M. J. (2000). Self-service technologies: Understanding customer satisfaction with technology-based service encounters. *Journal of Marketing*, 64(3), 50–64. https://doi.org/10.1509/jmkg.64.3.50.18024
+
 Mialon, G., Dessì, R., Lomelí, M., Nalmpantis, C., Pasunuru, R., Răileanu, R., Rozière, B., Schick, T., Dwivedi-Yu, J., Çelikyılmaz, A., Grave, É., LeCun, Y., & Scialom, T. (2023). Augmented language models: A survey. *arXiv preprint arXiv:2302.07842*. https://doi.org/10.48550/arXiv.2302.07842
 
 Musayón Huamán, J. (2023). *Agente conversacional basado en inteligencia artificial en el proceso de atención de los estudiantes de la Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas* [Tesis de pregrado, Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas]. Repositorio Institucional UNTRM.
+
+Neon. (2024). *Serverless Postgres architecture documentation*. Neon Inc. https://neon.com/docs/introduction/serverless-postgres
 
 Neumann, A. T., Yin, Y., Sowe, S., Decker, S., & Jarke, M. (2025). An LLM-driven chatbot in higher education for databases and information systems. *IEEE Transactions on Education*, 68(1), 103–116. https://doi.org/10.1109/TE.2024.3467912
 
@@ -735,13 +819,23 @@ Noguchi, O., Munechika, M., & Kajihara, C. (2016). A study on user satisfaction 
 
 Okonkwo, C. W., & Ade-Ibijola, A. (2021). Chatbots applications in education: A systematic review. *Computers and Education: Artificial Intelligence*, 2, Artículo 100033. https://doi.org/10.1016/j.caeai.2021.100033
 
+Ollama. (2024). *Ollama: Get up and running with large language models locally* [Software de computadora]. GitHub. https://github.com/ollama/ollama
+
 Organización de las Naciones Unidas. (2015). *Transformar nuestro mundo: la Agenda 2030 para el Desarrollo Sostenible* (Resolución A/RES/70/1). Naciones Unidas. https://undocs.org/es/A/RES/70/1
 
 Organización de las Naciones Unidas. (2023). *Informe sobre los Objetivos de Desarrollo Sostenible 2023: Edición especial*. Naciones Unidas. https://unstats.un.org/sdgs/report/2023/
 
+OWASP Foundation. (2021). *OWASP Top 10:2021*. Open Worldwide Application Security Project. https://owasp.org/www-project-top-ten/
+
 Palilingan, V. R., & Batmetan, J. R. (2018). Incident management in academic information system using ITIL framework. *IOP Conference Series: Materials Science and Engineering*, 306, Artículo 012110. https://doi.org/10.1088/1757-899x/306/1/012110
 
+Parasuraman, A., Zeithaml, V. A., & Berry, L. L. (1988). SERVQUAL: A multiple-item scale for measuring consumer perceptions of service quality. *Journal of Retailing*, 64(1), 12–40.
+
 Parrales-Bravo, C. E., Chamba-Eras, L., & García-Peñalvo, F. J. (2024). CSM: Chatbot solution to manage student questions using machine learning in university environments. *Applied Sciences*, 14(3), Artículo 1182. https://doi.org/10.3390/app14031182
+
+PostgreSQL Global Development Group. (2024). *PostgreSQL 16 documentation*. https://www.postgresql.org/docs/16/index.html
+
+Prisma Data. (2024). *Prisma ORM documentation: Type-safe database access for TypeScript and Node.js*. https://www.prisma.io/docs
 
 Quispe Castro, J. C. (2024). *Chatbot conversacional «Upcito» para optimizar el servicio de atención al egresado en los trámites de grados académicos y títulos profesionales* [Tesis de pregrado, Universidad Peruana de Ciencias e Informática]. Repositorio Institucional UPCI.
 
@@ -759,17 +853,23 @@ Serrano, J., Faustino, J., Adriano, D., Pereira, R., & da Silva, M. M. (2021). A
 
 Unión Europea. (2024). Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial). *Diario Oficial de la Unión Europea*, L 2024/1689. https://data.europa.eu/eli/reg/2024/1689/oj
 
+Unsloth AI. (2024). *Unsloth: Fast and memory-efficient LLM fine-tuning with 4-bit LoRA and GGUF export* [Software de computadora]. GitHub. https://github.com/unslothai/unsloth
+
 Vallejos Saavedra, T. (2023). *Influencia del uso de un chatbot en el servicio de atención al cliente a través de redes sociales en la empresa deportiva Master GOL* [Tesis de pregrado, Universidad César Vallejo]. Repositorio Institucional UCV.
 
 Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. *Advances in Neural Information Processing Systems (NeurIPS 2017)*, 30, 5998–6008.
 
 Veliz Maza, J. E., & Velásquez Fernández, A. A. (2024). *Asistente virtual conversacional mediante un chatbot interactivo integrado a WhatsApp para la atención de consultas sobre procesos de gestión académica en la Universidad Nacional Pedro Ruiz Gallo* [Tesis de pregrado, Universidad Nacional Pedro Ruiz Gallo]. Repositorio Institucional UNPRG.
 
+Vercel. (2024). *Next.js App Router and Vercel deployment documentation*. Vercel Inc. https://nextjs.org/docs/app
+
 Voita, E., Talbot, D., Moiseev, F., Sennrich, R., & Titov, I. (2019). Analyzing multi-head self-attention: Specialized heads do the heavy lifting, the rest can be pruned. *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, 5797–5808. https://doi.org/10.18653/v1/p19-1580
 
 Wang, X., Li, Q., & Jia, W. (2025). Cognitive edge computing: A comprehensive survey on optimizing large models and AI agents for pervasive deployment. *TechRxiv / Authorea Preprint*. https://doi.org/10.22541/au.176348756.61222219/v1
 
 Wang, X., Lin, X., & Shao, B. (2022). How does artificial intelligence chatbot drive business agility? Evidence from the retail industry. *Technological Forecasting and Social Change*, 185, Artículo 122044. https://doi.org/10.1016/j.techfore.2022.122044
+
+Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q. V., & Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. *Advances in Neural Information Processing Systems (NeurIPS 2022)*, 35, 24824–24837. https://doi.org/10.48550/arXiv.2201.11903
 
 Winkler, R., Hobert, S., Salovaara, A., Söllner, M., & Leimeister, J. M. (2020). Sara, the lecturer: Improving learning in online education with a scaffolding-based conversational agent. *Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems*, 1–14. https://doi.org/10.1145/3313831.3376781
 
@@ -778,7 +878,6 @@ Zhao, P., Zhang, H., Yu, Q., Wang, Z., Geng, Y., Fu, F., Yang, L. Q., Zhang, W.,
 Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems (NeurIPS 2023)*, 36, 46595–46623. https://doi.org/10.48550/arXiv.2306.05685
 
 Zhou, Z., Chen, X., Li, E., Zeng, L., Luo, K., & Zhang, J. (2019). Edge intelligence: Paving the last mile of artificial intelligence with edge computing. *Proceedings of the IEEE*, 107(8), 1738–1762. https://doi.org/10.1109/jproc.2019.2918951
-
 
 ---
 

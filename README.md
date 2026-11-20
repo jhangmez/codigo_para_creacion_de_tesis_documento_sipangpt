@@ -135,13 +135,13 @@ python3 scripts/update_resumen_benchmark.py
 | **Páginas Preliminares** | ✅ Completo | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, Resumen y Abstract (concisos a ~330 palabras con precisión de muestra de 13 documentos de TI y eliminación de páginas en blanco), e Índices automáticos. |
 | **Capítulo 1: Introducción** | ✅ Completo | 1.1 Síntesis de la situación problemática, 1.2 Formulación del problema, 1.3 Hipótesis de la investigación (general y específicas contrastables), 1.4 Objetivos (general y 5 específicos), 1.5 Justificación cuatridimensional (teórica, práctica, social ODS y ambiental Green AI) y 1.6 Estructura del informe (armonizada a 7 capítulos). |
 | **Capítulo 2: Antecedentes (2.1)** | ✅ Completo | 25 estudios empíricos cuantitativos categorizados formalmente en 10 Nacionales y 15 Internacionales, con métricas inferenciales/descriptivas y párrafo de cierre de brecha científica. |
-| **Capítulo 2: Bases Teóricas (2.2)** | 🔄 En curso | 10 subsecciones temáticas aprobadas con evidencia científica formal; 19 subsecciones preservadas como borradores bajo el principio *Strict Boundary*. |
+| **Capítulo 2: Bases Teóricas y Variables (2.2 y 2.3)** | ✅ Completo | Redacción íntegra de las 29 subsecciones de Bases Teóricas (2.2), Operacionalización de Variables (2.3, conceptual y operativa) y Tabla 2 con métricas reales (Exactitud C/P/I, Tasa de Alucinación, Latencia, SUS y Satisfacción). |
 | **Capítulo 3: Metodología** | ⏳ Borrador | Estructura definida con marcadores para CRISP-DM, Kanban, población, muestra de 13 manuales y 400 diálogos ShareGPT. |
 | **Capítulo 4: Resultados** | ⏳ Borrador | Estructura definida con marcadores para ingesta, entrenamiento LoRA de Gemma-4, RAG Sipán-STAIR, plataforma web y benchmark (99,00% Sipán-STAIR vs 5,00% Gemma-4). |
 | **Capítulo 5: Discusión** | ⏳ Borrador | Estructura lista para contrastación. |
 | **Capítulo 6: Conclusiones** | ⏳ Borrador | Estructura lista para síntesis de objetivos e hipótesis. |
 | **Capítulo 7: Recomendaciones** | ⏳ Borrador | Estructura lista para directivas de trabajo futuro. |
-| **Capítulo 8: Referencias** | ✅ Actualizado | 54 fuentes bibliográficas rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (32 teóricas/metodológicas y 22 antecedentes, incluyendo metadatos oficiales de IEEE Transactions on Education para Neumann et al., 2025). |
+| **Capítulo 8: Referencias** | ✅ Actualizado | 82 fuentes bibliográficas rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (las 54 fuentes validadas intactas + 28 referencias canónicas incorporadas para las subsecciones tecnológicas, de evaluación y operacionalización). |
 | **Anexos** | ✅ Actualizado | Estructura definida de Anexos A a G e incorporación transcrita y depurada del Anexo H (Guía de entrevista diagnóstica aplicada al personal de operaciones de TI). |
 
 ---
