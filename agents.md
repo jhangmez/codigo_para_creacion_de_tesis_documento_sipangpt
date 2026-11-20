@@ -628,7 +628,7 @@ Esta sección recopila el conocimiento empírico, las incidencias resueltas y la
 * **Solución Técnica (Edición Quirúrgica):**
   1. Abrir el documento existente: `doc = docx.Document(path)`.
   2. Localizar el párrafo ancla (`anchor paragraph`) buscando una subcadena única mediante `if "texto_clave" in p.text:`.
-  3. Modificar el texto del párrafo existente vaciando sus runs (`p.text = ""`) e inyectando un run formateado (Times New Roman 12 pt, interlineado 1.5, 6 pt posterior, justificado).
+  3. Modificar el texto del párrafo existente vaciando sus runs (`p.text = ""`) o actualizando directamente `p.runs[0].text` para preservar los marcadores XML internos (`<w:bookmarkStart>` / `<w:bookmarkEnd>`). Si se reasigna `p.text = ...`, se deben reinyectar los marcadores `_Toc` para evitar el error `¡Error! Marcador no definido.` en la Tabla de Contenidos de Word.
   4. Para insertar párrafos subsiguientes sin alterar el resto del documento, instanciar nuevos párrafos con `doc.add_paragraph()` y reposicionarlos en el árbol XML detrás del ancla utilizando la API de bajo nivel:
      ```python
      curr._p.addnext(new_p._p)

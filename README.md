@@ -38,7 +38,7 @@ El sistema resuelve las limitaciones de edición remota en Word Online y provee 
    - **0 guiones largos o em-dashes (`—`):** Normalización a paréntesis o comas explicativas para evitar inconsistencias tipográficas.
    - **0 citas numéricas entre corchetes:** Adhesión estricta al sistema autor-año de las normas APA 7ma edición.
 6. **Gestión Dinámica de Referencias:**
-   - Compilación y ordenamiento alfabético automatizado (con normalización Unicode de tildes) de 33 fuentes bibliográficas en el Capítulo 8, aplicando sangría francesa de 1,27 cm (0,5 pulg.) e interlineado 1.5.
+   - Compilación y ordenamiento alfabético automatizado (con normalización Unicode de tildes) de **54 fuentes bibliográficas** consolidadas en el Capítulo 8 (32 teóricas/metodológicas verificadas desde `outputs/` y 22 antecedentes nacionales e internacionales), aplicando sangría francesa de 1,27 cm (0,5 pulg.) e interlineado 1.5.
 
 ---
 
@@ -56,10 +56,13 @@ codigo_para_creacion_de_tesis_documento_sipangpt/
 └── scripts/                  # Scripts de automatización y auditoría multiplataforma
     ├── __init__.py
     ├── platform_utils.py     # Detección de rutas OneDrive, backup y guardado dual (macOS/Windows)
-    ├── audit_style_grammar.py# Validador regex de directivas académicas y ortográficas
+    ├── audit_style_grammar.py# Validador regex de directivas académicas (0 comas Oxford, 0 em-dashes, 0 [1])
     ├── apply_page_numbering.py # Inyección de foliación automática OpenXML en pie derecho
-    ├── apply_bases_teoricas.py # Aplicación de bases teóricas aprobadas y 33 referencias APA 7
-    ├── update_resumen_benchmark.py # Actualización de métricas oficiales del benchmark en Resumen/Abstract
+    ├── anonymize_institution.py # Anonimización institucional y neutralización regional SipánGPT
+    ├── apply_audit_revisions.py # Consolidación de 54 referencias reales APA 7, reordenamiento y Anexo H
+    ├── apply_puntos_3_4.py   # Corrección de Ramírez, pleonasmo y siglas en mayúsculas (LLMs, human-AI)
+    ├── apply_hipotesis_muestra.py # Reincorporación de hipótesis en Capítulo 1 y precisión muestral en Resumen
+    ├── update_resumen_benchmark.py # Sincronización de métricas del benchmark en Resumen/Abstract
     └── evidence_tools/       # Utilidades de procesamiento de evidencia científica bibliográfica
         ├── __init__.py
         ├── scan_topics.py
@@ -129,17 +132,17 @@ python3 scripts/update_resumen_benchmark.py
 
 | Sección de la Tesis | Estado | Contenido Incorporado |
 | :--- | :---: | :--- |
-| **Páginas Preliminares** | ✅ Completo | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, Resumen, Abstract e Índices automáticos. |
-| **Capítulo 1: Introducción** | ✅ Completo | 1.1 Problemática objetiva, 1.2 Formulación del problema, 1.3 Objetivos (general y 5 específicos), 1.4 Justificación tridimensional y 1.5 Estructura del informe. |
-| **Capítulo 2: Antecedentes (2.1)** | ✅ Completo | 25 estudios empíricos cuantitativos (10 internacionales y 15 nacionales de los últimos 5 años) con métricas estadísticas y aportes. |
+| **Páginas Preliminares** | ✅ Completo | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, Resumen y Abstract (con precisión de muestra intencional operativa de 13 documentos de TI), e Índices automáticos. |
+| **Capítulo 1: Introducción** | ✅ Completo | 1.1 Síntesis de la situación problemática, 1.2 Formulación del problema, 1.3 Hipótesis de la investigación (general y específicas contrastables), 1.4 Objetivos (general y 5 específicos), 1.5 Justificación cuatridimensional (teórica, práctica, social ODS y ambiental Green AI) y 1.6 Estructura del informe (armonizada a 7 capítulos). |
+| **Capítulo 2: Antecedentes (2.1)** | ✅ Completo | 25 estudios empíricos cuantitativos categorizados formalmente en 10 Nacionales y 15 Internacionales, con métricas inferenciales/descriptivas y párrafo de cierre de brecha científica. |
 | **Capítulo 2: Bases Teóricas (2.2)** | 🔄 En curso | 10 subsecciones temáticas aprobadas con evidencia científica formal; 19 subsecciones preservadas como borradores bajo el principio *Strict Boundary*. |
 | **Capítulo 3: Metodología** | ⏳ Borrador | Estructura definida con marcadores para CRISP-DM, Kanban, población, muestra de 13 manuales y 400 diálogos ShareGPT. |
-| **Capítulo 4: Resultados** | ⏳ Borrador | Estructura definida con marcadores para ingesta, entrenamiento LoRA de Gemma-4, RAG Sipán-STAIR, plataforma web y benchmark. |
+| **Capítulo 4: Resultados** | ⏳ Borrador | Estructura definida con marcadores para ingesta, entrenamiento LoRA de Gemma-4, RAG Sipán-STAIR, plataforma web y benchmark (99,00% Sipán-STAIR vs 5,00% Gemma-4). |
 | **Capítulo 5: Discusión** | ⏳ Borrador | Estructura lista para contrastación. |
-| **Capítulo 6: Conclusiones** | ⏳ Borrador | Estructura lista para síntesis de objetivos. |
+| **Capítulo 6: Conclusiones** | ⏳ Borrador | Estructura lista para síntesis de objetivos e hipótesis. |
 | **Capítulo 7: Recomendaciones** | ⏳ Borrador | Estructura lista para directivas de trabajo futuro. |
-| **Capítulo 8: Referencias** | ✅ Actualizado | 33 fuentes bibliográficas rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético. |
-| **Capítulo 9: Anexos** | ⏳ Borrador | Estructura definida para repositorios, capturas, esquemas Prisma y diccionario de datos. |
+| **Capítulo 8: Referencias** | ✅ Actualizado | 54 fuentes bibliográficas rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (32 teóricas/metodológicas y 22 antecedentes). |
+| **Anexos** | ✅ Actualizado | Estructura definida de Anexos A a G e incorporación transcrita y depurada del Anexo H (Guía de entrevista diagnóstica aplicada al personal de operaciones de TI). |
 
 ---
 
