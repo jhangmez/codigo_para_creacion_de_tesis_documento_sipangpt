@@ -218,7 +218,7 @@ La implementación de un asistente conversacional basado en la arquitectura Tran
 
 ### 1.3.2. Hipótesis específicas
 - **Hipótesis específica 1 ($H_1$):** La integración de un asistente conversacional basado en Transformers y recuperación jerárquica estructurada reduce el tiempo promedio de atención y resolución de consultas frecuentes de soporte de TI a menos de un minuto por requerimiento, frente a los tiempos de espera de hasta 72 horas registrados en los canales asistenciales tradicionales de la universidad.
-- **Hipótesis específica 2 ($H_2$):** La arquitectura conversacional de recuperación jerárquica sobre Transformers (Sipán-STAIR) alcanza una exactitud fáctica significativamente superior y una tasa nula de alucinación frente a un modelo de lenguaje adaptado mediante ajuste fino por adaptación de bajo rango (LoRA) en la resolución de consultas basadas en los manuales de usuario y reglamentos oficiales de la institución.
+- **Hipótesis específica 2 ($H_2$):** La arquitectura conversacional de recuperación jerárquica sobre Transformers (Sipán-STAIR) alcanza una exactitud fáctica significativamente superior y una reducción sustancial de la tasa de alucinación frente a un modelo de lenguaje adaptado mediante ajuste fino por adaptación de bajo rango (LoRA) en la resolución de consultas basadas en los manuales de usuario y reglamentos oficiales de la institución.
 
 ## 1.4. Objetivos
 
