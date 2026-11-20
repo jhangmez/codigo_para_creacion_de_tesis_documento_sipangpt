@@ -57,7 +57,7 @@ TEXTO_P228_ANEXO_H = (
     "bajo estudio. El diagnóstico situacional desarrollado por los autores evidenció una carga semestral de 1,400 a 1,500 requerimientos de soporte técnico, "
     "con tiempos de atención que se extienden hasta por 72 horas debido a la fragmentación de canales y a la gestión manual de consultas repetitivas "
     "(ver Anexo H; Serrano et al., 2021). La implementación del asistente conversacional automatiza la resolución de incidencias de primer contacto "
-    "con disponibilidad continua (24/7), disminuyendo los tiempos de espera a escasos segundos y reduciendo la frustración del usuario en periodos "
+    "con disponibilidad continua (24/7), disminuyendo los tiempos de espera a menos de un minuto y reduciendo la frustración del usuario en periodos "
     "críticos como matrículas y evaluaciones (Banu, 2023; Noguchi et al., 2016)."
 )
 

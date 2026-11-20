@@ -102,10 +102,10 @@ Based on the preliminary information technology operations diagnosis reporting a
 | 2.2.4.5. PostgreSQL y Extensión pgvector | 33 |
 | 2.2.4.6. Prisma ORM | 34 |
 | 2.2.4.7. Integración y Despliegue Continuos (CI/CD con Vercel y Neon) | 34 |
-| 2.3. Operacionalización de variable | 35 |
+| 2.3. Operacionalización de variables | 35 |
 | 2.3.1. Definición conceptual | 35 |
 | 2.3.2. Definición operativa | 35 |
-| Tabla 2: Operacional de variables del proyecto | 36 |
+| Tabla 2: Operacionalización de variables del proyecto | 36 |
 | **3. DISEÑO METODOLÓGICO** | 37 |
 | 3.1. Tipo de investigación | 37 |
 | 3.2. Metodología empleada: CRISP-DM adaptada a IA Conversacional | 37 |
@@ -242,7 +242,7 @@ La presente investigación se fundamenta en dimensiones teóricas, operativas y 
 Desde el punto de vista teórico, el estudio aporta al campo del Procesamiento de Lenguaje Natural (PLN) aplicado a la gestión de servicios de tecnologías de la información (ITSM). Aborda el problema de la pérdida de fidelidad fáctica (*alucinación*) que manifiestan los Modelos de Lenguaje de Gran Escala (LLMs) cuando dependen exclusivamente de su memoria paramétrica (Lewis et al., 2020). La investigación fundamenta la articulación entre técnicas de Ajuste Fino Eficiente en Parámetros (*PEFT / LoRA*) para la adaptación de estilo conversacional (Hu et al., 2021) y la arquitectura de Generación Aumentada por Recuperación (*RAG*) guiada por estructura jerárquica (*Sipán-STAIR*), sustentada en la metodología de Kumar et al. (2026). Esta combinación permite demostrar que la delimitación semántica de documentos oficiales preserva la coherencia normativa y el rigor fáctico en las respuestas del sistema.
 
 ### Justificación práctica y operativa
-En el plano práctico, la investigación resuelve un cuello de botella asistencial constatado en el área de operaciones de TI de la universidad privada bajo estudio. El diagnóstico situacional desarrollado por los autores evidenció una carga semestral de 1400 a 1500 requerimientos de soporte técnico, con tiempos de atención que se extienden hasta por 72 horas debido a la fragmentación de canales y a la gestión manual de consultas repetitivas (ver Anexo H; Serrano et al., 2021). La implementación del asistente conversacional automatiza la resolución de incidencias de primer contacto con disponibilidad continua (24/7), disminuyendo los tiempos de espera a escasos segundos y reduciendo la frustración del usuario en periodos críticos como matrículas y evaluaciones (Banu, 2023; Noguchi et al., 2016).
+En el plano práctico, la investigación resuelve un cuello de botella asistencial constatado en el área de operaciones de TI de la universidad privada bajo estudio. El diagnóstico situacional desarrollado por los autores evidenció una carga semestral de 1400 a 1500 requerimientos de soporte técnico, con tiempos de atención que se extienden hasta por 72 horas debido a la fragmentación de canales y a la gestión manual de consultas repetitivas (ver Anexo H; Serrano et al., 2021). La implementación del asistente conversacional automatiza la resolución de incidencias de primer contacto con disponibilidad continua (24/7), disminuyendo los tiempos de espera a menos de un minuto y reduciendo la frustración del usuario en periodos críticos como matrículas y evaluaciones (Banu, 2023; Noguchi et al., 2016).
 
 ### Justificación social y alineación con los Objetivos de Desarrollo Sostenible (ODS)
 El proyecto se alinea de manera explícita con la Agenda 2030 de la Organización de las Naciones Unidas (2015, 2023) a través de dos objetivos estratégicos:
@@ -441,9 +441,9 @@ La proliferación de modelos de inteligencia artificial y su creciente demanda d
 
 [Redacción correspondiente a 2.2.4.7. Integración y Despliegue Continuos (CI/CD con Vercel y Neon)]
 
-## 2.3. Operacionalización de variable
+## 2.3. Operacionalización de variables
 
-[Redacción correspondiente a 2.3. Operacionalización de variable]
+[Redacción correspondiente a 2.3. Operacionalización de variables]
 
 ### 2.3.1. Definición conceptual
 
@@ -453,9 +453,9 @@ La proliferación de modelos de inteligencia artificial y su creciente demanda d
 
 [Redacción correspondiente a 2.3.2. Definición operativa]
 
-### Tabla 2: Operacional de variables del proyecto
+### Tabla 2: Operacionalización de variables del proyecto
 
-[Redacción correspondiente a Tabla 2: Operacional de variables del proyecto]
+[Redacción correspondiente a Tabla 2: Operacionalización de variables del proyecto]
 
 ---
 
