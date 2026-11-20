@@ -101,7 +101,7 @@ Based on the preliminary information technology operations diagnosis reporting a
 | 2.2.4.4. Next.js y React | 33 |
 | 2.2.4.5. PostgreSQL y Extensión pgvector | 33 |
 | 2.2.4.6. Prisma ORM | 34 |
-| 2.2.4.7. Integración y Despliegue Continuos (CI/CD con Vercel y Neon) | 34 |
+| 2.2.4.7. Contenerización con Docker, CI/CD (GitHub Actions / GHCR) y Redes de Borde (Cloudflare) | 34 |
 | 2.3. Operacionalización de variables | 35 |
 | 2.3.1. Definición conceptual | 35 |
 | 2.3.2. Definición operativa | 35 |
@@ -419,7 +419,7 @@ Desde el enfoque de computación en el borde (*Edge Intelligence*) fundamentado 
 
 El despliegue eficiente de modelos de lenguaje en infraestructura local o servidores institucionales dedicados requiere motores de ejecución ligeros libres de dependencias pesadas de entornos de entrenamiento. El proyecto de código abierto `llama.cpp`, desarrollado por Gerganov (2024), proporciona un motor de inferencia escrito en C y C++ optimizado para conjuntos de instrucciones vectoriales de procesador y aceleración por GPU mediante Metal y CUDA. Su contribución arquitectónica central radica en la especificación binaria GGUF (*GPT-Generated Unified Format*), la cual encapsula en un único archivo autocontenido los tensores cuantizados del modelo (como el esquema de 4 bits `Q4_K_M`), los hiperparámetros arquitectónicos y el vocabulario del tokenizador, habilitando carga rápida mediante mapeo directo en memoria (*mmap*) y reducción significativa del consumo de RAM (Chavan et al., 2024).
 
-Sobre esta base de bajo nivel, Ollama (2024) estructura una capa de orquestación, empaquetado declarativo (*Modelfile*) y servicio de interfaz REST y línea de comandos que estandariza la gestión del ciclo de vida de modelos abiertos como la familia Gemma (Gemma Team, 2024). Al encapsular el ajuste de la plantilla del sistema, la ventana de contexto y los parámetros de muestreo en puntos de acceso HTTP reproducibles, Ollama facilita tanto las pruebas locales controladas como el desacoplamiento de la inferencia del modelo adaptado hacia servidores remotos dedicados para su contrastación empírica frente a arquitecturas RAG.
+Sobre esta base de bajo nivel, Ollama (2024) estructura una capa de orquestación, empaquetado declarativo (*Modelfile*) y servicio de interfaz REST y línea de comandos que estandariza la gestión del ciclo de vida de modelos abiertos como la familia Gemma (Gemma Team, 2024). En la arquitectura híbrida *Edge-Cloud* del presente estudio, el equipo Mac Mini Apple Silicon M4 opera como nodo *Edge* de inferencia local ejecutando Ollama con el modelo Gemma-4 adaptado mediante *Fine-Tuning*, expuesto de forma cifrada hacia la red de producción (`ai-desa.sipangpt.com`) mediante túneles seguros de *Cloudflare Tunnels* (*Zero Trust*) sin abrir puertos públicos entrantes en el entorno local (Cloudflare, Inc., 2026), otorgando sustento operativo verificable a la contrastación empírica frente a la arquitectura RAG en la nube.
 
 #### 2.2.3.3. Plataforma de Fine-Tuning: Unsloth
 
@@ -461,17 +461,21 @@ La persistencia transaccional y la indexación vectorial del sistema se unifican
 
 Para escalar la recuperación semántica con baja latencia sin degradar la precisión ante miles de fragmentos normativos, `pgvector` (Kane, 2024) implementa búsqueda aproximada de vecinos más cercanos (ANN) mediante dos estrategias de indexación, destacando los grafos jerárquicos navegables de mundo pequeño (*Hierarchical Navigable Small World*, HNSW), formulados por Malkov y Yashunin (2020). El algoritmo HNSW construye una estructura multicapa de grafos de proximidad que permite navegar desde saltos de largo alcance en capas superiores hasta vecindarios locales finos en la capa base con complejidad logarítmica, logrando un compromiso óptimo entre *Recall* de recuperación y tiempo de respuesta en la arquitectura Sipán-STAIR.
 
+En términos de despliegue operativo, la plataforma adopta una separación estricta entre los entornos de desarrollo y producción. Durante las etapas de desarrollo y pruebas aisladas se utiliza Neon (2024), arquitectura PostgreSQL *serverless* con desacople entre cómputo y almacenamiento que facilita la ramificación lógica ágil (*database branching*) y validación de migraciones sin afectar datos operativos. En contraste, el entorno de producción ejecuta un contenedor dedicado de PostgreSQL con `pgvector` (`db-prod`) orquestado mediante Docker Compose (Docker Inc., 2026a) dentro del mismo servidor privado virtual (VPS en OVHcloud con Ubuntu 22.04 LTS, 2 vCores, 4 GB de RAM y 40 GB de almacenamiento SSD en la región US-West) que aloja la aplicación web, minimizando la latencia interna de red y consolidando la administración productiva.
+
 #### 2.2.4.6. Prisma ORM
 
 La comunicación estructurada entre la aplicación backend en TypeScript y el motor relacional PostgreSQL se gestiona mediante Prisma ORM (Prisma Data, 2024), un mapeador objeto-relacional de nueva generación centrado en seguridad de tipos estática (*type-safety*). A partir de un archivo de esquema declarativo único que describe modelos, relaciones e índices institucionales, Prisma genera automáticamente un cliente de consultas fuertemente tipado que valida en tiempo de compilación la estructura de cada lectura y escritura, previniendo errores silenciosos de discrepancia entre tipos de dominio y columnas de base de datos.
 
 Adicionalmente, Prisma ORM (Prisma Data, 2024) incorpora un sistema determinístico de migraciones versionadas que garantiza la reproducibilidad exacta del esquema entre entornos de desarrollo, pruebas y producción, junto con un motor de consultas compilado en Rust y gestión eficiente de agrupamiento de conexiones (*connection pooling*). En sistemas *serverless* donde coexisten invocaciones concurrentes de consultas vectoriales y auditorías de diálogos, el manejo tipado de transacciones y la compatibilidad con consultas nativas parametrizadas para operadores de `pgvector` fortalecen la mantenibilidad y seguridad ante inyección SQL.
 
-#### 2.2.4.7. Integración y Despliegue Continuos (CI/CD con Vercel y Neon)
+#### 2.2.4.7. Contenerización con Docker, CI/CD (GitHub Actions / GHCR) y Redes de Borde (Cloudflare)
 
-La entrega continua de una plataforma conversacional académica requiere flujos automatizados que aseguren la trazabilidad entre cada revisión de código fuente y su puesta en producción sin interrupciones del servicio. La infraestructura de despliegue basada en Vercel (2024) automatiza la compilación, ejecución de validaciones de tipos y publicación inmutable sobre su red distribuida (*Vercel Edge Network*), generando entornos de vista previa aislados por cada rama de desarrollo para validar funcionalmente nuevas versiones del pipeline RAG antes de su promoción a producción.
+Para asegurar portabilidad determinística entre desarrollo y producción, la aplicación adopta la contenerización mediante Docker, tecnología fundada sobre mecanismos de aislamiento del núcleo Linux como grupos de control (*cgroups*) y espacios de nombres (*namespaces*) estandarizados mediante `runc` y `containerd` bajo la *Open Container Initiative* (Merkel, 2014; Docker Inc., 2026b). A diferencia de las máquinas virtuales tradicionales que emulan hardware e incluyen un sistema operativo invitado completo por instancia, los contenedores comparten el núcleo del anfitrión ejecutando procesos aislados en espacio de usuario con mínima sobrecarga de memoria y arranque casi instantáneo (Docker Inc., 2026b). En la construcción de la imagen aplicacional se implementa el patrón de compilación multietapa (*multi-stage builds*; Docker Inc., 2026a) sobre la base ligera `node:22-alpine` dividida en tres fases: `deps` para la instalación controlada de dependencias, `builder` para la generación del cliente Prisma y compilación optimizada de Next.js en modo `standalone` y `runner` como imagen final mínima ejecutada bajo un usuario no privilegiado (`nextjs`), reduciendo el peso del artefacto y la superficie de ataque.
 
-De manera complementaria, la capa de persistencia en la nube se apoya en Neon (2024), una arquitectura PostgreSQL *serverless* diseñada bajo la separación explícita entre unidades de cómputo sin estado y un almacenamiento distribuido basado en páginas de registro (*copy-on-write*). Esta arquitectura posibilita el escalamiento elástico automático de cómputo según la demanda académica, la activación instantánea y la ramificación lógica de bases de datos (*database branching*) sincronizada con las ramas de código en Git, consolidando un ecosistema CI/CD integral, costo-eficiente y de alta disponibilidad para el asistente institucional.
+La automatización de la entrega se soporta en un flujo de Integración y Despliegue Continuos (CI/CD) sobre GitHub Actions y el registro de contenedores *GitHub Container Registry* (`ghcr.io`; GitHub, Inc., 2026). Ante cada evento *push* hacia las ramas `main` o `feature/V2`, etiquetas de versión semántica (`v*.*.*`) o activación manual, el flujo compila la imagen multietapa, etiqueta el artefacto con metadatos trazables y lo publica en `ghcr.io`. Posteriormente, una etapa de despliegue remoto vía SSH sobre el servidor privado virtual productivo (OVHcloud, Ubuntu 22.04 LTS, 2 vCores, 4 GB de RAM y 40 GB SSD en región US-West) actualiza el clúster mediante `docker compose pull` y `docker compose up -d --remove-orphans`, verifica la disponibilidad del motor PostgreSQL con `pg_isready`, habilita idempotentemente `pgvector` mediante `CREATE EXTENSION IF NOT EXISTS vector`, sincroniza el esquema relacional con `prisma db push` y depura imágenes obsoletas con `docker image prune` (Docker Inc., 2026a; GitHub, Inc., 2026).
+
+En la capa perimetral y de entrega global de tráfico, la plataforma gestiona el dominio público `sipangpt.com` a través de la infraestructura de red de borde de Cloudflare, Inc. (2026), integrando resolución DNS autoritativa, cifrado SSL/TLS de extremo a extremo y almacenamiento en caché de activos estáticos en el borde para optimizar los tiempos de carga hacia la comunidad académica. De forma articulada, la comunicación hacia el nodo local de inferencia alojado en el equipo Apple Silicon M4 se encapsula mediante *Cloudflare Tunnels* bajo el modelo *Zero Trust* (Cloudflare, Inc., 2026), estableciendo un conducto cifrado saliente que expone el subdominio de inferencia (`ai-desa.sipangpt.com`) hacia el flujo productivo sin exponer direcciones IP locales ni abrir puertos públicos en la red del nodo.
 
 ## 2.3. Operacionalización de variables
 
@@ -739,11 +743,17 @@ Chavan, A., Magazine, R., Kushwaha, S., Debbah, M., & Gupta, D. K. (2024). Faste
 
 Choque Díaz, M. L. (2018). *Chatbot académico utilizando tecnologías cognitivas* [Tesis de pregrado, Universidad Peruana de Ciencias Aplicadas]. Repositorio Académico UPC. https://doi.org/10.19083/tesis/624418
 
+Cloudflare, Inc. (2026). *Cloudflare Tunnel and SSL/TLS edge network documentation*. Cloudflare Developers. https://developers.cloudflare.com/tunnel/
+
 Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E. (2024). Large legal fictions: Profiling legal hallucinations in large language models. *Journal of Legal Analysis*, 16(1), 64–93. https://doi.org/10.1093/jla/laae003
 
 De La Cruz De La Cruz, E., & Mere Hernández, F. A. (2023). *Chatbot interactivo con inteligencia artificial para el aprendizaje significativo del curso de Algoritmos en estudiantes de Ingeniería de Sistemas* [Tesis de pregrado, Universidad Nacional San Luis Gonzaga]. Repositorio Institucional UNICA.
 
 Dettmers, T., Pagnoni, A., Holtzman, A., & Zettlemoyer, L. (2023). QLoRA: Efficient finetuning of quantized LLMs. *Advances in Neural Information Processing Systems (NeurIPS 2023)*, 36, 10088–10115. https://doi.org/10.48550/arXiv.2305.14314
+
+Docker Inc. (2026a). *Multi-stage builds and Docker Compose documentation*. Docker Docs. https://docs.docker.com/build/building/multi-stage/
+
+Docker Inc. (2026b). *Use containers to build, share and run your applications*. https://www.docker.com/resources/what-container/
 
 Espinosa-Luna, B. H., Castillo-Oliva, J., Montañez-Díaz, B. A., & Mendoza-De los Santos, A. (2023). Implementación de un chatbot basado en modelo de lenguaje de inteligencia artificial para responder preguntas frecuentes de estudiantes universitarios. *Revista Científica de Sistemas e Informática*, 3(2), Artículo e570. https://doi.org/10.51252/rcsi.v3i2.570
 
@@ -760,6 +770,8 @@ Garibay Ornelas, F. A. (2020). *Diseño e implementación de un asistente virtua
 Gemma Team. (2024). Gemma: Open models based on Gemini research and technology. *arXiv preprint arXiv:2403.08295*. https://doi.org/10.48550/arXiv.2403.08295
 
 Gerganov, G. (2024). *llama.cpp: LLM inference in C/C++ and GGUF specification* [Software de computadora]. GitHub. https://github.com/ggml-org/llama.cpp
+
+GitHub, Inc. (2026). *GitHub Actions and Container Registry (GHCR) documentation*. GitHub Docs. https://docs.github.com/en/actions
 
 Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep learning*. MIT Press. http://www.deeplearningbook.org
 
@@ -800,6 +812,8 @@ Malkov, Y. A., & Yashunin, D. A. (2020). Efficient and robust approximate neares
 Manning, C. D., Raghavan, P., & Schütze, H. (2008). *Introduction to information retrieval*. Cambridge University Press.
 
 Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
+
+Merkel, D. (2014). Docker: Lightweight Linux containers for consistent development and deployment. *Linux Journal*, 2014(239), Artículo 2.
 
 Meta Platforms. (2024, 5 de diciembre). *React v19*. React Documentation. https://react.dev/blog/2024/12/05/react-19
 

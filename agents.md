@@ -51,6 +51,7 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.16. Hito 16: Reincorporación de la Hipótesis en Capítulo 1 y Aclaración de Muestra Documental en Resumen/Abstract frente al Proyecto Aprobado](#816-hito-16-reincorporación-de-la-hipótesis-en-capítulo-1-y-aclaración-de-muestra-documental-en-resumenabstract-frente-al-proyecto-aprobado)
   - [8.17. Hito 17: Concisión de Resumen y Abstract, Supresión de Página en Blanco en Preliminares y Subsanación Oficial de Referencia de Neumann et al. (IEEE Trans. Educ.)](#817-hito-17-concisión-de-resumen-y-abstract-supresión-de-página-en-blanco-en-preliminares-y-subsanación-oficial-de-referencia-de-neumann-et-al-ieee-trans-educ)
   - [8.18. Hito 18: Cierre Completo del Capítulo 2 (19 Bases Teóricas, 2.3 Operacionalización, Tabla 2) y Adición de 28 Referencias Canónicas en Solo-Inserción](#818-hito-18-cierre-completo-del-capítulo-2-19-bases-teóricas-23-operacionalización-tabla-2-y-adición-de-28-referencias-canónicas-en-solo-inserción)
+  - [8.19. Hito 19: Actualización de Infraestructura Real (Docker, GitHub Actions/GHCR, Cloudflare, VPS OVHcloud y Nodo Edge M4) con 5 Referencias APA 7](#819-hito-19-actualización-de-infraestructura-real-docker-github-actionsghcr-cloudflare-vps-ovhcloud-y-nodo-edge-m4-con-5-referencias-apa-7)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -925,6 +926,16 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
   - Se preservaron intactas al 100% las 54 referencias ya validadas (verificadas byte a byte en DOCX y `TESIS.md`), insertando alfabéticamente mediante `addprevious` / `addnext` las 28 nuevas referencias canónicas APA 7 con sangría francesa (`1,27 cm`).
 * **Verificación Integral y Auditoría de Estilo:**
   - Validación directa de 0 marcadores `[Redacción correspondiente a ...]` en todo el Capítulo 2, preservación íntegra de todos los marcadores `_Toc246085141` a `_Toc246085175`, ausencia de sintaxis cruda (`$`, `` ` ``) en Word y resultado `[AUDITORIA EXITOSA]` en `scripts/audit_style_grammar.py` (0 comas Oxford, 0 em-dashes, 0 citas numéricas).
+
+### 8.19. Hito 19: Actualización de Infraestructura Real (Docker, GitHub Actions/GHCR, Cloudflare, VPS OVHcloud y Nodo Edge M4) con 5 Referencias APA 7
+* **Actualización Estructural y de Contenidos en Capítulo 2 (`scripts/apply_infra_cap2.py`):**
+  - Se renombró la sección `2.2.4.7` en la tabla de contenidos (`TESIS.md` y `SDT P57` en `.docx`) y en el encabezado `P172` preservando `_Toc246085170`: *"2.2.4.7. Contenerización con Docker, CI/CD (GitHub Actions / GHCR) y Redes de Borde (Cloudflare)"*.
+  - En `2.2.3.2` se precisó el rol del **Mac Mini Apple Silicon M4** como nodo *Edge* local ejecutando Ollama (Gemma-4 Fine-Tuned), conectado cifradamente mediante **Cloudflare Tunnels** (*Zero Trust*, `ai-desa.sipangpt.com`).
+  - En `2.2.4.5` se incorporó el párrafo de separación operativa de entornos: **Neon** (*serverless* con branching) para desarrollo frente a contenedor **PostgreSQL + `pgvector`** (`db-prod`) orquestado con Docker Compose en VPS productivo (**OVHcloud, Ubuntu 22.04 LTS, 2 vCores, 4 GB RAM, 40 GB SSD, US-West**).
+  - En `2.2.4.7` se redactaron tres párrafos sobre Docker (`cgroups`, `namespaces`, OCI, compilación multietapa `node:22-alpine` con `deps`/`builder`/`runner standalone` bajo usuario `nextjs`), pipeline CI/CD (GitHub Actions, `ghcr.io`, SSH, `docker compose pull`, `pg_isready`, `CREATE EXTENSION IF NOT EXISTS vector`, `prisma db push`, `docker image prune`) y red de borde Cloudflare (`sipangpt.com`, DNS, SSL/TLS, caché y túneles *Zero Trust*).
+* **Regla de Solo-Inserción (82 → 87 Referencias) y Seguridad:**
+  - Inserción alfabética de 5 referencias reales verificadas (`Cloudflare, Inc., 2026`; `Docker Inc., 2026a`, `2026b`; `GitHub, Inc., 2026`; `Merkel, 2014`) manteniendo las 82 previas idénticas byte a byte.
+  - Auditoría de seguridad estricta confirmando 0 exposición de direcciones IP, hostnames de proveedor, IDs de zona/cuenta ni correos personales.
 
 ---
 
