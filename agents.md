@@ -49,6 +49,7 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.14. Hito 14: Corrección de imprecisiones conceptuales, armonización a 7 capítulos, brecha de antecedentes y transcripción depurada de Anexo H](#814-hito-14-corrección-de-imprecisiones-conceptuales-armonización-a-7-capítulos-brecha-de-antecedentes-y-transcripción-depurada-de-anexo-h)
   - [8.15. Hito 15: Subsanación de erratas en Antecedentes (tilde en Ramírez, pleonasmo) y estandarización de siglas APA 7 en Referencias (LLMs, human-AI)](#815-hito-15-subsanación-de-erratas-en-antecedentes-tilde-en-ramírez-pleonasmo-y-estandarización-de-siglas-apa-7-en-referencias-llms-human-ai)
   - [8.16. Hito 16: Reincorporación de la Hipótesis en Capítulo 1 y Aclaración de Muestra Documental en Resumen/Abstract frente al Proyecto Aprobado](#816-hito-16-reincorporación-de-la-hipótesis-en-capítulo-1-y-aclaración-de-muestra-documental-en-resumenabstract-frente-al-proyecto-aprobado)
+  - [8.17. Hito 17: Concisión de Resumen y Abstract, Supresión de Página en Blanco en Preliminares y Subsanación Oficial de Referencia de Neumann et al. (IEEE Trans. Educ.)](#817-hito-17-concisión-de-resumen-y-abstract-supresión-de-página-en-blanco-en-preliminares-y-subsanación-oficial-de-referencia-de-neumann-et-al-ieee-trans-educ)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -895,6 +896,22 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
   - Tanto la tabla de contenidos en Markdown (`TESIS.md`) como el bloque nativo SDT de Word (`TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx`) fueron actualizados con las nuevas entradas y numeraciones.
 * **Control de Calidad y Auditoría Exitosa:**
   - Ejecución de `scripts/audit_style_grammar.py` ratificando 0 comas Oxford, 0 em-dashes y 0 citas numéricas entre corchetes en ambos formatos.
+
+### 8.17. Hito 17: Concisión de Resumen y Abstract, Supresión de Página en Blanco en Preliminares y Subsanación Oficial de Referencia de Neumann et al. (IEEE Trans. Educ.)
+* **Concisión de Resumen y Abstract (Observación B):**
+  - Se sustituyó la formulación redundante de la muestra documental por una redacción directa y concisa de 2 líneas ("La muestra documental comprendió trece manuales de usuario y reglamentos oficiales vigentes, seleccionados intencionalmente para el soporte de TI a partir del acervo normativo público institucional y organizados en cinco módulos.") en español y su correspondiente traducción en inglés en el Abstract.
+  - Esto redujo la extensión del Resumen a ~330 palabras (en el rango óptimo de la pauta universitaria de 300 palabras), permitiendo que la línea de *Palabras claves* retorne a la página 5 sin desbordarse.
+* **Supresión Definitiva de Página en Blanco entre Abstract y Tabla de Contenido:**
+  - Se identificó la causa de la página 8 en blanco: un párrafo vacío residual (`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`) que, al recibir un salto de página forzado previo por desborde del Abstract, se posicionaba en la página siguiente y ejecutaba un segundo salto inmediato hacia la página 9.
+  - Se eliminó dicho párrafo vacío y se asignó la directiva de salto de página `pageBreakBefore = True` directamente sobre el estilo y propiedades del encabezado de la `Tabla de contenido`, garantizando que inicie en la página 7 sin posibilidad alguna de páginas intermedias en blanco.
+  - Se actualizaron las páginas cacheadas en el bloque SDT de la Tabla de Contenidos (ABSTRACT en pág. 6, Tabla de contenido en pág. 7, Índice de figuras en pág. 11 e Índice de tablas en pág. 12).
+* **Subsanación Oficial de Referencia de Neumann et al. (2025) (Observación C):**
+  - Se subsanó la referencia bibliográfica del Capítulo 8 en `TESIS.md`, `TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx` y en el script maestro `scripts/apply_audit_revisions.py`.
+  - Se reemplazaron los datos erróneos precedentes por los metadatos científicos oficiales indexados en IEEE Xplore:
+    `Neumann, A. T., Yin, Y., Sowe, S., Decker, S., & Jarke, M. (2025). An LLM-driven chatbot in higher education for databases and information systems. *IEEE Transactions on Education*, 68(1), 103–116. https://doi.org/10.1109/TE.2024.3467912`
+  - Se validó la cita textual en la Sección 2.1.2 de Antecedentes Internacionales (`Neumann et al., 2025` sobre MoodleBot en RWTH Aachen), manteniendo coherencia al 100% con las normas APA 7ma edición.
+* **Auditoría de Estilo y Gramática Exitosa:**
+  - Ejecución de `scripts/audit_style_grammar.py` ratificando 0 comas Oxford, 0 em-dashes y 0 citas numéricas entre corchetes en ambos soportes documentales.
 
 ---
 

@@ -132,7 +132,7 @@ python3 scripts/update_resumen_benchmark.py
 
 | Sección de la Tesis | Estado | Contenido Incorporado |
 | :--- | :---: | :--- |
-| **Páginas Preliminares** | ✅ Completo | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, Resumen y Abstract (con precisión de muestra intencional operativa de 13 documentos de TI), e Índices automáticos. |
+| **Páginas Preliminares** | ✅ Completo | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, Resumen y Abstract (concisos a ~330 palabras con precisión de muestra de 13 documentos de TI y eliminación de páginas en blanco), e Índices automáticos. |
 | **Capítulo 1: Introducción** | ✅ Completo | 1.1 Síntesis de la situación problemática, 1.2 Formulación del problema, 1.3 Hipótesis de la investigación (general y específicas contrastables), 1.4 Objetivos (general y 5 específicos), 1.5 Justificación cuatridimensional (teórica, práctica, social ODS y ambiental Green AI) y 1.6 Estructura del informe (armonizada a 7 capítulos). |
 | **Capítulo 2: Antecedentes (2.1)** | ✅ Completo | 25 estudios empíricos cuantitativos categorizados formalmente en 10 Nacionales y 15 Internacionales, con métricas inferenciales/descriptivas y párrafo de cierre de brecha científica. |
 | **Capítulo 2: Bases Teóricas (2.2)** | 🔄 En curso | 10 subsecciones temáticas aprobadas con evidencia científica formal; 19 subsecciones preservadas como borradores bajo el principio *Strict Boundary*. |
@@ -141,7 +141,7 @@ python3 scripts/update_resumen_benchmark.py
 | **Capítulo 5: Discusión** | ⏳ Borrador | Estructura lista para contrastación. |
 | **Capítulo 6: Conclusiones** | ⏳ Borrador | Estructura lista para síntesis de objetivos e hipótesis. |
 | **Capítulo 7: Recomendaciones** | ⏳ Borrador | Estructura lista para directivas de trabajo futuro. |
-| **Capítulo 8: Referencias** | ✅ Actualizado | 54 fuentes bibliográficas rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (32 teóricas/metodológicas y 22 antecedentes). |
+| **Capítulo 8: Referencias** | ✅ Actualizado | 54 fuentes bibliográficas rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (32 teóricas/metodológicas y 22 antecedentes, incluyendo metadatos oficiales de IEEE Transactions on Education para Neumann et al., 2025). |
 | **Anexos** | ✅ Actualizado | Estructura definida de Anexos A a G e incorporación transcrita y depurada del Anexo H (Guía de entrevista diagnóstica aplicada al personal de operaciones de TI). |
 
 ---
