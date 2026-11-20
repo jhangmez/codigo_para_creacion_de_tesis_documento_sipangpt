@@ -48,6 +48,7 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.13. Hito 13: Subsanación rigurosa de referencias reales desde outputs, eliminación de duplicado Green AI, reclasificación de antecedentes y creación de Anexo H](#813-hito-13-subsanación-rigurosa-de-referencias-reales-desde-outputs-eliminación-de-duplicado-green-ai-reclasificación-de-antecedentes-y-creación-de-anexo-h)
   - [8.14. Hito 14: Corrección de imprecisiones conceptuales, armonización a 7 capítulos, brecha de antecedentes y transcripción depurada de Anexo H](#814-hito-14-corrección-de-imprecisiones-conceptuales-armonización-a-7-capítulos-brecha-de-antecedentes-y-transcripción-depurada-de-anexo-h)
   - [8.15. Hito 15: Subsanación de erratas en Antecedentes (tilde en Ramírez, pleonasmo) y estandarización de siglas APA 7 en Referencias (LLMs, human-AI)](#815-hito-15-subsanación-de-erratas-en-antecedentes-tilde-en-ramírez-pleonasmo-y-estandarización-de-siglas-apa-7-en-referencias-llms-human-ai)
+  - [8.16. Hito 16: Reincorporación de la Hipótesis en Capítulo 1 y Aclaración de Muestra Documental en Resumen/Abstract frente al Proyecto Aprobado](#816-hito-16-reincorporación-de-la-hipótesis-en-capítulo-1-y-aclaración-de-muestra-documental-en-resumenabstract-frente-al-proyecto-aprobado)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -883,6 +884,17 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
   - Babar et al. (2025): `...review of human-ai collaboration...` -> `...review of human-AI collaboration...`.
   - Chavan et al. (2024): `Faster and lighter llms:` -> `Faster and lighter LLMs:`.
 * **Protocolo de Sincronía Espejo Dual:** Ambas versiones (`TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx` y `TESIS.md`) fueron sincronizadas al 100% mediante scripts quirúrgicos sin alterar estilos ni metadatos, superando la auditoría automática de estilo y gramática (`scripts/audit_style_grammar.py`) con 0 comas Oxford, 0 em-dashes y 0 citas numéricas entre corchetes.
+
+### 8.16. Hito 16: Reincorporación de la Hipótesis en Capítulo 1 y Aclaración de Muestra Documental en Resumen/Abstract frente al Proyecto Aprobado
+* **Reincorporación de la Hipótesis en Capítulo 1 (Sección 1.3):**
+  - En contraste con el anteproyecto aprobado donde la hipótesis figuraba de forma genérica con reducción de "X%" en el tiempo promedio de respuesta, se reincorporó formalmente en el Capítulo 1 tras la formulación del problema (Sección 1.3) con hipótesis general y específicas contrastables alineadas a la evaluación real del sistema: reducción del tiempo de atención de primer contacto a segundos/minuto y superioridad estadística y fáctica de Sipán-STAIR (RAG jerárquico) frente al ajuste fino aislado (LoRA sin recuperación).
+  - Renumeración armónica en Capítulo 1: `1.3. Hipótesis de la investigación` (1.3.1 General, 1.3.2 Específicas), `1.4. Objetivos` (1.4.1 General, 1.4.2 Específicos), `1.5. Justificación de la investigación` y `1.6. Estructura del informe`.
+* **Aclaración Metodológica de Muestra Documental en Resumen y Abstract:**
+  - Frente al acervo global de 98 documentos públicos declarados en el portal de transparencia del anteproyecto, se precisó en el RESUMEN y en el ABSTRACT que los 13 manuales y reglamentos vigentes corresponden a la muestra intencional operativa de soporte de TI seleccionada a partir del acervo normativo público de la institución, blindando la delimitación muestral ante el jurado calificador.
+* **Actualización Sincronizada de Tabla de Contenidos (TOC):**
+  - Tanto la tabla de contenidos en Markdown (`TESIS.md`) como el bloque nativo SDT de Word (`TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx`) fueron actualizados con las nuevas entradas y numeraciones.
+* **Control de Calidad y Auditoría Exitosa:**
+  - Ejecución de `scripts/audit_style_grammar.py` ratificando 0 comas Oxford, 0 em-dashes y 0 citas numéricas entre corchetes en ambos formatos.
 
 ---
 
