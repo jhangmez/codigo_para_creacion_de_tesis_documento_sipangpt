@@ -869,6 +869,10 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
 * **Armonización de Estructura a 7 Capítulos:** En la sección 1.5 se alineó la descripción formal con los siete capítulos del índice de la tesis (1. Introducción, 2. Marco Teórico, 3. Marco Metodológico, 4. Resultados, 5. Discusión, 6. Conclusiones y 7. Recomendaciones).
 * **Estandarización Numérica y Conectores APA 7:** Se unificó a `1400 a 1500` (sin coma en cuatro dígitos en español) y se estandarizó el conector parentético uniforme `(Palilingan & Batmetan, 2018)`.
 * **Transcripción Integral y Depurada de Anexo H:** Se transcribieron las nueve preguntas y respuestas empíricas reales de la entrevista diagnóstica al personal de TI, suprimiendo de plano las dos preguntas con respuestas incompletas de la versión preliminar (`Especificar tipos de recursos.` y `Especificar.`).
+* **Saneamiento Estadístico y Prematuro (Items 1 y 2):**
+  - En la sección 2.2.3 se sustituyó la mención prematura de *"fidelidad fáctica del 99,00%"* por *"fidelidad fáctica casi absoluta"*, evitando adelantar resultados del Capítulo 4 en el marco teórico.
+  - En el antecedente de Neumann et al. (2025) se corrigió la imposibilidad matemática de `$R^2 = 1,0699$` (donde $R^2$ no puede exceder 1), formalizándolo rigurosamente como coeficiente de regresión `$\beta = 1,0699$` ($p = 0,000$).
+* **Validación Documental (Items 3 y 4):** Se ratificó al 100% contra el texto de la tesis la existencia de las erratas en Antecedentes (falta de tilde en Ramírez y pleonasmo en "muestras muestrales") y de las siglas en minúsculas en Referencias (`llms` y `human-ai`), confirmando su corrección según APA 7.
 
 ---
 
