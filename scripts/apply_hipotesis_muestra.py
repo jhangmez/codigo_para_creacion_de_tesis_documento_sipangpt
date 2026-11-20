@@ -154,7 +154,7 @@ def apply_hipotesis_muestra():
             p.text = (
                 "El presente informe de tesis se organiza formalmente en siete capítulos estructurados de la siguiente manera: "
                 "El Capítulo 1 presenta la introducción, que integra la síntesis de la situación problemática en las operaciones de soporte de TI, "
-                "la formulación del problema, las hipótesis de la investigación, los objetivos generales y específicos y las justificaciones teórica, "
+                "la formulación del problema, las hipótesis de la investigación, el objetivo general, los objetivos específicos y las justificaciones teórica, "
                 "práctica, social y ambiental. El Capítulo 2 desarrolla el marco teórico, articulando los antecedentes de investigación (nacionales e "
                 "internacionales), las bases teóricas de la gestión de operaciones de TI, la arquitectura Transformer, el ajuste fino con LoRA, la "
                 "generación aumentada por recuperación jerárquica (Sipán-STAIR) y la evaluación automatizada. El Capítulo 3 describe el marco metodológico, "
