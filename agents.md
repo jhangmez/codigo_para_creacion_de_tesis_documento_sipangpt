@@ -46,6 +46,7 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.11. Hito 11: Anonimización institucional, neutralización de marcas y definición cultural formal](#811-hito-11-anonimización-institucional-neutralización-de-marcas-y-definición-cultural-formal)
   - [8.12. Hito 12: Validación integral de auditoría de jurado, Cuarta Tanda de benchmark y calibración de arquitectura híbrida](#812-hito-12-validación-integral-de-auditoría-de-jurado-cuarta-tanda-de-benchmark-y-calibración-de-arquitectura-híbrida)
   - [8.13. Hito 13: Subsanación rigurosa de referencias reales desde outputs, eliminación de duplicado Green AI, reclasificación de antecedentes y creación de Anexo H](#813-hito-13-subsanación-rigurosa-de-referencias-reales-desde-outputs-eliminación-de-duplicado-green-ai-reclasificación-de-antecedentes-y-creación-de-anexo-h)
+  - [8.14. Hito 14: Corrección de imprecisiones conceptuales, armonización a 7 capítulos, brecha de antecedentes y transcripción depurada de Anexo H](#814-hito-14-corrección-de-imprecisiones-conceptuales-armonización-a-7-capítulos-brecha-de-antecedentes-y-transcripción-depurada-de-anexo-h)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -858,6 +859,16 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
 * **Calibración Fina de Auditoría Cruzada (PDF vs. COMPILACION_RESULTADOS_MARCO_TEORICO.md):**
   - **Asgari et al. (2025):** Se ajustó la redacción en la sección `2.2.2.2.b` para reflejar con exactitud literal la evidencia científica: plataforma CREOLA, taxonomía de errores sobre 12 999 oraciones anotadas por especialistas, cuantificación conjunta de la tasa de alucinación (*hallucination rate*, 1,47%) y tasa de omisión (*omission rate*, 3,45%).
   - **Babar et al. (2025):** Se alineó el nombre de la revista en las referencias al encabezado literal del PDF descargado bajo DOI `10.63125/grqtf978`: *Journal of Sustainable Development and Policy*, 1(1), 65–89.
+
+### 8.14. Hito 14: Corrección de imprecisiones conceptuales, armonización a 7 capítulos, brecha de antecedentes y transcripción depurada de Anexo H
+* **Ajuste de Extrapolación en Noguchi et al. (2016):** En la sección 1.1 se reformuló la referencia aclarando que el estudio analizó operaciones de servicio generales, siendo un principio directamente extrapolable y aplicable a los servicios tecnológicos educativos.
+* **Diferenciación Conceptual STAIR original vs. Sipán-STAIR:** En la sección 2.2.2.7 se explicitó que el STAIR original de Kumar et al. (2026) es un recuperador generativo sin base vectorial externa, mientras que Sipán-STAIR es una arquitectura híbrida que integra la poda jerárquica del árbol ToC con un pipeline RAG modular acoplado a indexación vectorial en PostgreSQL mediante `pgvector`.
+* **Precisión de Capas LoRA (Unsloth):** En la sección 2.2.2.5 se precisó que la inyección de adaptadores de bajo rango abarca tanto las proyecciones de atención como las capas lineales *feed-forward* (MLP), en total coherencia con el pipeline de entrenamiento ejecutado.
+* **Consumo Cualitativo en Justificación:** En la sección 1.4 se sustituyó el dato empírico prematuro de 14,6 W por una formulación cualitativa ("consumo eléctrico reducido propio de arquitecturas unificadas de borde"), reservando la cifra experimental para el Capítulo 4.
+* **Párrafo de Cierre y Brecha Metodológica en Antecedentes:** Se incorporó un párrafo de síntesis al término de la sección 2.1.2 destacando que los antecedentes previos se limitan a flujos estáticos o RAG plano vulnerable a fragmentación, y que ninguno contrastó empíricamente Fine-Tuning LoRA local frente a RAG jerárquico ToC en TI universitaria.
+* **Armonización de Estructura a 7 Capítulos:** En la sección 1.5 se alineó la descripción formal con los siete capítulos del índice de la tesis (1. Introducción, 2. Marco Teórico, 3. Marco Metodológico, 4. Resultados, 5. Discusión, 6. Conclusiones y 7. Recomendaciones).
+* **Estandarización Numérica y Conectores APA 7:** Se unificó a `1400 a 1500` (sin coma en cuatro dígitos en español) y se estandarizó el conector parentético uniforme `(Palilingan & Batmetan, 2018)`.
+* **Transcripción Integral y Depurada de Anexo H:** Se transcribieron las nueve preguntas y respuestas empíricas reales de la entrevista diagnóstica al personal de TI, suprimiendo de plano las dos preguntas con respuestas incompletas de la versión preliminar (`Especificar tipos de recursos.` y `Especificar.`).
 
 ---
 
