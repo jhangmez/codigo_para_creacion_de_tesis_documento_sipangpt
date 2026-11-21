@@ -185,7 +185,7 @@ Based on the preliminary information technology operations diagnosis reporting a
 | Figura 6: Consola administrativa RBAC para gestión de la base de conocimiento, conteo de fragmentos e ingesta documental RAG | 94 |
 | Figura 7: Módulo administrativo de políticas de recuperación semántica, control del umbral mínimo de similitud de coseno y cuotas de consumo | 95 |
 | Figura 8: Comparativa de exactitud fáctica porcentual por módulo temático entre Gemma-4 Fine-Tuned y Sipán-STAIR RAG (Cuarta Tanda) | 99 |
-| Figura 9: Distribución comparada de latencias totales de inferencia por módulo temático en la Cuarta Tanda (diagramas de caja) | 100 |
+| Figura 9: Comparativa de latencia media de inferencia por módulo temático en la Cuarta Tanda (segundos) | 100 |
 | Figura 10: Exactitud calibrada comparada por módulo temático obtenida mediante decisiones tipadas con TypeSafe AI Jev (System One) | 102 |
 | Figura 11: Calidad técnica y apego normativo medio por módulo temático (escala 0 a 3) según el evaluador TypeSafe AI Jev | 103 |
 
@@ -993,7 +993,7 @@ Con el corpus normalizado, el modelo ajustado (Rama A) y la arquitectura Sipán-
 
 La suite automatizada (`codigo_para_evaluar_sipangpt_benchmark`) consumió ambos enfoques en igualdad de condiciones frente al banco de pruebas de 50 preguntas (34 monoturno y 16 multiturno en cinco módulos). Para medir la exactitud fáctica sin caer en la fragilidad de métricas de superposición superficial de palabras (BLEU/ROUGE), se implementó el protocolo **Reference-Guided LLM-as-a-Judge** (Zheng et al., 2023) a temperatura determinista `0,0` con salida JSON estructurada mediante Pydantic v2 (`BenchmarkScorer`), forzando una cadena de pensamiento previa (*analisis_comparativo*, *omisiones_o_errores* y *alucinacion_detectada*) contra la respuesta de referencia (*Ground Truth*).
 
-Siguiendo la rúbrica de calificación ternaria aplicada en el antecedente regional de referencia (Anaya Sánchez & Rodríguez Mendoza, 2026), cada salida recibió la etiqueta **Correcta (`C = 1,0` punto)** cuando reprodujo todos los pasos indispensables y datos normativos exactos sin contradicciones; **Parcial (`P = 0,5` puntos)** cuando orientó coherentemente pero omitió un requisito o detalle operativo menor; e **Incorrecta (`I = 0,0` puntos)** ante alucinaciones fácticas, invención de plataformas/tasas o contradicción normativa. La exactitud porcentual global se calculó como el cociente entre la suma de puntos acumulados y el máximo posible (50,0 puntos), persistiendo cachés por caso para trazabilidad completa e integración paralela con métricas de latencia en milisegundos.
+Siguiendo la rúbrica de calificación ternaria aplicada en el antecedente regional de referencia (Anaya & Rodríguez, 2026), cada salida recibió la etiqueta **Correcta (`C = 1,0` punto)** cuando reprodujo todos los pasos indispensables y datos normativos exactos sin contradicciones; **Parcial (`P = 0,5` puntos)** cuando orientó coherentemente pero omitió un requisito o detalle operativo menor; e **Incorrecta (`I = 0,0` puntos)** ante alucinaciones fácticas, invención de plataformas/tasas o contradicción normativa. La exactitud porcentual global se calculó como el cociente entre la suma de puntos acumulados y el máximo posible (50,0 puntos), persistiendo cachés por caso para trazabilidad completa e integración paralela con métricas de latencia en milisegundos.
 
 ### 4.5.2. Resultados comparativos: Gemma-4 Fine-Tuned vs. Sipán-STAIR RAG
 
@@ -1040,9 +1040,9 @@ En la Cuarta Tanda oficial (Tabla 13 y Figura 8), **Sipán-STAIR RAG alcanzó 99
 Por módulo temático, Sipán-STAIR logró **100,00% de exactitud** en cuatro de los cinco módulos (Campus Virtual y Aprendizaje, Pagos y Cobranzas, Biblioteca Virtual y Normativa y Trámites), frente a tasas de 0,00% a 7,14% del modelo ajustado por pesos (Gao et al., 2023; Zhao et al., 2024). En Matrícula y Registros alcanzó **95,00%** (contra 10,00% en Fine-Tuning), registrándose allí el único caso parcial del sistema (caso #5, verificado con `alucinacion_detectada = False`), donde la respuesta proveyó el flujo normativo correcto pero generalizó etiquetas de botones de interfaz gráfica (`Vista Previa`, `Confirmar Matricula`). En cuanto al tiempo de respuesta (Figura 9), la inferencia remota de Gemma-4 promedió **13,64 s** (mediana 13,79 s; DE 2,52 s; rango 9,48–20,94 s), mientras Sipán-STAIR registró una media total de **45,00 s** (44 997,50 ms; mediana 38,26 s; DE 28,45 s; rango 29,24–176,02 s). La descomposición interna de latencias demuestra que la etapa de recuperación en PostgreSQL (`tiempo_busqueda_ms`) consumió solo **0,67 s promedio (mediana de 0,21 s)**, obedeciendo el tiempo restante exclusivamente al razonamiento profundo (*thinking process*) de `gemini-3.8-flash` para blindar el 99,00% de fidelidad normativa sin riesgo de desinformación (Google, 2026).
 
 **Figura 9**  
-*Distribución comparada de latencias totales de inferencia por módulo temático en la Cuarta Tanda (diagramas de caja)*
+*Comparativa de latencia media de inferencia por módulo temático en la Cuarta Tanda (segundos)*
 
-![Distribución comparada de latencias totales de inferencia por módulo temático en la Cuarta Tanda (diagramas de caja)](figures/figura_9_latencia_boxplots_t4.png)
+![Comparativa de latencia media de inferencia por módulo temático en la Cuarta Tanda (segundos)](figures/figura_9_latencia_boxplots_t4.png)
 
 *Nota.* Medición de tiempos de respuesta extremo a extremo en milisegundos/segundos durante la ejecución de la Cuarta Tanda (`N = 50` consultas independientes).
 

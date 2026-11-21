@@ -73,6 +73,7 @@ TABLE_SPECS: dict[str, dict] = {
         "headers": ["Métrica auditada", "Intervención usuario (human)", "Respuesta asistente (gpt)", "Conversación completa"],
         "widths_cm": [4.5, 3.5, 3.5, 3.5],
         "bold_last": False,
+        "compact": True,
         "page_break_before": False,
         "cached_pg": "76",
         "bm": "_RefTab7",
@@ -162,7 +163,7 @@ TABLE_SPECS: dict[str, dict] = {
         "headers": ["Criterio de ingeniería", "Arquitectura serverless convencional", "Despliegue elegido (Next.js standalone + Docker en VPS OVHcloud)"],
         "widths_cm": [3.3, 5.5, 6.2],
         "bold_last": False,
-        "page_break_before": True,
+        "page_break_before": False,
         "cached_pg": "90",
         "bm": "_RefTab11",
         "rows": [
@@ -180,7 +181,7 @@ TABLE_SPECS: dict[str, dict] = {
         "num": "Tabla 12",
         "title": "Progresión experimental comparativa de las cuatro tandas de evaluación automatizada (N = 50 casos Ground Truth)",
         "headers": ["Tanda", "Condición experimental y modelos evaluados", "Exactitud Gemma-4 FT", "Exactitud Sipán-STAIR RAG", "Latencia media FT / RAG", "Hallazgo metodológico clave"],
-        "widths_cm": [1.5, 4.1, 1.9, 2.2, 2.4, 2.9],
+        "widths_cm": [1.8, 3.9, 1.9, 2.2, 2.4, 2.8],
         "bold_last": True,
         "page_break_before": False,
         "cached_pg": "96",
@@ -341,7 +342,7 @@ FIGURE_SPECS: dict[str, dict] = {
     },
     "Figura 9": {
         "num": "Figura 9",
-        "title": "Distribución comparada de latencias totales de inferencia por módulo temático en la Cuarta Tanda (diagramas de caja)",
+        "title": "Comparativa de latencia media de inferencia por módulo temático en la Cuarta Tanda (segundos)",
         "rel_path": Path("figures") / "figura_9_latencia_boxplots_t4.png",
         "width_cm": 14.2,
         "cached_pg": "100",
@@ -804,8 +805,8 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "*alucinacion_detectada*) contra la respuesta de referencia (*Ground Truth*)."
         ),
         (
-            "Siguiendo la rúbrica de calificación ternaria aplicada en el antecedente regional de referencia (Anaya "
-            "Sánchez & Rodríguez Mendoza, 2026), cada salida recibió la etiqueta **Correcta (`C = 1,0` punto)** cuando "
+            "Siguiendo la rúbrica de calificación ternaria aplicada en el antecedente regional de referencia (Anaya & "
+            "Rodríguez, 2026), cada salida recibió la etiqueta **Correcta (`C = 1,0` punto)** cuando "
             "reprodujo todos los pasos indispensables y datos normativos exactos sin contradicciones; **Parcial "
             "(`P = 0,5` puntos)** cuando orientó coherentemente pero omitió un requisito o detalle operativo menor; e "
             "**Incorrecta (`I = 0,0` puntos)** ante alucinaciones fácticas, invención de plataformas/tasas o "
@@ -994,6 +995,7 @@ def build_apa_table_docx(
     rows: list[list[str]],
     col_widths_cm: list[float],
     bold_last_row: bool = False,
+    compact_table: bool = False,
 ):
     """Construye tabla APA 7 (15,0 cm / 8504 dxa, bordes horizontales, fila 0 keep_with_next)."""
     tbl = doc.add_table(rows=1 + len(rows), cols=len(headers))
@@ -1028,12 +1030,13 @@ def build_apa_table_docx(
             """
         )
     )
+    mar_v = 45 if compact_table else 70
     tbl_pr.append(
         parse_xml(
             f"""
             <w:tblCellMar {ns_w}>
-                <w:top w:w="70" w:type="dxa"/>
-                <w:bottom w:w="70" w:type="dxa"/>
+                <w:top w:w="{mar_v}" w:type="dxa"/>
+                <w:bottom w:w="{mar_v}" w:type="dxa"/>
                 <w:left w:w="90" w:type="dxa"/>
                 <w:right w:w="90" w:type="dxa"/>
             </w:tblCellMar>
@@ -1047,7 +1050,15 @@ def build_apa_table_docx(
     for w_dxa in col_widths_dxa:
         tbl_grid.append(parse_xml(f'<w:gridCol {ns_w} w:w="{w_dxa}"/>'))
 
-    def set_cell(cell, w_dxa: int, text: str, header: bool = False, bold_cell: bool = False, align=WD_ALIGN_PARAGRAPH.LEFT):
+    def set_cell(
+        cell,
+        w_dxa: int,
+        text: str,
+        header: bool = False,
+        bold_cell: bool = False,
+        align=WD_ALIGN_PARAGRAPH.LEFT,
+        keep_next: bool = False,
+    ):
         tc_pr = cell._tc.get_or_add_tcPr()
         old_w = tc_pr.find(f"{{{W_NS}}}tcW")
         if old_w is not None:
@@ -1071,10 +1082,10 @@ def build_apa_table_docx(
         p = cell.paragraphs[0]
         strip_all_children_except_ppr(p)
         p.alignment = align
-        p.paragraph_format.line_spacing = 1.15
+        p.paragraph_format.line_spacing = 1.08 if compact_table else 1.15
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(2)
-        if header:
+        p.paragraph_format.space_after = Pt(0.5 if compact_table else 2)
+        if header or keep_next:
             p.paragraph_format.keep_with_next = True
         add_formatted_runs(p, text, font_size_pt=9.5, force_bold=header or bold_cell)
 
@@ -1093,7 +1104,14 @@ def build_apa_table_docx(
             is_bold = (bold_last_row and is_last) or (c_idx == 0)
             compact = cell_text.replace("(", "").replace(")", "").replace("/", "").replace("%", "").replace(",", "").replace(" ", "")
             align = WD_ALIGN_PARAGRAPH.CENTER if compact.isdigit() else WD_ALIGN_PARAGRAPH.LEFT
-            set_cell(row.cells[c_idx], col_widths_dxa[c_idx], cell_text, bold_cell=is_bold, align=align)
+            set_cell(
+                row.cells[c_idx],
+                col_widths_dxa[c_idx],
+                cell_text,
+                bold_cell=is_bold,
+                align=align,
+                keep_next=(compact_table and is_last),
+            )
 
     for c_idx in range(len(headers)):
         tc_pr = tbl.cell(len(rows), c_idx)._tc.get_or_add_tcPr()
@@ -1112,11 +1130,12 @@ def build_apa_table_docx(
 def insert_apa_table_block(doc, anchor_next_p, table_id: str, bm_id: int) -> None:
     """Inserta título APA 7 (2 líneas), tabla y nota fuente antes de `anchor_next_p`."""
     spec = TABLE_SPECS[table_id]
+    is_compact = spec.get("compact", False)
     p_num = anchor_next_p.insert_paragraph_before("")
     p_num.style = doc.styles["Normal"]
     p_num.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p_num.paragraph_format.space_before = Pt(8)
-    p_num.paragraph_format.space_after = Pt(2)
+    p_num.paragraph_format.space_before = Pt(6 if is_compact else 8)
+    p_num.paragraph_format.space_after = Pt(1 if is_compact else 2)
     p_num.paragraph_format.line_spacing = 1.15
     p_num.paragraph_format.keep_with_next = True
     if spec["page_break_before"]:
@@ -1133,13 +1152,20 @@ def insert_apa_table_block(doc, anchor_next_p, table_id: str, bm_id: int) -> Non
     p_title.paragraph_format.keep_with_next = True
     add_formatted_runs(p_title, f"*{spec['title']}*", font_size_pt=12.0)
 
-    tbl = build_apa_table_docx(doc, spec["headers"], spec["rows"], spec["widths_cm"], bold_last_row=spec["bold_last"])
+    tbl = build_apa_table_docx(
+        doc,
+        spec["headers"],
+        spec["rows"],
+        spec["widths_cm"],
+        bold_last_row=spec["bold_last"],
+        compact_table=is_compact,
+    )
     anchor_next_p._p.addprevious(tbl._tbl)
 
     p_src = anchor_next_p.insert_paragraph_before("")
     p_src.style = doc.styles["Normal"]
     p_src.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p_src.paragraph_format.space_before = Pt(4)
+    p_src.paragraph_format.space_before = Pt(3 if is_compact else 4)
     p_src.paragraph_format.space_after = Pt(8)
     p_src.paragraph_format.line_spacing = 1.15
     add_formatted_runs(p_src, spec["source"], font_size_pt=10.0)
