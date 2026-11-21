@@ -102,6 +102,7 @@ Based on the preliminary information technology operations diagnosis reporting a
 | 2.2.4.5. PostgreSQL y Extensión pgvector | 33 |
 | 2.2.4.6. Prisma ORM | 34 |
 | 2.2.4.7. Contenerización con Docker, CI/CD (GitHub Actions / GHCR) y Redes de Borde (Cloudflare) | 34 |
+| 2.2.4.8. Marcos metodológicos de proceso y gestión ágil (CRISP-DM / CRISP-ML(Q) y Kanban) | 35 |
 | 2.3. Operacionalización de variables | 35 |
 | 2.3.1. Definición conceptual | 35 |
 | 2.3.2. Definición operativa | 35 |
@@ -481,6 +482,14 @@ La automatización de la entrega se soporta en un flujo de Integración y Despli
 
 En la capa perimetral y de entrega global de tráfico, la plataforma gestiona el dominio público `sipangpt.com` a través de la infraestructura de red de borde de Cloudflare, Inc. (2026), integrando resolución DNS autoritativa, cifrado SSL/TLS de extremo a extremo y almacenamiento en caché de activos estáticos en el borde para optimizar los tiempos de carga hacia la comunidad académica. De forma articulada, la comunicación hacia el nodo local de inferencia alojado en el equipo Apple Silicon M4 se encapsula mediante *Cloudflare Tunnels* bajo el modelo *Zero Trust* (Cloudflare, Inc., 2026), estableciendo un conducto cifrado saliente que expone el subdominio de inferencia (`ai-desa.sipangpt.com`) hacia el flujo productivo sin exponer direcciones IP locales ni abrir puertos públicos en la red del nodo.
 
+#### 2.2.4.8. Marcos metodológicos de proceso y gestión ágil (CRISP-DM / CRISP-ML(Q) y Kanban)
+
+El desarrollo de aplicaciones basadas en aprendizaje automático e inteligencia artificial conversacional supera el alcance de los ciclos de vida tradicionales de ingeniería de software debido a la dependencia central de los datos, la naturaleza experimental del modelado y la degradación potencial del desempeño en entornos dinámicos (Crespí et al., 2025). Aunque el estándar de facto CRISP-DM (*Cross-Industry Standard Process for Data Mining*) consolidó una estructura iterativa no lineal en seis fases (comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue), fue concebido originalmente para proyectos de minería de datos y carece de mecanismos explícitos de aseguramiento continuo de la calidad y mantenimiento en producción (Crespí et al., 2025; Studer et al., 2021). Para subsanar estas limitaciones, Studer et al. (2021) formularon CRISP-ML(Q) (*Cross-Industry Standard Process for Machine Learning with Quality Assurance*), modelo neutral respecto a la industria y la aplicación que introduce dos transformaciones estructurales clave: la integración de la comprensión del negocio y de los datos en una fase inicial unificada dada su estrecha interdependencia sobre la factibilidad del proyecto, así como la incorporación de una sexta fase dedicada al monitoreo y mantenimiento continuo del modelo desplegado.
+
+Un aporte central de CRISP-ML(Q) consiste en integrar de forma transversal una metodología de aseguramiento de calidad (QA) basada en la identificación de riesgos y en criterios de éxito definidos desde la comprensión del negocio para cada tarea del ciclo de vida (Studer et al., 2021). Este rigor metodológico abarca la verificación de la calidad de los datos, la reproducibilidad de métodos y resultados durante el modelado, la evaluación sobre conjuntos de prueba independientes y el monitoreo posterior al despliegue para mitigar la degradación del desempeño (Crespí et al., 2025; Studer et al., 2021). Complementariamente, en coherencia con el enfoque de inteligencia artificial eficiente (*Green AI*; Schwartz et al., 2020), Garg y Mittal (2026) extendieron este marco hacia CRISP-ML(QS) (*Quality and Sustainability assurance*) tras una revisión sistemática de 171 estudios, promoviendo un ciclo de desarrollo consciente del consumo energético mediante conjuntos de datos más pequeños, modelos compactos obtenidos por cuantización y estrategias de contenerización con despliegue cercano a la fuente de datos. Esta base metodológica fundamenta formalmente la adaptación iterativa aplicada al desarrollo y evaluación comparativa del presente asistente conversacional.
+
+Mientras CRISP-ML(Q) gobierna la secuencia macro de fases científicas y sus controles de calidad, la ejecución operativa diaria de las tareas de ingeniería de software, preparación documental e integración web requiere un marco ágil adaptable a la incertidumbre técnica propia de los sistemas de inteligencia artificial (Crespí et al., 2025). En este sentido, el método ágil Kanban proporciona una estrategia de gestión de flujo orientada a optimizar la entrega continua de valor mediante la visualización explícita del trabajo en tableros de estado, la definición formal del flujo de trabajo (*Definition of Workflow*) y el control explícito del trabajo en curso (*Work in Progress*, WIP), que configura un sistema de arrastre (*pull system*) para prevenir sobrecargas y cuellos de botella (Coleman & Vacanti, 2025). Asimismo, la literatura de ingeniería de software respalda que el monitoreo continuo del flujo y la limitación del WIP favorecen el enfoque técnico, la detección temprana de bloqueos y la adaptabilidad iterativa sin la rigidez de iteraciones de duración fija (Alaidaros et al., 2021), práctica ya adoptada en el desarrollo de chatbots universitarios a nivel nacional (Lopez & Segura, 2023; Veliz & Velásquez, 2024).
+
 ## 2.3. Operacionalización de variables
 
 La presente investigación se articula en torno a un esquema bivariable de relación causal-explicativa, conformado por una variable independiente ($X$: *Chatbot basado en Transformers*) y una variable dependiente ($Y$: *Eficiencia y calidad de la atención en operaciones de TI*). Tomando como punto de partida la matriz preliminar declarada en el proyecto de investigación aprobado, se actualizaron y precisaron sus dimensiones, indicadores e instrumentos para corresponder fielmente con la arquitectura experimental ejecutada y las mediciones empíricas reales del sistema: evaluación objetiva de Exactitud Fáctica (`C` / `P` / `I`), Tasa de Alucinación y Latencia Media en segundos sobre un banco de pruebas de 50 casos, complementada con evaluación de usabilidad en la escala SUS y satisfacción del usuario final.
@@ -725,6 +734,8 @@ La variable dependiente ($Y$) se operacionaliza mediante tres dimensiones alinea
 
 Adamopoulou, E., & Moussiades, L. (2020). Chatbots: History, technology, and applications. *Machine Learning with Applications*, 2, Artículo 100006. https://doi.org/10.1016/j.mlwa.2020.100006
 
+Alaidaros, H., Omar, M., & Romli, R. (2021). The state of the art of agile Kanban method: Challenges and opportunities. *Independent Journal of Management & Production*, 12(8), 2535–2550. https://doi.org/10.14807/ijmp.v12i8.1482
+
 Anaya Sánchez, J. D., & Rodríguez Mendoza, M. A. (2026). *Chatbot conversacional basado en inteligencia artificial para optimizar la atención de consultas frecuentes en el Área de Admisión de la Universidad Nacional Pedro Ruiz Gallo* [Tesis de pregrado, Universidad Nacional Pedro Ruiz Gallo]. Repositorio Institucional UNPRG.
 
 Apple Inc. (2024). *Metal Performance Shaders framework documentation*. Apple Developer Documentation. https://developer.apple.com/documentation/metalperformanceshaders
@@ -749,6 +760,10 @@ Choque Díaz, M. L. (2018). *Chatbot académico utilizando tecnologías cognitiv
 
 Cloudflare, Inc. (2026). *Cloudflare Tunnel and SSL/TLS edge network documentation*. Cloudflare Developers. https://developers.cloudflare.com/tunnel/
 
+Coleman, J., & Vacanti, D. (2025). *The Kanban guide*. KanbanGuides.org. https://kanbanguides.org/the-kanban-guide/2025.5/
+
+Crespí, A., Mesquida, A.-L., Monserrat, M., & Mas, A. (2025). Lifecycle models in machine learning development. *Expert Systems*, 42(4), Artículo e70029. https://doi.org/10.1111/exsy.70029
+
 Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E. (2024). Large legal fictions: Profiling legal hallucinations in large language models. *Journal of Legal Analysis*, 16(1), 64–93. https://doi.org/10.1093/jla/laae003
 
 De La Cruz De La Cruz, E., & Mere Hernández, F. A. (2023). *Chatbot interactivo con inteligencia artificial para el aprendizaje significativo del curso de Algoritmos en estudiantes de Ingeniería de Sistemas* [Tesis de pregrado, Universidad Nacional San Luis Gonzaga]. Repositorio Institucional UNICA.
@@ -768,6 +783,8 @@ Fawcett, T. (2006). An introduction to ROC analysis. *Pattern Recognition Letter
 Fielding, R. T. (2000). *Architectural styles and the design of network-based software architectures* [Tesis doctoral, University of California, Irvine]. https://roy.gbiv.com/pubs/dissertation/fielding_dissertation.pdf
 
 Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., Dai, Y. Q., Sun, J., Wang, M., & Wang, H. (2023). Retrieval-augmented generation for large language models: A survey. *arXiv preprint arXiv:2312.10997*. https://doi.org/10.48550/arXiv.2312.10997
+
+Garg, S., & Mittal, G. (2026). CRISP-ML(QS): Embedding sustainability in AI-ML development lifecycle. *International Journal of Mathematical, Engineering and Management Sciences*, 11(5), 2079–2104. https://doi.org/10.33889/IJMEMS.2026.11.5.083
 
 Garibay Ornelas, F. A. (2020). *Diseño e implementación de un asistente virtual (chatbot) para ofrecer atención a los clientes de una aerolínea mexicana por medio de sus canales conversacionales* [Tesis de maestría, INFOTEC Centro de Investigación e Innovación en Tecnologías de la Información y Comunicación]. Repositorio Institucional INFOTEC. http://infotec.repositorioinstitucional.mx/jspui/handle/1027/402
 
@@ -866,6 +883,8 @@ Sarthi, P., Abdullah, S., Tuli, A., Khanna, S., Goldie, A., & Manning, C. D. (20
 Schwartz, R., Dodge, J., Smith, N. A., & Etzioni, O. (2020). Green AI. *Communications of the ACM*, 63(12), 54–63. https://doi.org/10.1145/3381831
 
 Serrano, J., Faustino, J., Adriano, D., Pereira, R., & da Silva, M. M. (2021). An IT service management literature review: Challenges, benefits, opportunities and implementation practices. *Information*, 12(3), Artículo 111. https://doi.org/10.3390/info12030111
+
+Studer, S., Bui, T. B., Drescher, C., Hanuschkin, A., Winkler, L., Peters, S., & Müller, K.-R. (2021). Towards CRISP-ML(Q): A machine learning process model with quality assurance methodology. *Machine Learning and Knowledge Extraction*, 3(2), 392–413. https://doi.org/10.3390/make3020020
 
 Unión Europea. (2024). Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial). *Diario Oficial de la Unión Europea*, L 2024/1689. https://data.europa.eu/eli/reg/2024/1689/oj
 
