@@ -105,7 +105,7 @@ Based on the preliminary information technology operations diagnosis reporting a
 | 2.3. Operacionalización de variables | 35 |
 | 2.3.1. Definición conceptual | 35 |
 | 2.3.2. Definición operativa | 35 |
-| Tabla 2: Operacionalización de variables del proyecto | 36 |
+| Tabla 1: Operacionalización de variables del proyecto | 36 |
 | **3. DISEÑO METODOLÓGICO** | 37 |
 | 3.1. Tipo de investigación | 37 |
 | 3.2. Metodología empleada: CRISP-DM adaptada a IA Conversacional | 37 |
@@ -178,6 +178,10 @@ Based on the preliminary information technology operations diagnosis reporting a
 ---
 
 # Índice de tablas
+
+| Tabla | Pág. |
+| :--- | :---: |
+| Tabla 1: Operacionalización de variables del proyecto | 51 |
 
 ---
 
@@ -441,7 +445,7 @@ Apoyado en los principios de diseño SOLID (especialmente el Principio de Respon
 
 La comunicación desacoplada entre la interfaz de usuario del navegador y la lógica de recuperación y generación en el servidor se fundamenta en el estilo arquitectónico *Representational State Transfer* (REST), formalizado por Fielding (2000). REST restringe la arquitectura distribuida mediante principios como la interfaz uniforme sobre HTTP, la identificación inequívoca de recursos, la interacción sin estado (*stateless*) entre peticiones y la separación estricta cliente-servidor, propiedades que favorecen la escalabilidad, la visibilidad de trazas y la interoperabilidad de servicios web modernos.
 
-No obstante, la naturaleza secuencial de generación de texto de los modelos de lenguaje requiere entregar los tokens progresivamente al usuario a medida que se producen para evitar esperas opacas hasta el término completo de la inferencia. Para resolver este flujo unidireccional en tiempo real, el sistema emplea el protocolo estándar *Server-Sent Events* (SSE), especificado por la recomendación W3C de Hickson (2015), el cual establece un canal persistente sobre HTTP estándar mediante el tipo de contenido `text/event-stream`. A diferencia de *WebSockets*, diseñados para comunicación bidireccional de estado complejo con mayor sobrecarga de infraestructura en entornos serverless, SSE opera de forma nativa sobre HTTP/1.1 y HTTP/2, ofrece reconexión automática integrada y reduce la latencia percibida de primera respuesta en aplicaciones conversacionales.
+No obstante, la naturaleza secuencial de generación de texto de los modelos de lenguaje requiere entregar los tokens progresivamente al usuario a medida que se producen para evitar esperas opacas hasta el término completo de la inferencia. Para resolver este flujo unidireccional en tiempo real, el sistema emplea el protocolo estándar *Server-Sent Events* (SSE), especificado por la recomendación W3C de Hickson (2015), el cual establece un canal persistente sobre HTTP estándar mediante el tipo de contenido `text/event-stream`. A diferencia de *WebSockets*, diseñados para comunicación bidireccional de estado complejo con mayor sobrecarga de infraestructura en arquitecturas web modernas y contenerizadas, SSE opera de forma nativa sobre HTTP/1.1 y HTTP/2, ofrece reconexión automática integrada y reduce la latencia percibida de primera respuesta en aplicaciones conversacionales.
 
 #### 2.2.4.3. Control de Acceso Basado en Roles (RBAC)
 
@@ -467,7 +471,7 @@ En términos de despliegue operativo, la plataforma adopta una separación estri
 
 La comunicación estructurada entre la aplicación backend en TypeScript y el motor relacional PostgreSQL se gestiona mediante Prisma ORM (Prisma Data, 2024), un mapeador objeto-relacional de nueva generación centrado en seguridad de tipos estática (*type-safety*). A partir de un archivo de esquema declarativo único que describe modelos, relaciones e índices institucionales, Prisma genera automáticamente un cliente de consultas fuertemente tipado que valida en tiempo de compilación la estructura de cada lectura y escritura, previniendo errores silenciosos de discrepancia entre tipos de dominio y columnas de base de datos.
 
-Adicionalmente, Prisma ORM (Prisma Data, 2024) incorpora un sistema determinístico de migraciones versionadas que garantiza la reproducibilidad exacta del esquema entre entornos de desarrollo, pruebas y producción, junto con un motor de consultas compilado en Rust y gestión eficiente de agrupamiento de conexiones (*connection pooling*). En sistemas *serverless* donde coexisten invocaciones concurrentes de consultas vectoriales y auditorías de diálogos, el manejo tipado de transacciones y la compatibilidad con consultas nativas parametrizadas para operadores de `pgvector` fortalecen la mantenibilidad y seguridad ante inyección SQL.
+Adicionalmente, Prisma ORM (Prisma Data, 2024) incorpora un sistema determinístico de migraciones versionadas que garantiza la reproducibilidad exacta del esquema entre entornos de desarrollo, pruebas y producción, junto con un motor de consultas compilado en Rust y gestión eficiente de agrupamiento de conexiones (*connection pooling*). En entornos contenerizados y *serverless* donde coexisten invocaciones concurrentes de consultas vectoriales y auditorías de diálogos, el manejo tipado de transacciones y la compatibilidad con consultas nativas parametrizadas para operadores de `pgvector` fortalecen la mantenibilidad y seguridad ante inyección SQL.
 
 #### 2.2.4.7. Contenerización con Docker, CI/CD (GitHub Actions / GHCR) y Redes de Borde (Cloudflare)
 
@@ -493,7 +497,7 @@ La variable independiente ($X$) se operacionaliza mediante dos dimensiones obser
 
 La variable dependiente ($Y$) se operacionaliza mediante tres dimensiones alineadas con los instrumentos efectivamente ejecutados en el estudio: (i) *Eficiencia operativa en el soporte*, medida por la reducción del tiempo de atención de primer contacto (FRT y latencia media en segundos frente al rango diagnóstico histórico de 5 minutos a 72 horas registrado en el Anexo H) junto con la disponibilidad continua 24/7 del canal digital; (ii) *Calidad y fidelidad de la atención asistencial*, medida por la tasa de resolución correcta en primer contacto con citación normativa verificable (Anexo F) y control efectivo de desinformación procedimental; y (iii) *Usabilidad y satisfacción del usuario final*, medida directamente en usuarios reales mediante la Escala de Usabilidad del Sistema (SUS, puntaje de 0 a 100; Brooke, 1996; Anexo G) y la encuesta de satisfacción del usuario final (Winkler et al., 2020).
 
-### Tabla 2: Operacionalización de variables del proyecto
+### Tabla 1: Operacionalización de variables del proyecto
 
 | Variable | Dimensiones | Indicadores | Escala / Unidad | Instrumentos |
 | :--- | :--- | :--- | :--- | :--- |
@@ -875,7 +879,7 @@ Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Ka
 
 Veliz Maza, J. E., & Velásquez Fernández, A. A. (2024). *Asistente virtual conversacional mediante un chatbot interactivo integrado a WhatsApp para la atención de consultas sobre procesos de gestión académica en la Universidad Nacional Pedro Ruiz Gallo* [Tesis de pregrado, Universidad Nacional Pedro Ruiz Gallo]. Repositorio Institucional UNPRG.
 
-Vercel. (2024). *Next.js App Router and Vercel deployment documentation*. Vercel Inc. https://nextjs.org/docs/app
+Vercel. (2024). *Next.js App Router documentation*. Vercel Inc. https://nextjs.org/docs/app
 
 Voita, E., Talbot, D., Moiseev, F., Sennrich, R., & Titov, I. (2019). Analyzing multi-head self-attention: Specialized heads do the heavy lifting, the rest can be pruned. *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, 5797–5808. https://doi.org/10.18653/v1/p19-1580
 
