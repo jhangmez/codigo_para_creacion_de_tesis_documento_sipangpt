@@ -313,9 +313,9 @@ CHAPTER_3_CONTENT: dict[str, list] = {
             "Respecto a su profundidad analítica, la investigación reviste un **alcance explicativo-correlacional**, dado "
             "que trasciende el inventario descriptivo de la demanda de soporte para explicar causalmente cómo la "
             "implementación de una arquitectura conversacional basada en Transformers con recuperación jerárquica "
-            "(variable independiente $X$) incide sobre la reducción de los tiempos de primera respuesta, el incremento de "
+            "(variable independiente X) incide sobre la reducción de los tiempos de primera respuesta, el incremento de "
             "la exactitud fáctica normativa, la mitigación de alucinaciones y la usabilidad percibida por el usuario final "
-            "(variable dependiente $Y$), en convergencia con los modelos explicativos de adopción y calidad de servicio "
+            "(variable dependiente Y), en convergencia con los modelos explicativos de adopción y calidad de servicio "
             "conversacional en educación superior (Gelibolu, 2026; Promsiri et al., 2025; Serrano et al., 2021)."
         ),
         (

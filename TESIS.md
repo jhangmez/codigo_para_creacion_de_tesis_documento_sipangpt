@@ -106,7 +106,6 @@ Based on the preliminary information technology operations diagnosis reporting a
 | 2.3. Operacionalización de variables | 35 |
 | 2.3.1. Definición conceptual | 35 |
 | 2.3.2. Definición operativa | 35 |
-| Tabla 1: Operacionalización de variables del proyecto | 36 |
 | **3. DISEÑO METODOLÓGICO** | 37 |
 | 3.1. Tipo de investigación | 37 |
 | 3.2. Metodología empleada: CRISP-DM adaptada a IA Conversacional | 37 |
@@ -178,7 +177,7 @@ Based on the preliminary information technology operations diagnosis reporting a
 
 | Figura | Pág. |
 | :--- | :---: |
-| Figura 1: Flujo de trabajo extremo a extremo del sistema SipánGPT | 58 |
+| Figura 1: Flujo de trabajo extremo a extremo del sistema SipánGPT | 64 |
 
 ---
 
@@ -186,11 +185,11 @@ Based on the preliminary information technology operations diagnosis reporting a
 
 | Tabla | Pág. |
 | :--- | :---: |
-| Tabla 1: Operacionalización de variables del proyecto | 51 |
-| Tabla 2: Mapeo operativo de las seis fases de CRISP-ML(Q) y prácticas sostenibles de CRISP-ML(QS) | 56 |
-| Tabla 3: Estructura operativa, políticas explícitas y límites WIP del tablero Kanban del proyecto | 60 |
-| Tabla 4: Catálogo de la muestra documental institucional (13 documentos) y distribución de cuotas | 62 |
-| Tabla 5: Especificaciones técnicas y función operativa de los dos nodos de hardware implementados | 65 |
+| Tabla 1: Operacionalización de variables del proyecto | 56 |
+| Tabla 2: Mapeo operativo de las seis fases de CRISP-ML(Q) y prácticas sostenibles de CRISP-ML(QS) | 61 |
+| Tabla 3: Estructura operativa, políticas explícitas y límites WIP del tablero Kanban del proyecto | 65 |
+| Tabla 4: Catálogo de la muestra documental institucional (13 documentos) y distribución de cuotas | 67 |
+| Tabla 5: Especificaciones técnicas y función operativa de los dos nodos de hardware implementados | 72 |
 
 ---
 
@@ -526,7 +525,8 @@ La variable independiente ($X$) se operacionaliza mediante dos dimensiones obser
 
 La variable dependiente ($Y$) se operacionaliza mediante tres dimensiones alineadas con los instrumentos efectivamente ejecutados en el estudio: (i) *Eficiencia operativa en el soporte*, medida por la reducción del tiempo de atención de primer contacto (FRT y latencia media en segundos frente al rango diagnóstico histórico de 5 minutos a 72 horas registrado en el Anexo H) junto con la disponibilidad continua 24/7 del canal digital; (ii) *Calidad y fidelidad de la atención asistencial*, medida por la tasa de resolución correcta en primer contacto con citación normativa verificable (Anexo F) y control efectivo de desinformación procedimental; y (iii) *Usabilidad y satisfacción del usuario final*, medida directamente en usuarios reales mediante la Escala de Usabilidad del Sistema (SUS, puntaje de 0 a 100; Brooke, 1996; Anexo G) y la encuesta de satisfacción del usuario final adaptada de instrumentos validados en educación superior (Gelibolu, 2026; Yu et al., 2024).
 
-### Tabla 1: Operacionalización de variables del proyecto
+**Tabla 1**  
+*Operacionalización de variables del proyecto*
 
 | Variable | Dimensiones | Indicadores | Escala / Unidad | Instrumentos |
 | :--- | :--- | :--- | :--- | :--- |
@@ -550,7 +550,7 @@ En continuidad metodológica con el proyecto de tesis aprobado y en consonancia 
 
 De acuerdo con su finalidad operativa, el estudio corresponde a una **investigación aplicada**, por cuanto orienta el conocimiento científico del Procesamiento de Lenguaje Natural y la gestión de servicios de TI hacia el diseño, construcción, despliegue y validación empírica de un artefacto tecnológico concreto capaz de resolver una problemática institucional verificada en la atención estudiantil y docente (Banu, 2023; Serrano et al., 2021). Al articular principios de arquitectura limpia y estándares de calidad de software (International Organization for Standardization [ISO], 2023; Martin, 2017), los resultados trascienden la descripción teórica para entregar una plataforma web ejecutable en entorno productivo.
 
-Respecto a su profundidad analítica, la investigación reviste un **alcance explicativo-correlacional**, dado que trasciende el inventario descriptivo de la demanda de soporte para explicar causalmente cómo la implementación de una arquitectura conversacional basada en Transformers con recuperación jerárquica (variable independiente $X$) incide sobre la reducción de los tiempos de primera respuesta, el incremento de la exactitud fáctica normativa, la mitigación de alucinaciones y la usabilidad percibida por el usuario final (variable dependiente $Y$), en convergencia con los modelos explicativos de adopción y calidad de servicio conversacional en educación superior (Gelibolu, 2026; Promsiri et al., 2025; Serrano et al., 2021).
+Respecto a su profundidad analítica, la investigación reviste un **alcance explicativo-correlacional**, dado que trasciende el inventario descriptivo de la demanda de soporte para explicar causalmente cómo la implementación de una arquitectura conversacional basada en Transformers con recuperación jerárquica (variable independiente X) incide sobre la reducción de los tiempos de primera respuesta, el incremento de la exactitud fáctica normativa, la mitigación de alucinaciones y la usabilidad percibida por el usuario final (variable dependiente Y), en convergencia con los modelos explicativos de adopción y calidad de servicio conversacional en educación superior (Gelibolu, 2026; Promsiri et al., 2025; Serrano et al., 2021).
 
 En cuanto a la estrategia de contrastación empírica, se ejecutó un **diseño cuasi-experimental con post-prueba**, reconocido en la literatura sobre chatbots como idóneo cuando la intervención tecnológica se evalúa en ecosistemas institucionales reales donde no resulta factible la asignación aleatoria de usuarios ni grupos de control aislados de la comunidad académica (Følstad et al., 2021). Operativamente, este diseño articuló una contrastación experimental intra-sujeto sobre el mismo banco de pruebas ciego de 50 casos entre dos condiciones tecnológicas independientes (Rama A mediante ajuste fino LoRA frente a Rama B mediante arquitectura híbrida Sipán-STAIR RAG) bajo parámetros controlados de inferencia y auditoría (Studer et al., 2021), complementada con mediciones post-prueba de usabilidad SUS con usuarios reales y contrastación temporal frente al rango histórico de atención de 5 minutos a 72 horas documentado en el diagnóstico situacional (ver Anexo H; AXELOS, 2019; Brooke, 1996).
 
