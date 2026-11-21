@@ -38,7 +38,7 @@ El sistema resuelve las limitaciones de edición remota en Word Online y provee 
    - **0 guiones largos o em-dashes (`—`):** Normalización a paréntesis o comas explicativas para evitar inconsistencias tipográficas.
    - **0 citas numéricas entre corchetes:** Adhesión estricta al sistema autor-año de las normas APA 7ma edición.
 6. **Gestión Dinámica de Referencias:**
-   - Compilación y ordenamiento alfabético automatizado (con normalización Unicode de tildes) de **54 fuentes bibliográficas** consolidadas en el Capítulo 8 (32 teóricas/metodológicas verificadas desde `outputs/` y 22 antecedentes nacionales e internacionales), aplicando sangría francesa de 1,27 cm (0,5 pulg.) e interlineado 1.5.
+   - Compilación y ordenamiento alfabético automatizado (con normalización Unicode de tildes y política de solo-inserción) de **92 fuentes bibliográficas** consolidadas en el Capítulo 8 (antecedentes nacionales e internacionales, bases teóricas de Transformers/RAG/LLM-as-a-Judge, infraestructura real Docker/GHCR/Cloudflare, literatura Open Access 2024–2026 de calidad de servicio/satisfacción y marcos metodológicos CRISP-ML(Q)/CRISP-ML(QS)/Kanban), aplicando sangría francesa de 1,27 cm (0,5 pulg.) e interlineado 1.5.
 
 ---
 
@@ -59,9 +59,16 @@ codigo_para_creacion_de_tesis_documento_sipangpt/
     ├── audit_style_grammar.py# Validador regex de directivas académicas (0 comas Oxford, 0 em-dashes, 0 [1])
     ├── apply_page_numbering.py # Inyección de foliación automática OpenXML en pie derecho
     ├── anonymize_institution.py # Anonimización institucional y neutralización regional SipánGPT
-    ├── apply_audit_revisions.py # Consolidación de 54 referencias reales APA 7, reordenamiento y Anexo H
+    ├── apply_audit_revisions.py # Consolidación de referencias reales APA 7, reordenamiento y Anexo H
     ├── apply_puntos_3_4.py   # Corrección de Ramírez, pleonasmo y siglas en mayúsculas (LLMs, human-AI)
     ├── apply_hipotesis_muestra.py # Reincorporación de hipótesis en Capítulo 1 y precisión muestral en Resumen
+    ├── apply_hito17_fixes.py # Concisión de Resumen/Abstract, eliminación de página en blanco y Neumann (2025)
+    ├── apply_cap2_completo.py# Redacción de las 19 subsecciones de 2.2, 2.3, tabla APA 7 y 28 referencias
+    ├── apply_infra_cap2.py   # Actualización a Docker multietapa, GitHub Actions/GHCR, Cloudflare y VPS OVHcloud
+    ├── apply_pulido_cap2.py  # Ajuste de anchos de columna, renumeración a Tabla 1 e Índice de tablas
+    ├── apply_reemplazo_refs_oa.py # Reemplazo de citas antiguas/cerradas por artículos Open Access (2024–2026)
+    ├── fix_semver_docx.py    # Corrección tipográfica de comodines de versión semántica (v*.*.*) en 2.2.4.7
+    ├── apply_2248_metodologia.py # Incorporación de 2.2.4.8 (CRISP-DM / CRISP-ML(Q) y Kanban) y 5 refs OA
     ├── update_resumen_benchmark.py # Sincronización de métricas del benchmark en Resumen/Abstract
     └── evidence_tools/       # Utilidades de procesamiento de evidencia científica bibliográfica
         ├── __init__.py
@@ -132,16 +139,16 @@ python3 scripts/update_resumen_benchmark.py
 
 | Sección de la Tesis | Estado | Contenido Incorporado |
 | :--- | :---: | :--- |
-| **Páginas Preliminares** | ✅ Completo | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, Resumen y Abstract (concisos a ~330 palabras con precisión de muestra de 13 documentos de TI y eliminación de páginas en blanco), e Índices automáticos. |
+| **Páginas Preliminares** | ✅ Completo | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, Resumen y Abstract (concisos a ~330 palabras con precisión de muestra de 13 documentos de TI y eliminación de páginas en blanco), Índice general automático e Índice de tablas actualizado con la Tabla 1. |
 | **Capítulo 1: Introducción** | ✅ Completo | 1.1 Síntesis de la situación problemática, 1.2 Formulación del problema, 1.3 Hipótesis de la investigación (general y específicas contrastables), 1.4 Objetivos (general y 5 específicos), 1.5 Justificación cuatridimensional (teórica, práctica, social ODS y ambiental Green AI) y 1.6 Estructura del informe (armonizada a 7 capítulos). |
 | **Capítulo 2: Antecedentes (2.1)** | ✅ Completo | 25 estudios empíricos cuantitativos categorizados formalmente en 10 Nacionales y 15 Internacionales, con métricas inferenciales/descriptivas y párrafo de cierre de brecha científica. |
-| **Capítulo 2: Bases Teóricas y Variables (2.2 y 2.3)** | ✅ Completo | Redacción íntegra de las Bases Teóricas (2.2, actualizada a Docker multietapa, GitHub Actions/GHCR, VPS OVHcloud, separación Dev Neon vs. Prod Docker `db-prod`, Cloudflare Tunnels y nodo *Edge* M4), Operacionalización de Variables (2.3) y Tabla 2 con métricas reales. |
-| **Capítulo 3: Metodología** | ⏳ Borrador | Estructura definida con marcadores para CRISP-DM, Kanban, población, muestra de 13 manuales y 400 diálogos ShareGPT. |
+| **Capítulo 2: Bases Teóricas y Variables (2.2 y 2.3)** | ✅ Completo | Redacción íntegra de las Bases Teóricas (2.2, incluyendo literatura Open Access 2024–2026 de calidad de servicio/satisfacción en 2.2.1.3–2.2.1.4, infraestructura productiva real con Docker multietapa, GitHub Actions/GHCR, VPS OVHcloud, separación Dev Neon vs. Prod Docker `db-prod`, Cloudflare Tunnels y nodo *Edge* M4 en 2.2.3.2/2.2.4.5/2.2.4.7, y marcos metodológicos CRISP-DM / CRISP-ML(Q) / CRISP-ML(QS) y Kanban en 2.2.4.8), Operacionalización de Variables (2.3) y Tabla 1 (con anchos de columna calibrados sin corte silábico). |
+| **Capítulo 3: Metodología** | ⏳ Borrador | Estructura definida con marcadores para CRISP-DM / CRISP-ML(Q), Kanban, población, muestra de 13 manuales y 400 diálogos ShareGPT. |
 | **Capítulo 4: Resultados** | ⏳ Borrador | Estructura definida con marcadores para ingesta, entrenamiento LoRA de Gemma-4, RAG Sipán-STAIR, plataforma web y benchmark (99,00% Sipán-STAIR vs 5,00% Gemma-4). |
 | **Capítulo 5: Discusión** | ⏳ Borrador | Estructura lista para contrastación. |
 | **Capítulo 6: Conclusiones** | ⏳ Borrador | Estructura lista para síntesis de objetivos e hipótesis. |
 | **Capítulo 7: Recomendaciones** | ⏳ Borrador | Estructura lista para directivas de trabajo futuro. |
-| **Capítulo 8: Referencias** | ✅ Actualizado | 87 fuentes bibliográficas rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (las 82 fuentes validadas intactas + 5 referencias reales de Docker, GitHub Actions/GHCR y Cloudflare). |
+| **Capítulo 8: Referencias** | ✅ Actualizado | 92 fuentes bibliográficas rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (incluyendo reemplazo de referencias antiguas/cerradas por artículos Open Access 2024–2026 y adición de 5 fuentes Open Access 2021–2026 para CRISP-ML(Q), CRISP-ML(QS) y Kanban). |
 | **Anexos** | ✅ Actualizado | Estructura definida de Anexos A a G e incorporación transcrita y depurada del Anexo H (Guía de entrevista diagnóstica aplicada al personal de operaciones de TI). |
 
 ---

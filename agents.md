@@ -52,6 +52,8 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.17. Hito 17: Concisión de Resumen y Abstract, Supresión de Página en Blanco en Preliminares y Subsanación Oficial de Referencia de Neumann et al. (IEEE Trans. Educ.)](#817-hito-17-concisión-de-resumen-y-abstract-supresión-de-página-en-blanco-en-preliminares-y-subsanación-oficial-de-referencia-de-neumann-et-al-ieee-trans-educ)
   - [8.18. Hito 18: Cierre Completo del Capítulo 2 (19 Bases Teóricas, 2.3 Operacionalización, Tabla 2) y Adición de 28 Referencias Canónicas en Solo-Inserción](#818-hito-18-cierre-completo-del-capítulo-2-19-bases-teóricas-23-operacionalización-tabla-2-y-adición-de-28-referencias-canónicas-en-solo-inserción)
   - [8.19. Hito 19: Actualización de Infraestructura Real (Docker, GitHub Actions/GHCR, Cloudflare, VPS OVHcloud y Nodo Edge M4) con 5 Referencias APA 7](#819-hito-19-actualización-de-infraestructura-real-docker-github-actionsghcr-cloudflare-vps-ovhcloud-y-nodo-edge-m4-con-5-referencias-apa-7)
+  - [8.20. Hito 20: Pulido del Capítulo 2, Ajuste de Anchos y Renumeración de Tabla 1, Subsanación de Encuesta de Satisfacción y Reemplazo por Artículos Open Access (2024–2026)](#820-hito-20-pulido-del-capítulo-2-ajuste-de-anchos-y-renumeración-de-tabla-1-subsanación-de-encuesta-de-satisfacción-y-reemplazo-por-artículos-open-access-20242026)
+  - [8.21. Hito 21: Fundamentación Teórica de CRISP-DM / CRISP-ML(Q) / CRISP-ML(QS) y Kanban en 2.2.4.8 con 5 Referencias Open Access (92 Referencias Totales)](#821-hito-21-fundamentación-teórica-de-crisp-dm--crisp-mlq--crisp-mlqs-y-kanban-en-2248-con-5-referencias-open-access-92-referencias-totales)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -936,6 +938,31 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
 * **Regla de Solo-Inserción (82 → 87 Referencias) y Seguridad:**
   - Inserción alfabética de 5 referencias reales verificadas (`Cloudflare, Inc., 2026`; `Docker Inc., 2026a`, `2026b`; `GitHub, Inc., 2026`; `Merkel, 2014`) manteniendo las 82 previas idénticas byte a byte.
   - Auditoría de seguridad estricta confirmando 0 exposición de direcciones IP, hostnames de proveedor, IDs de zona/cuenta ni correos personales.
+
+### 8.20. Hito 20: Pulido del Capítulo 2, Ajuste de Anchos y Renumeración de Tabla 1, Subsanación de Encuesta de Satisfacción y Reemplazo por Artículos Open Access (2024–2026)
+* **Armonización de Redacción Contenerizada, Anchos de Columna y Renumeración a Tabla 1 (`scripts/apply_pulido_cap2.py`, `scripts/fix_semver_docx.py`):**
+  - Se eliminaron residuos léxicos de *"entornos serverless"* que colisionaban con la arquitectura Docker/VPS productiva en `2.2.4.2` (*"en arquitecturas web modernas y contenerizadas"*) y `2.2.4.6` (*"En entornos contenerizados y serverless"*), y se ajustó el título de `Vercel (2024)` en Referencias a `*Next.js App Router documentation*`.
+  - Se corrigió el renderizado de asteriscos en `2.2.4.7` del `.docx` para mostrar literalmente el comodín de etiquetas semánticas `(v*.*.*)`.
+  - Se recalibraron los anchos de columna de la matriz de operacionalización (`doc.tables[0]`) a `[2.6, 2.4, 3.8, 2.8, 3.4]` cm (`[1474, 1361, 2154, 1587, 1928]` dxa = `8504 dxa`, ensanchando `Escala / Unidad` en `+0,60 cm` y ajustando `tblCellMar` izquierdo/derecho de `100` a `80 dxa`) para erradicar los cortes de palabras sin guion (*milisegundos (ms)*, *automatizadas*, *disponibilidad (%)*).
+  - Se renumeró `Tabla 2: Operacionalización de variables del proyecto` a **`Tabla 1: Operacionalización de variables del proyecto`** (preservando el marcador `_Toc246085174`), actualizando la caché del SDT del Índice General y poblando el **`Índice de tablas`** tanto en `TESIS.md` como en `.docx` (preservando el salto de sección `<w:sectPr>` previo a `1. INTRODUCCIÓN`).
+* **Subsanación del Instrumento de Satisfacción y Reemplazo por Literatura Open Access 2024–2026 (`scripts/apply_reemplazo_refs_oa.py`):**
+  - Se reemplazó la cita `(Winkler et al., 2020)` en la encuesta de satisfacción del usuario final (`2.3.2` y fila 5 / nota `*Fuente:*` de la `Tabla 1`) por `(Gelibolu, 2026; Yu et al., 2024)`, preservando intacto a `Winkler et al. (2020)` en los Antecedentes Internacionales (`2.1.2`) y en el Capítulo 8.
+  - Se reemplazaron las tres referencias antiguas o de acceso cerrado (`Meuter et al., 2000` en `2.2.1.3`; `Parasuraman et al., 1988` en `2.2.1.4` y `2.3.1`; y `Noguchi et al., 2016` en `1.1`, `1.5` y `2.2.1.4`) por tres artículos **Open Access (2024–2026)** verificados desde sus PDFs completos:
+    - `Gelibolu, L. (2026)` (*SAGE Open*, modelo híbrido TAM–ISSM en educación superior).
+    - `Promsiri, T., Suksa-ngiam, W., & Korcharoen, M. (2025)` (*TEM Journal*, cinco dimensiones de calidad de servicio + calidad de información en chatbots de IA).
+    - `Yu, C., Yan, J., & Cai, N. (2024)` (*Frontiers in Education*, satisfacción e intención de uso continuo de chatbots en educación superior).
+  - Las 84 referencias restantes permanecieron intactas byte a byte (`87 - 3 + 3 = 87` referencias).
+
+### 8.21. Hito 21: Fundamentación Teórica de CRISP-DM / CRISP-ML(Q) / CRISP-ML(QS) y Kanban en 2.2.4.8 con 5 Referencias Open Access (92 Referencias Totales)
+* **Incorporación de la Subsección `2.2.4.8. Marcos metodológicos de proceso y gestión ágil (CRISP-DM / CRISP-ML(Q) y Kanban)` (`scripts/apply_2248_metodologia.py`):**
+  - Se insertó la subsección `2.2.4.8` al final de `2.2.4` (inmediatamente antes de `2.3. Operacionalización de variables`), con encabezado `Heading 4`, marcador OpenXML `_Toc246085170_8` y entrada correspondiente en el Índice General (`TESIS.md` y caché SDT del `.docx` con tabulación derecha de puntos guía a `8504 dxa`).
+  - Se redactaron tres párrafos de fundamentación teórica rigurosa basados en literatura arbitrada de acceso abierto (2021–2026):
+    1. Evolución desde el estándar clásico CRISP-DM hacia **CRISP-ML(Q)** (*Cross-Industry Standard Process for Machine Learning with Quality Assurance*, `Studer et al., 2021`) y revisiones comparativas de ciclos de vida de ML (`Crespí et al., 2025`), justificando la fusión de la comprensión del negocio y de los datos en la primera fase, el aseguramiento continuo de calidad en las seis fases y el monitoreo contra la degradación o deriva de datos (*data drift*).
+    2. Extensión contemporánea hacia **CRISP-ML(QS)** (`Garg & Mittal, 2026`, síntesis sistemática de 171 estudios), integrando pilares de sostenibilidad computacional (*Green AI*), eficiencia energética y gobernanza ética en arquitecturas híbridas *Edge-Cloud*.
+    3. Gestión ágil del flujo de trabajo mediante el método **Kanban** (`Alaidaros et al., 2021`; `Coleman & Vacanti, 2025`), fundamentando la visualización del trabajo en tableros por estados, la restricción explícita del trabajo en curso (*Work In Progress*, WIP) y la optimización continua del tiempo de ciclo (*cycle time*) en su articulación con las seis fases de CRISP-ML(Q).
+* **Regla de Solo-Inserción en Capítulo 8 (87 → 92 Referencias) y Verificación Integral:**
+  - Se insertaron alfabéticamente las 5 nuevas referencias Open Access (`Alaidaros et al., 2021`; `Coleman & Vacanti, 2025`; `Crespí et al., 2025`; `Garg & Mittal, 2026`; y `Studer et al., 2021`) verificando que las 87 referencias previas permanecieran intactas byte a byte (`set_before.issubset(set_after)`).
+  - Ejecución exitosa de `scripts/audit_style_grammar.py` con 0 comas Oxford, 0 guiones largos (`—`) y 0 citas numéricas entre corchetes.
 
 ---
 
