@@ -176,6 +176,10 @@ Based on the preliminary information technology operations diagnosis reporting a
 
 # Índice de figuras
 
+| Figura | Pág. |
+| :--- | :---: |
+| Figura 1: Flujo de trabajo extremo a extremo del sistema SipánGPT | 58 |
+
 ---
 
 # Índice de tablas
@@ -183,6 +187,10 @@ Based on the preliminary information technology operations diagnosis reporting a
 | Tabla | Pág. |
 | :--- | :---: |
 | Tabla 1: Operacionalización de variables del proyecto | 51 |
+| Tabla 2: Mapeo operativo de las seis fases de CRISP-ML(Q) y prácticas sostenibles de CRISP-ML(QS) | 56 |
+| Tabla 3: Estructura operativa, políticas explícitas y límites WIP del tablero Kanban del proyecto | 60 |
+| Tabla 4: Catálogo de la muestra documental institucional (13 documentos) y distribución de cuotas | 62 |
+| Tabla 5: Especificaciones técnicas y función operativa de los dos nodos de hardware implementados | 65 |
 
 ---
 
@@ -534,83 +542,177 @@ La variable dependiente ($Y$) se operacionaliza mediante tres dimensiones alinea
 
 # 3. DISEÑO METODOLÓGICO
 
-[Redacción correspondiente a 3. DISEÑO METODOLÓGICO]
+El presente capítulo establece el marco metodológico empleado para diseñar, implementar y validar empíricamente el asistente conversacional SipánGPT orientado a optimizar las operaciones de soporte de tecnologías de la información en la institución universitaria bajo estudio. A fin de garantizar coherencia estructural entre la formulación del problema, la operacionalización de variables y el rigor replicable de los experimentos comparativos, la estrategia metodológica articula un diseño cuasi-experimental de enfoque mixto con post-prueba (Adamopoulou & Moussiades, 2020; Dawadi et al., 2021; Følstad et al., 2021), gobernado por el modelo iterativo de procesos con aseguramiento continuo de calidad y sostenibilidad CRISP-ML(Q) / CRISP-ML(QS) (Garg & Mittal, 2026; Studer et al., 2021), la gestión ágil de flujo mediante Kanban (Coleman & Vacanti, 2025), un muestreo estratificado intencional multinivel (Campbell et al., 2020) y el cumplimiento estricto de resguardos éticos y normativos vigentes en protección de datos personales e inteligencia artificial (Ministerio de Justicia y Derechos Humanos del Perú, 2024; Unión Europea, 2024).
 
 ## 3.1. Tipo de investigación
 
-[Redacción correspondiente a 3.1. Tipo de investigación]
+En continuidad metodológica con el proyecto de tesis aprobado y en consonancia con la naturaleza multidimensional de la evaluación de asistentes conversacionales en organizaciones reales (Adamopoulou & Moussiades, 2020; Følstad et al., 2021), la investigación adoptó un **enfoque mixto** (cuantitativo-cualitativo), integrando mediciones objetivas reproducibles con interpretación contextual profunda para responder integralmente a los cinco objetivos específicos planteados (Dawadi et al., 2021). El **componente cuantitativo** permitió evaluar objetivamente el desempeño algorítmico y la percepción del usuario final mediante el banco de pruebas ciego de 50 consultas *Ground Truth*, cuantificando la Exactitud Fáctica Global a partir de la rúbrica categórica ordinal `C` (`1,0`), `P` (`0,5`) e `I` (`0,0`) (Fawcett, 2006; Zheng et al., 2023), la tasa de alucinación fáctica (Asgari et al., 2025), la latencia media de respuesta en segundos y milisegundos, las probabilidades calibradas auxiliares por decisiones tipadas de *TypeSafe AI Jev* (Li et al., 2026; TypeSafe AI, 2026), el puntaje estandarizado de 0 a 100 en la Escala de Usabilidad del Sistema (SUS; Brooke, 1996) y los indicadores de satisfacción del usuario final (Gelibolu, 2026; Yu et al., 2024). Por su parte, el **componente cualitativo** se materializó en la entrevista diagnóstica estructurada aplicada al personal técnico del área de operaciones de TI (ver Anexo H; Babar et al., 2025) para caracterizar las causas raíz de la congestión operativa, complementándose en fase experimental con la auditoría explicativa de alucinaciones, omisiones reglamentarias y desviaciones de formato extraída del razonamiento estructurado (*Chain-of-Thought*) emitido por el árbitro *Reference-Guided LLM-as-a-Judge* (Asgari et al., 2025; Wei et al., 2022; Zheng et al., 2023).
+
+De acuerdo con su finalidad operativa, el estudio corresponde a una **investigación aplicada**, por cuanto orienta el conocimiento científico del Procesamiento de Lenguaje Natural y la gestión de servicios de TI hacia el diseño, construcción, despliegue y validación empírica de un artefacto tecnológico concreto capaz de resolver una problemática institucional verificada en la atención estudiantil y docente (Banu, 2023; Serrano et al., 2021). Al articular principios de arquitectura limpia y estándares de calidad de software (International Organization for Standardization [ISO], 2023; Martin, 2017), los resultados trascienden la descripción teórica para entregar una plataforma web ejecutable en entorno productivo.
+
+Respecto a su profundidad analítica, la investigación reviste un **alcance explicativo-correlacional**, dado que trasciende el inventario descriptivo de la demanda de soporte para explicar causalmente cómo la implementación de una arquitectura conversacional basada en Transformers con recuperación jerárquica (variable independiente $X$) incide sobre la reducción de los tiempos de primera respuesta, el incremento de la exactitud fáctica normativa, la mitigación de alucinaciones y la usabilidad percibida por el usuario final (variable dependiente $Y$), en convergencia con los modelos explicativos de adopción y calidad de servicio conversacional en educación superior (Gelibolu, 2026; Promsiri et al., 2025; Serrano et al., 2021).
+
+En cuanto a la estrategia de contrastación empírica, se ejecutó un **diseño cuasi-experimental con post-prueba**, reconocido en la literatura sobre chatbots como idóneo cuando la intervención tecnológica se evalúa en ecosistemas institucionales reales donde no resulta factible la asignación aleatoria de usuarios ni grupos de control aislados de la comunidad académica (Følstad et al., 2021). Operativamente, este diseño articuló una contrastación experimental intra-sujeto sobre el mismo banco de pruebas ciego de 50 casos entre dos condiciones tecnológicas independientes (Rama A mediante ajuste fino LoRA frente a Rama B mediante arquitectura híbrida Sipán-STAIR RAG) bajo parámetros controlados de inferencia y auditoría (Studer et al., 2021), complementada con mediciones post-prueba de usabilidad SUS con usuarios reales y contrastación temporal frente al rango histórico de atención de 5 minutos a 72 horas documentado en el diagnóstico situacional (ver Anexo H; AXELOS, 2019; Brooke, 1996).
 
 ## 3.2. Metodología empleada: CRISP-DM adaptada a IA Conversacional
 
-[Redacción correspondiente a 3.2. Metodología empleada: CRISP-DM adaptada a IA Conversacional]
+El desarrollo de sistemas basados en modelos de lenguaje de gran escala involucra incertidumbre iterativa sobre la calidad del corpus, ajustes de representación semántica y riesgos continuos de desalineación fáctica que exceden el alcance de los ciclos de vida tradicionales de ingeniería de software (Crespí et al., 2025). Aunque CRISP-DM consolidó seis fases de referencia en ciencia de datos, su formulación clásica no contemplaba puntos explícitos de verificación para aprendizaje profundo generativo ni monitoreo posterior al despliegue (Crespí et al., 2025; Studer et al., 2021). Por ello, el proyecto formalizó su ciclo constructivo sobre el estándar científico **CRISP-ML(Q)** (Studer et al., 2021), el cual fusiona la comprensión del negocio y de los datos en una etapa fundacional unificada, introduce compuertas transversales de aseguramiento de calidad y mitigación de riesgos (*quality gates*) en cada fase e institucionaliza una sexta fase dedicada al mantenimiento continuo en producción.
+
+Complementariamente, en alineación con los lineamientos de eficiencia energética y *Green AI* (Schwartz et al., 2020; Unión Europea, 2024), el ciclo metodológico incorporó las prácticas sostenibles del marco **CRISP-ML(QS)** formulado por Garg y Mittal (2026), priorizando un conjunto de datos sintéticos compacto pero de alta densidad normativa (400 diálogos curados), cuantización paramétrica a 4 bits (`Q4_K_M`) sobre memoria unificada local y despliegue contenerizado ligero de bajo consumo. La Tabla 2 detalla el mapeo operativo completo de las seis fases ejecutadas, sus controles de calidad y los artefactos verificables generados en cada etapa.
+
+**Tabla 2**  
+*Mapeo operativo de las seis fases de CRISP-ML(Q) y prácticas sostenibles de CRISP-ML(QS) aplicadas al proyecto*
+
+| Fase | Actividades ejecutadas | Control de calidad y riesgo (Quality Gate) | Entregable verificable |
+| :--- | :--- | :--- | :--- |
+| 1. Comprensión del negocio y de los datos | Aplicación de entrevista diagnóstica al equipo de TI (Anexo H) y auditoría del acervo normativo público hasta acotar 13 documentos oficiales vigentes en cinco módulos operativos. | Trazabilidad de demanda (1400 a 1500 solicitudes por ciclo) y validación de criterios de inclusión/exclusión documental para evitar sesgo o documentos obsoletos (Campbell et al., 2020). | Línea base diagnóstica (Anexo H) y matriz de cobertura de 13 documentos. |
+| 2. Preparación de los datos | Transcripción multimodal PDF a Markdown (Google Gemini API), segmentación atómica (267 secciones), síntesis ShareGPT (400 diálogos, cuotas 70%/30%) y extracción de árbol ToC con embeddings densos. | Validación de esquemas JSONL, supresión sistemática de PII y aislamiento estricto del conjunto Train (350) frente a Test (50) para prevenir fuga de datos (Barati et al., 2025; Xu et al., 2026). | Corpus Markdown, dataset ShareGPT (400 casos) y banco Ground Truth (50 casos). |
+| 3. Modelado (Rama A y Rama B) | Rama A: ajuste fino QLoRA 4 bits de Gemma-4 con Unsloth en Apple Silicon M4 y exportación GGUF Q4_K_M en Ollama. Rama B: poda ToC, pgvector HNSW (db-prod) y generación RAG con Gemini API. | Auditoría de convergencia por pérdida de entropía cruzada y norma del gradiente en Rama A (Goodfellow et al., 2016); verificación de citación normativa obligatoria y reranking en Rama B (Kumar et al., 2026). | Modelo local cuantizado en Ollama y servicio Sipán-STAIR RAG en Next.js. |
+| 4. Evaluación comparativa | Ejecución ciega comparada sobre 50 casos Ground Truth mediante Reference-Guided LLM-as-a-Judge (C / P / I), apoyo tipado TypeSafe AI Jev, medición de latencia y prueba humana con escala SUS y encuesta. | Reproducibilidad con temperatura 0,0 y rúbricas guiadas por referencia para suprimir sesgos posicionales (Zheng et al., 2023); umbral psicométrico SUS ≥ 68 puntos (Brooke, 1996; Li et al., 2026). | Matrices comparativas de exactitud, alucinación, latencia y usabilidad (Anexos F y G). |
+| 5. Despliegue productivo | Contenerización multietapa Docker (node:22-alpine), pipeline CI/CD en GitHub Actions/GHCR, despliegue en VPS OVHcloud (Ubuntu 22.04 LTS), dominio Cloudflare SSL/TLS y túnel cifrado Zero Trust hacia nodo Edge M4. | Ejecución no privilegiada (nextjs), controles RBAC (INCITS, 2012), migraciones idempotentes Prisma/pgvector y aislamiento sin puertos públicos locales (Cloudflare, Inc., 2026; Docker Inc., 2026a). | Plataforma web operativa SipánGPT y arquitectura híbrida Edge-Cloud desplegada. |
+| 6. Monitoreo y mantenimiento continuo | Actualización incremental de manuales en el índice pgvector sin reentrenamiento paramétrico, verificación de salud pg_isready, respaldos automatizados en VPS y control de flujo de incidencias. | Mitigación de obsolescencia normativa mediante reindexación selectiva y verificación continua de disponibilidad en producción (Crespí et al., 2025; Garg & Mittal, 2026; Studer et al., 2021). | Protocolo operativo de vigencia documental y respaldos estándar verificados. |
+
+*Fuente:* Elaboración propia, adaptado de Crespí et al. (2025), Garg y Mittal (2026) y Studer et al. (2021).
 
 ## 3.3. Flujo de Trabajo del Sistema
 
-[Redacción correspondiente a 3.3. Flujo de Trabajo del Sistema]
+El flujo de trabajo extremo a extremo del proyecto integra cuatro etapas secuenciales que enlazan la preparación documental con el contraste experimental entre dos paradigmas arquitectónicos y su evaluación integral (ver Figura 1). En la primera etapa de **ingesta y normalización documental**, los trece manuales y reglamentos vigentes seleccionados del portal institucional público fueron procesados por lotes de páginas mediante transcripción multimodal asistida por Google Gemini API (Google, 2026), preservando la jerarquía normativa, tablas de tasas y secuencias de pantallas de interfaz hasta conformar un corpus homogéneo en Markdown de 267 secciones temáticas atómicas.
+
+A partir de este corpus común verificado, el flujo se bifurca en dos ramas experimentales paralelas. En la **Rama A (Ajuste Fino Local en Nodo Edge)**, las secciones alimentaron la fábrica de datos sintéticos en formato `ShareGPT` (400 diálogos balanceados: 350 de entrenamiento y 50 de prueba aislada; Barati et al., 2025; Unsloth AI, 2024) para ejecutar el ajuste fino QLoRA de 4 bits sobre el modelo razonador Gemma-4-E2B-it (Dettmers et al., 2023; Gemma Team, 2024; Hu et al., 2021) en una estación Mac Mini Apple Silicon M4 con aceleración *Metal Performance Shaders* (Apple Inc., 2024). Posteriormente, el modelo adaptado se exportó al formato binario `GGUF` (`Q4_K_M`) para ejecutarse en Ollama sobre `llama.cpp` (Chavan et al., 2024; Gerganov, 2024; Ollama, 2024), exponiéndose de forma cifrada bajo el principio de computación en el borde mediante *Cloudflare Tunnels* (*Zero Trust*; Cloudflare, Inc., 2026; Zhou et al., 2019). En contraste, la **Rama B (Arquitectura Sipán-STAIR RAG en Producción VPS)** extrae la estructura jerárquica canónica de contenidos (`Document.tocTree`) e indexa los artículos segmentados con *breadcrumbs* e incrustaciones vectoriales densas dentro del contenedor productivo `db-prod` de PostgreSQL 16 con la extensión `pgvector` e índices aproximados HNSW alojado en el servidor privado virtual OVHcloud (Docker Inc., 2026a; Kane, 2024; Malkov & Yashunin, 2020; PostgreSQL Global Development Group, 2024). Durante cada consulta entrante, el sistema ejecuta poda del árbol de contenidos en memoria (*routeQueryToToCBranches*), recuperación híbrida por similitud de coseno y reordenamiento semántico (*reranking*) previo a la síntesis fundamentada con Google Gemini API (Gao et al., 2023; Google, 2026; Kumar et al., 2026; Zhao et al., 2024), transmitiendo la respuesta mediante Next.js App Router y *Vercel AI SDK* sobre API REST, flujo *Server-Sent Events* (SSE) y control de acceso RBAC (Fielding, 2000; Hickson, 2015; INCITS, 2012; Martin, 2017; Prisma Data, 2024; Vercel, 2024).
+
+Finalmente, ambas ramas convergen sobre un protocolo uniforme de **evaluación comparativa dual** (ver Figura 1). Por un lado, un ejecutor automatizado somete simultáneamente a la Rama A y a la Rama B al banco ciego de 50 casos *Ground Truth*, audita la exactitud fáctica (`C`, `P`, `I`) y las alucinaciones mediante *Reference-Guided LLM-as-a-Judge* (Studer et al., 2021; Zheng et al., 2023), registra los tiempos cronometrados de inferencia en segundos y aplica verificación complementaria por decisiones tipadas con *TypeSafe AI Jev* (Li et al., 2026; TypeSafe AI, 2026). Por otro lado, la plataforma web productiva derivada de la Rama B es validada por una muestra intencional de usuarios finales reales mediante tareas guiadas y el cuestionario estandarizado SUS junto con ítems de satisfacción asistencial (Brooke, 1996; Gelibolu, 2026; Yu et al., 2024).
+
+**Figura 1**  
+*Flujo de trabajo extremo a extremo del sistema SipánGPT: ingesta documental, Rama A (Fine-Tuning LoRA), Rama B (Sipán-STAIR RAG) y evaluación comparativa*
+
+![Flujo de trabajo extremo a extremo del sistema SipánGPT: ingesta documental, Rama A (Fine-Tuning LoRA), Rama B (Sipán-STAIR RAG) y evaluación comparativa](figures/figura_1_flujo_sistema.png)
+
+*Nota.* Diagrama arquitectónico y experimental de elaboración propia, sustentado en las especificaciones de Cloudflare, Inc. (2026), Kumar et al. (2026), Li et al. (2026), Studer et al. (2021), Unsloth AI (2024) y Zheng et al. (2023).
 
 ## 3.4. Metodología de Trabajo (Kanban)
 
-[Redacción correspondiente a 3.4. Metodología de Trabajo (Kanban)]
+Mientras CRISP-ML(Q) y CRISP-ML(QS) gobernaron la secuencia macro de hitos científicos y controles de calidad entre datos, entrenamiento y despliegue (Crespí et al., 2025; Studer et al., 2021), la coordinación operativa diaria del desarrollo de ingeniería y experimentación entre los dos tesistas se gestionó mediante el marco ágil **Kanban** (Coleman & Vacanti, 2025). Tal como evidencian estudios previos de chatbots universitarios en el ámbito nacional (Lopez & Segura, 2023; Veliz & Velásquez, 2024) y revisiones sobre adopción de Kanban en ingeniería de software (Alaidaros et al., 2021), este enfoque visual resulta altamente pertinente frente a marcos rígidos de iteración fija porque absorbe de forma continua hallazgos exploratorios de ajuste de hiperparámetros, depuración documental y validación de infraestructura sin interrumpir el flujo de entrega.
 
 ### 3.4.1. Principios de Kanban aplicados al proyecto
 
-[Redacción correspondiente a 3.4.1. Principios de Kanban aplicados al proyecto]
+La operativa de equipo adoptó formalmente las prácticas fundamentales establecidas en la guía oficial de Kanban (Coleman & Vacanti, 2025), comenzando por la formulación explícita de la **Definición de Flujo de Trabajo** (*Definition of Workflow*, DoW), la cual delimitó los tipos de tarjetas aceptadas (tareas de ingesta normativa, síntesis de datos, codificación web, experimentación IA y documentación metodológica), las reglas de transición entre columnas y los criterios verificables de término (*Definition of Done*) antes de liberar cualquier componente hacia el repositorio central.
+
+El tablero funcionó bajo un estricto **sistema de arrastre** (*pull system*) controlado mediante límites explícitos de trabajo en curso (**WIP = 2** elementos simultáneos en cada columna activa de ejecución). Este umbral respondió directamente a la composición bipersonal del equipo investigador, restringiendo a un máximo de una tarea en ejecución por tesista para eliminar la multitarea improductiva, reducir el tiempo de ciclo (*cycle time*), visibilizar de inmediato cualquier cuello de botella técnico y asegurar revisiones cruzadas sistemáticas antes de promover cambios a la etapa de evaluación o producción (Alaidaros et al., 2021; Coleman & Vacanti, 2025).
 
 ### 3.4.2. Estructura del tablero Kanban
 
-[Redacción correspondiente a 3.4.2. Estructura del tablero Kanban]
+El flujo de valor del proyecto se organizó visualmente en cinco columnas secuenciales orientadas a conectar el levantamiento documental con la puesta en producción y la auditoría empírica, aplicando las políticas de entrada, validación y límites de carga resumidos en la Tabla 3 (Alaidaros et al., 2021; Coleman & Vacanti, 2025).
+
+**Tabla 3**  
+*Estructura operativa, políticas explícitas y límites WIP del tablero Kanban del proyecto*
+
+| Columna | Propósito operativo | Límite WIP | Política explícita de paso (Definition of Done) |
+| :--- | :--- | :--- | :--- |
+| Backlog | Concentrar y priorizar historias técnicas de ingesta documental, síntesis ShareGPT, módulos RAG/web, scripts de benchmark e hitos de validación. | Sin límite | Elemento descompuesto en unidad atómica con criterios claros de aceptación vinculados al objetivo y fase CRISP-ML(Q) correspondiente (Coleman & Vacanti, 2025). |
+| En análisis / datos | Ejecutar la recolección normativa, depuración de manuales PDF a Markdown, segmentación semántica y preparación de casos de prueba Ground Truth. | WIP = 2 | Texto normalizado verificado, sin duplicidades ni información de identificación personal (PII) y cuotas temáticas validadas (Barati et al., 2025). |
+| En desarrollo / entrenamiento | Codificar componentes Next.js/Prisma, pipelines STAIR/pgvector, contenedores Docker y ejecutar corridas de ajuste fino LoRA en nodo M4. | WIP = 2 | Código compilado sin errores de tipado, artefactos reproducibles versionados en Git y métricas de pérdida o pruebas unitarias aprobadas (Docker Inc., 2026a; GitHub, Inc., 2026). |
+| En validación QA | Ejecutar auditoría de exactitud LLM-as-a-Judge, control tipado Jev, verificación de latencias, pruebas funcionales SSE/RBAC y aplicación SUS. | WIP = 2 | Cero incumplimientos críticos en el quality gate correspondiente y trazabilidad registrada en matrices o bitácoras de resultados (Alaidaros et al., 2021; Studer et al., 2021). |
+| Desplegado / Hecho | Alojar artefactos aprobados en el entorno productivo contenerizado (VPS OVHcloud) e incorporar evidencias certificadas al informe final de tesis. | Acumulativo | Contenedor saludable en producción o sección empírica documentada con respaldo completo en repositorio (Coleman & Vacanti, 2025; Docker Inc., 2026b). |
+
+*Fuente:* Elaboración propia, basado en Alaidaros et al. (2021) y Coleman y Vacanti (2025).
 
 ## 3.5. Población y muestra
 
-[Redacción correspondiente a 3.5. Población y muestra]
+Para preservar trazabilidad metodológica con el proyecto de tesis aprobado y asegurar validez ecológica tanto en el dominio documental como en la evaluación experimental y humana, se estructuró una cadena de muestreo escalonada desde el acervo normativo público de la institución hasta los cuatro subconjuntos operacionales del estudio (Campbell et al., 2020; Studer et al., 2021).
 
 ### 3.5.1. Población
 
-[Redacción correspondiente a 3.5.1. Población]
+Desde la perspectiva documental, la **población institucional** estuvo integrada por el conjunto íntegro de normativas, directivas, lineamientos, planes estratégicos y manuales de plataformas digitales publicados en el portal oficial de transparencia de la universidad privada evaluada, inventario que en el diagnóstico preliminar del proyecto aprobado totalizó 98 documentos institucionales vigentes distribuidos en documentos de gestión y estatuto, reglamentos académicos y administrativos, directivas de investigación, documentos de remuneraciones y otros manuales y guías operativas (Campbell et al., 2020; Serrano et al., 2021).
+
+Complementariamente, desde la perspectiva operativa y humana, la población asistencial comprende la demanda semestral estimada de 1400 a 1500 solicitudes de soporte tecnológico reportada por el personal del área de operaciones de TI (ver Anexo H; Babar et al., 2025), así como el universo de estudiantes regulares, egresados, docentes y usuarios institucionales que interactúan cotidianamente con los servicios informáticos de campus virtual, matrícula, pagos en línea, biblioteca digital y trámites académicos (Promsiri et al., 2025).
 
 ### 3.5.2. Muestra
 
-[Redacción correspondiente a 3.5.2. Muestra]
+Debido a que la totalidad del acervo de transparencia incluye instrumentos ajenos al soporte tecnológico (como escalas remunerativas, convenios interinstitucionales o directivas exclusivas de investigación) y a que la evaluación conversacional demanda casos estratificados de cobertura funcional, se empleó un **muestreo no probabilístico intencional por criterios operativos** (Campbell et al., 2020), conformándose cuatro muestras articuladas entre sí que cubren la fuente documental, el corpus de entrenamiento sintético, el banco ciego de evaluación y la validación con usuarios finales.
 
 #### a. Muestra documental institucional (Los 13 documentos de operaciones de TI)
 
-[Redacción correspondiente a a. Muestra documental institucional (Los 13 documentos de operaciones de TI)]
+A partir de los 98 documentos inventariados en la población institucional pública, se seleccionó intencionalmente una muestra operativa de **13 documentos oficiales vigentes** (Campbell et al., 2020) aplicando tres criterios de inclusión: (i) pertinencia directa frente a las incidencias y consultas de primer contacto (`Tier-1`) gestionadas por operaciones de TI (ver Anexo H; Babar et al., 2025), (ii) vigencia reglamentaria comprobada al momento de la captura en el portal de transparencia pública y (iii) acceso íntegro en formato PDF estructurable para su transcripción técnica verificable. Se excluyeron explícitamente normativas de remuneraciones, reglamentos deportivos, convenios administrativos internos y manuales de aplicaciones no estudiantiles. Los 13 textos resultantes fueron agrupados en cinco módulos temáticos operativos cuyas cuotas de cobertura se consolidan en la Tabla 4.
+
+**Tabla 4**  
+*Catálogo de la muestra documental institucional (13 documentos) y distribución de cuotas por módulo temático*
+
+| Módulo temático | Documentos oficiales seleccionados (vigencia) | Docs | Dataset ShareGPT (Mono / Multi) | Test ciego (50) |
+| :--- | :--- | :--- | :--- | :--- |
+| Campus Virtual y Aprendizaje | Manual de usuario del aula virtual docente (2026); Manual de usuario del sistema de aprendizaje virtual para estudiantes (2024); Manual de usuario del sistema de gestión docente del campus virtual (2025); Manual de usuario del sistema de videoconferencia Zoom docente (2020); Manual de usuario del sistema de videoconferencia Zoom estudiantes (2020) | 5 | 130 (91 / 39) | 14 |
+| Matrícula y Registros | Manual de usuario de matrícula en línea (2026); Manual de usuario del sistema de registros académicos para estudiantes y egresados (2025); Reglamento de matrícula (2025) | 3 | 110 (77 / 33) | 10 |
+| Pagos y Cobranzas | Manual de usuario de pagos virtuales (2026); Reglamento de cobranza (2026) | 2 | 70 (49 / 21) | 12 |
+| Normativa y Trámites | Reglamento del estudiante (2025); Reglamento de grados y títulos (2025) | 2 | 55 (39 / 16) | 6 |
+| Biblioteca Virtual | Manual de usuario del sistema de gestión de biblioteca y catálogo en línea (2025) | 1 | 35 (24 / 11) | 8 |
+| Total | Acervo operativo consolidado (267 secciones temáticas normalizadas) | 13 | 400 (280 / 120) | 50 |
+
+*Fuente:* Elaboración propia a partir del acervo normativo público de la institución bajo estudio, estructurado según Barati et al. (2025), Campbell et al. (2020) y Studer et al. (2021).
 
 #### b. Muestra del dataset sintético (400 conversaciones ShareGPT)
 
-[Redacción correspondiente a b. Muestra del dataset sintético (400 conversaciones ShareGPT)]
+Ante la inexistencia de historiales públicos de tickets de atención depurados y la presencia de restricciones estrictas de privacidad sobre registros reales estudiantiles, se aplicó una metodología de Generación de Datos Sintéticos (*Synthetic Data Generation*) guiada explícitamente por los trece documentos normativos transcritos (Barati et al., 2025; Xu et al., 2026; Ziegler et al., 2025). Tras segmentar el corpus Markdown en 267 secciones temáticas atómicas, se sintetizó mediante salidas estructuradas de Google Gemini API (Google, 2026) un dataset balanceado de **400 conversaciones** en formato JSONL *ShareGPT* con etiquetado explícito de roles (`system`, `human`, `gpt`) compatible de forma nativa con plataformas de ajuste fino eficiente como Unsloth (Unsloth AI, 2024).
+
+La síntesis respetó una matriz de cuotas estratificada (ver Tabla 4) que asignó el **70%** a interacciones monoturno (280 diálogos) y el **30%** a secuencias multiturno con seguimiento contextual (120 diálogos), equilibradas entre tres arquetipos discursivos (134 consultas informales, 133 consultas protocolares y 133 consultas docentes) y particionadas determinísticamente en 350 ejemplos de entrenamiento y 50 casos reservados para validación. De acuerdo con Fan et al. (2026) y el principio de conjuntos curados de tamaño compacto (*smaller curated datasets*) propuesto por Garg y Mittal (2026), esta estratificación controlada privilegia la densidad semántica verificada sobre el volumen ruidoso.
 
 #### c. Muestra del banco de pruebas (50 casos Ground Truth independientes)
 
-[Redacción correspondiente a c. Muestra del banco de pruebas (50 casos Ground Truth independientes)]
+Para ejecutar el protocolo experimental de evaluación comparativa en condiciones ciegas libres de fuga de datos (*data leakage*), se conformó un banco independiente de **50 casos de prueba** (*Ground Truth*) estrictamente segregado del subconjunto de entrenamiento empleado en la Rama A (Crespí et al., 2025; Studer et al., 2021). Cada caso incorpora la consulta representativa del usuario, la respuesta canónica certificada, el documento oficial de origen y la sección o artículo reglamentario exacto para verificación trazable.
+
+Su composición cubrió proporcionalmente los cinco módulos operativos de TI (14 casos de Campus Virtual y Aprendizaje, 12 de Pagos y Cobranzas, 10 de Matrícula y Registros, 8 de Biblioteca Virtual y 6 de Normativa y Trámites; ver Tabla 4), con una distribución efectiva de 34 consultas monoturno y 16 diálogos multiturno alineada con la proporción diseño `70%` / `30%`, garantizando un marco homogéneo para auditar exactitud fáctica y tasa de alucinación tanto bajo *Reference-Guided LLM-as-a-Judge* como mediante validación auxiliar tipada (Li et al., 2026; Zheng et al., 2023).
 
 #### d. Muestra de usuarios para la validación humana
 
-[Redacción correspondiente a d. Muestra de usuarios para la validación humana]
+Para satisfacer el Objetivo Específico 5 referente a la evaluación con el usuario final, se definió una muestra no probabilística intencional de miembros activos de la comunidad universitaria (estudiantes y personal vinculado a procesos académicos y tecnológicos) bajo el **criterio práctico de 15 a 30 participantes** (Campbell et al., 2020; Følstad et al., 2021). La literatura especializada en ingeniería de usabilidad respalda la suficiencia estadística de este tamaño muestral para la Escala de Usabilidad del Sistema (SUS), demostrando que grupos desde 12 evaluadores alcanzan estabilidad y concordancia plena en la detección de brechas de usabilidad en aplicaciones web interactivas (Brooke, 1996; Khan et al., 2025; Lorincz et al., 2026).
+
+Los participantes ejecutaron un protocolo controlado de navegación mediante tareas guiadas representativas sobre la plataforma web productiva desplegada (consultas sobre restablecimiento de acceso al campus virtual, canales de pago habilitados y requisitos de trámites reglamentarios) antes de responder de forma anónima el cuestionario SUS (Anexo G) junto con los reactivos de satisfacción del usuario final y calidad informativa (Gelibolu, 2026; Ma et al., 2026; Promsiri et al., 2025; Yu et al., 2024).
 
 ## 3.6. Técnicas, instrumentos, equipos y materiales
 
-[Redacción correspondiente a 3.6. Técnicas, instrumentos, equipos y materiales]
+La ejecución experimental y operativa del estudio se sustentó en un conjunto coherente de técnicas empíricas, instrumentos estandarizados, equipamiento híbrido de cómputo e infraestructura de software modular alineada con atributos de calidad funcional, seguridad y mantenibilidad del estándar ISO/IEC 25010:2023 (Dawadi et al., 2021; Følstad et al., 2021; ISO, 2023).
 
 ### 3.6.1. Técnicas
 
-[Redacción correspondiente a 3.6.1. Técnicas]
+Se aplicaron cuatro técnicas complementarias de recolección y evaluación de datos vinculadas directamente a la matriz de operacionalización de variables (ver Tabla 1). En primer lugar, la técnica de **análisis documentario** sistematizó los 13 manuales y reglamentos institucionales vigentes (ver Tabla 4), extrayendo su jerarquía de títulos, requisitos procedimentales y artículos normativos como materia prima verificable para la estructuración del corpus y el árbol de navegación (Kumar et al., 2026; Serrano et al., 2021; Studer et al., 2021). En segundo lugar, la **entrevista diagnóstica estructurada** dirigida al personal técnico del área de operaciones de TI (Anexo H) recolectó indicadores de carga asistencial, causas de escalamiento entre áreas y tiempos históricos de respuesta entre canales convencionales (AXELOS, 2019; Babar et al., 2025).
+
+En tercer lugar, mediante **pruebas experimentales automatizadas (benchmarking controlado)** se ejecutaron corridas reproducibles sobre los 50 casos *Ground Truth*, contrastando la exactitud fáctica, tasa de alucinación, concordancia por decisiones tipadas y latencia por consulta entre la Rama A y la Rama B (Asgari et al., 2025; Li et al., 2026; Studer et al., 2021; Zheng et al., 2023). Por último, la técnica de **encuesta estructurada con tareas guiadas** permitió capturar la usabilidad percibida y satisfacción asistencial de usuarios finales tras interactuar en condiciones reales con la interfaz web desplegada (Brooke, 1996; Følstad et al., 2021; Gelibolu, 2026; Lorincz et al., 2026; Yu et al., 2024).
 
 ### 3.6.2. Instrumentos
 
-[Redacción correspondiente a 3.6.2. Instrumentos]
+La medición técnica y organizacional se instrumentalizó mediante cuatro herramientas validadas y trazables hacia los anexos metodológicos del informe: (i) la **matriz de cobertura documental institucional**, que registra los 13 documentos oficiales, módulos temáticos y 267 secciones normalizadas (ver Tabla 4; Barati et al., 2025); (ii) la **guía de entrevista diagnóstica** (ver Anexo H), compuesta por reactivos abiertos orientados a relevar la volumetría semestral y el rango base de atención de 5 minutos a 72 horas (AXELOS, 2019; Babar et al., 2025); y (iii) la **suite automatizada de evaluación comparativa** (ver Anexo F), que implementa la rúbrica *Reference-Guided LLM-as-a-Judge* de tres niveles (`C = 1,0`, `P = 0,5`, `I = 0,0`; Fawcett, 2006; Zheng et al., 2023), el registro cronometrado de latencias (`s` y `ms`) y el evaluador auxiliar *TypeSafe AI Jev* (*System One*) para contrastación mediante decisiones tipadas calibradas (*Choice*, *Noul* y *Score*; Li et al., 2026; TypeSafe AI, 2026).
+
+Para la validación humana de la variable dependiente se empleó el **cuestionario estandarizado** *System Usability Scale* (SUS), integrado por diez ítems en escala tipo Likert de cinco puntos con polaridad alternada (ver Anexo G; Brooke, 1996; Khan et al., 2025; Mol et al., 2020), acompañado por una **encuesta de satisfacción del usuario final** conformada por reactivos adaptados de instrumentos empíricos validados sobre calidad de respuesta, utilidad percibida y facilidad de interacción con chatbots en educación superior (Gelibolu, 2026; Promsiri et al., 2025; Yu et al., 2024).
 
 ### 3.6.3. Equipos
 
-[Redacción correspondiente a 3.6.3. Equipos]
+En el anteproyecto aprobado se estimó preliminarmente utilizar una computadora de escritorio convencional (Intel Core i5 de 2,9 GHz con 16 GB de RAM) apoyada en sesiones transitorias en Google Colab. No obstante, la ejecución real del ajuste fino supervisado, la cuantización de modelos razonadores con preservación estricta de la privacidad institucional y el requerimiento de disponibilidad continua 24/7 para la plataforma web motivaron la transición justificada hacia una **arquitectura híbrida de dos nodos especializados**, en concordancia con los principios de Inteligencia en el Borde (Zhou et al., 2019), co-diseño sobre memoria unificada (Chavan et al., 2024; Wang et al., 2025), eficiencia computacional *Green AI* (Garg & Mittal, 2026; Schwartz et al., 2020) y aislamiento productivo mediante contenedores (Docker Inc., 2026b).
+
+Las características verificadas y la responsabilidad experimental de ambos nodos se especifican en la Tabla 5, resguardando los identificadores de red privados de la infraestructura desplegada conforme a buenas prácticas de seguridad operativa (OWASP Foundation, 2021).
+
+**Tabla 5**  
+*Especificaciones técnicas y función operativa de los dos nodos de hardware implementados*
+
+| Nodo | Especificaciones técnicas | Rol experimental y productivo | Sustento arquitectónico |
+| :--- | :--- | :--- | :--- |
+| Nodo Edge / Entrenamiento Local | Apple Mac Mini con procesador Apple Silicon M4 (arquitectura ARM64 con Memoria Unificada y aceleración Metal Performance Shaders) | Ejecución local del ajuste fino supervisado LoRA/QLoRA con Unsloth, cuantización binaria GGUF Q4_K_M y servicio local Ollama (Rama A) expuesto mediante túnel cifrado Cloudflare Tunnels hacia la red productiva. | Computación en el borde, privacidad de datos y eficiencia energética Green AI (Apple Inc., 2024; Schwartz et al., 2020; Wang et al., 2025; Zhou et al., 2019). |
+| Nodo de Producción (VPS) | Servidor Privado Virtual OVHcloud (Ubuntu 22.04 LTS, 2 vCores, 4 GB de RAM, 40 GB de almacenamiento SSD, región US-West y respaldo automatizado estándar) | Alojamiento y orquestación mediante Docker Compose de la aplicación web Next.js (sipangpt.com) y del contenedor dedicado db-prod con PostgreSQL 16 y extensión pgvector para Sipán-STAIR RAG (Rama B). | Portabilidad por contenedores, aislamiento operativo y disponibilidad continua 24/7 (Docker Inc., 2026a, 2026b; Garg & Mittal, 2026). |
+
+*Fuente:* Elaboración propia con base en especificaciones operativas verificadas y lineamientos de Apple Inc. (2024), Docker Inc. (2026a, 2026b) y Zhou et al. (2019).
 
 ### 3.6.4. Materiales
 
-[Redacción correspondiente a 3.6.4. Materiales]
+El ecosistema de materiales tecnológicos e ingeniería de software del proyecto se articuló en tres capas desacopladas conformes al patrón *Clean Architecture* y al estándar ISO/IEC 25010:2023 (ISO, 2023; Martin, 2017). En la capa de **contenerización, automatización CI/CD y red perimetral**, el empaquetado aplicacional se construyó con **Docker y Docker Compose** mediante compilación multietapa sobre la imagen base ligera `node:22-alpine` bajo ejecución no privilegiada (`nextjs`; Docker Inc., 2026a, 2026b; Merkel, 2014). La integración y despliegue continuos se automatizaron mediante **GitHub Actions** y el registro privado de imágenes **GitHub Container Registry (`ghcr.io`)** con actualización remota declarativa (GitHub, Inc., 2026), mientras que el enrutamiento perimetral, DNS autoritativo, cifrado SSL/TLS y el conducto cifrado *Zero Trust* hacia el nodo Edge se gestionaron con **Cloudflare** y *Cloudflare Tunnels* (Cloudflare, Inc., 2026).
+
+En la capa de **persistencia relacional, indexación vectorial y plataforma web**, los entornos aislados de desarrollo utilizaron ramificación lógica en **Neon** (Neon, 2024), en tanto el entorno productivo ejecutó un contenedor dedicado de **PostgreSQL 16** con la extensión **`pgvector`** (`db-prod`) habilitada con índices aproximados HNSW (Kane, 2024; Malkov & Yashunin, 2020; PostgreSQL Global Development Group, 2024) gobernados mediante esquemas tipados y migraciones reproducibles en **Prisma ORM** (Prisma Data, 2024). La aplicación web conversacional se implementó sobre **Next.js** (*App Router*) y **React 19** (Meta Platforms, 2024; Vercel, 2024), incorporando exclusivamente la biblioteca de código abierto **Vercel AI SDK** como capa de abstracción en servidor para transmisión de tokens SSE e interoperabilidad de modelos de forma totalmente independiente del alojamiento en el VPS OVHcloud (Hickson, 2015; Vercel, 2024), integrada sobre API REST y control de acceso basado en roles RBAC (Fielding, 2000; InterNational Committee for Information Technology Standards [INCITS], 2012; OWASP Foundation, 2021).
+
+Finalmente, la capa de **entrenamiento, inferencia y evaluación de inteligencia artificial** empleó **Unsloth** para ajuste fino acelerado con LoRA/QLoRA y exportación cuantizada (Dettmers et al., 2023; Hu et al., 2021; Unsloth AI, 2024), **`llama.cpp`** y **Ollama** para servir localmente modelos en formato `GGUF` (Gemma Team, 2024; Gerganov, 2024; Ollama, 2024), la **Google Gemini API** (`google-genai`) para la transcripción documental multimodal, síntesis `ShareGPT`, generación de embeddings vectoriales, respuesta RAG fundamentada y arbitraje evaluativo *LLM-as-a-Judge* (Google, 2026; Zheng et al., 2023), así como el evaluador **TypeSafe AI Jev** (*System One*) para auditoría experimental auxiliar por decisiones tipadas (Li et al., 2026; TypeSafe AI, 2026).
 
 ### 3.6.5. Aspectos éticos de la investigación
 
-[Redacción correspondiente a 3.6.5. Aspectos éticos de la investigación]
+La investigación se desarrolló en estricto apego a los principios éticos de integridad científica, privacidad de la información y uso responsable de sistemas de inteligencia artificial. En primer término, la ingesta documental se restringió exclusivamente a los 13 manuales y reglamentos públicos alojados en el portal institucional de transparencia, evitando acceder a bases de datos académicas internas, historiales privados de tickets estudiantiles ni información confidencial del personal o alumnado (Barati et al., 2025; Xu et al., 2026). Tanto en el dataset sintético de 400 diálogos `ShareGPT` como en el banco de pruebas de 50 casos se garantizó la generación ficticia controlada y la supresión sistemática de toda información de identificación personal (PII), resguardando la privacidad de los sujetos desde el diseño (Ziegler et al., 2025).
+
+Asimismo, se aplicó una anonimización rigurosa de la entidad universitaria evaluada y de los participantes humanos en cumplimiento del Decreto Supremo N.° 016-2024-JUS, que aprueba el Reglamento de la Ley N.° 29733, Ley de Protección de Datos Personales en el Perú (Ministerio de Justicia y Derechos Humanos del Perú, 2024) y en consonancia con la agenda ética interdisciplinaria para investigación en chatbots formulada por Følstad et al. (2021). Para la entrevista diagnóstica al equipo de soporte (Anexo H) y la validación de usabilidad mediante la escala SUS (Anexo G), se aseguró la participación voluntaria, el anonimato en el registro de respuestas y la obtención de consentimiento informado previo explicando el propósito estrictamente académico del estudio (Følstad et al., 2021; Khan et al., 2025).
+
+De forma transparente, se deja constancia explícita de que las denominaciones técnicas «SipánGPT» y «Sipán-STAIR» fueron adoptadas como nomenclatura científica del proyecto en homenaje al patrimonio histórico y cultural de la región Lambayeque, encontrándose completamente desvinculadas de cualquier marca comercial o institución educativa privada particular. Finalmente, en observancia del Reglamento de Inteligencia Artificial de la Unión Europea (Unión Europea, 2024) y las recomendaciones de sostenibilidad de la Green Software Foundation (2024), el sistema mitiga los riesgos de desinformación mediante anclaje documental obligatorio con citas verificables y privilegia hardware de borde de bajo consumo energético para los experimentos de adaptación paramétrica (Garg & Mittal, 2026; Schwartz et al., 2020).
 
 ---
 
@@ -766,6 +868,8 @@ Brooke, J. (1996). SUS: A quick and dirty usability scale. En P. W. Jordan, B. T
 
 Brown, A., Roman, M., & Devereux, B. (2025). A systematic literature review of retrieval-augmented generation: Techniques, metrics, and challenges. *Big Data and Cognitive Computing*, 9(12), Artículo 320. https://doi.org/10.3390/bdcc9120320
 
+Campbell, S., Greenwood, M., Prior, S., Shearer, T., Walkem, K., Young, S., Bywaters, D., & Walker, K. (2020). Purposive sampling: Complex or simple? Research case examples. *Journal of Research in Nursing*, 25(8), 652–661. https://doi.org/10.1177/1744987120927206
+
 Carrizales Mamani, J. R., & Ramírez Alamo, Y. J. (2019). *Arquitectura tecnológica de un chatbot para la gestión de la información en una entidad superior* [Tesis de pregrado, Universidad Peruana de Ciencias Aplicadas]. Repositorio Académico UPC. http://hdl.handle.net/10757/635421
 
 Chavan, A., Magazine, R., Kushwaha, S., Debbah, M., & Gupta, D. K. (2024). Faster and lighter LLMs: A survey on current challenges and way forward. *Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence (IJCAI-24)*, 8345–8354. https://doi.org/10.24963/ijcai.2024/883
@@ -779,6 +883,8 @@ Coleman, J., & Vacanti, D. (2025). *The Kanban guide*. KanbanGuides.org. https:/
 Crespí, A., Mesquida, A.-L., Monserrat, M., & Mas, A. (2025). Lifecycle models in machine learning development. *Expert Systems*, 42(4), Artículo e70029. https://doi.org/10.1111/exsy.70029
 
 Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E. (2024). Large legal fictions: Profiling legal hallucinations in large language models. *Journal of Legal Analysis*, 16(1), 64–93. https://doi.org/10.1093/jla/laae003
+
+Dawadi, S., Shrestha, S., & Giri, R. A. (2021). Mixed-methods research: A discussion on its types, challenges, and criticisms. *Journal of Practical Studies in Education*, 2(2), 25–36. https://doi.org/10.46809/jpse.v2i2.20
 
 De La Cruz De La Cruz, E., & Mere Hernández, F. A. (2023). *Chatbot interactivo con inteligencia artificial para el aprendizaje significativo del curso de Algoritmos en estudiantes de Ingeniería de Sistemas* [Tesis de pregrado, Universidad Nacional San Luis Gonzaga]. Repositorio Institucional UNICA.
 
@@ -798,6 +904,8 @@ Fawcett, T. (2006). An introduction to ROC analysis. *Pattern Recognition Letter
 
 Fielding, R. T. (2000). *Architectural styles and the design of network-based software architectures* [Tesis doctoral, University of California, Irvine]. https://roy.gbiv.com/pubs/dissertation/fielding_dissertation.pdf
 
+Følstad, A., Araujo, T., Law, E. L.-C., Brandtzaeg, P. B., Papadopoulos, S., Reis, L., Baez, M., Laban, G., McAllister, P., Ischen, C., Wald, R., Catania, F., Meyer von Wolff, R., Hobert, S., & Luger, E. (2021). Future directions for chatbot research: An interdisciplinary research agenda. *Computing*, 103(12), 2915–2942. https://doi.org/10.1007/s00607-021-01016-7
+
 Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., Dai, Y. Q., Sun, J., Wang, M., & Wang, H. (2023). Retrieval-augmented generation for large language models: A survey. *arXiv preprint arXiv:2312.10997*. https://doi.org/10.48550/arXiv.2312.10997
 
 Garg, S., & Mittal, G. (2026). CRISP-ML(QS): Embedding sustainability in AI-ML development lifecycle. *International Journal of Mathematical, Engineering and Management Sciences*, 11(5), 2079–2104. https://doi.org/10.33889/IJMEMS.2026.11.5.083
@@ -813,6 +921,8 @@ Gerganov, G. (2024). *llama.cpp: LLM inference in C/C++ and GGUF specification* 
 GitHub, Inc. (2026). *GitHub Actions and Container Registry (GHCR) documentation*. GitHub Docs. https://docs.github.com/en/actions
 
 Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep learning*. MIT Press. http://www.deeplearningbook.org
+
+Google. (2026). *Gemini API documentation*. Google AI for Developers. https://ai.google.dev/gemini-api/docs
 
 Green Software Foundation. (2024, 17 de octubre). *The EU AI Act: Insights from the Green AI Committee*. https://greensoftware.foundation/articles/the-eu-ai-act-insights-from-the-green-ai-committee/
 
@@ -865,6 +975,8 @@ Merkel, D. (2014). Docker: Lightweight Linux containers for consistent developme
 Meta Platforms. (2024, 5 de diciembre). *React v19*. React Documentation. https://react.dev/blog/2024/12/05/react-19
 
 Mialon, G., Dessì, R., Lomelí, M., Nalmpantis, C., Pasunuru, R., Răileanu, R., Rozière, B., Schick, T., Dwivedi-Yu, J., Çelikyılmaz, A., Grave, É., LeCun, Y., & Scialom, T. (2023). Augmented language models: A survey. *arXiv preprint arXiv:2302.07842*. https://doi.org/10.48550/arXiv.2302.07842
+
+Ministerio de Justicia y Derechos Humanos del Perú. (2024, 30 de noviembre). *Decreto Supremo N.° 016-2024-JUS, que aprueba el Reglamento de la Ley N.° 29733, Ley de Protección de Datos Personales*. Diario Oficial El Peruano.
 
 Mol, M., van Schaik, A., Dozeman, E., Ruwaard, J., Vis, C., Ebert, D. D., Etzelmueller, A., Mathiasen, K., Moles, B., Mora, T., Pedersen, C. D., Skjøth, M. M., Peleteiro Pensado, L., Piera-Jimenez, J., Gokcay, D., Ünlü Ince, B., Russi, A., Sacco, Y., Zanalda, E., ... Smit, J. H. (2020). Dimensionality of the System Usability Scale among professionals using internet-based interventions for depression: A confirmatory factor analysis. *BMC Psychiatry*, 20, Artículo 218. https://doi.org/10.1186/s12888-020-02627-8
 
