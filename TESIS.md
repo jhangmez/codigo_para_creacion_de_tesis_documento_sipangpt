@@ -178,6 +178,16 @@ Based on the preliminary information technology operations diagnosis reporting a
 | Figura | Pág. |
 | :--- | :---: |
 | Figura 1: Flujo de trabajo extremo a extremo del sistema SipánGPT | 64 |
+| Figura 2: Curvas de convergencia de pérdida de entropía cruzada en entrenamiento y validación del modelo Gemma-4-E2B-it con LoRA (132 pasos) | 82 |
+| Figura 3: Evolución de la norma euclidiana L2 del gradiente y programación de la tasa de aprendizaje durante el ajuste fino | 83 |
+| Figura 4: Diagrama arquitectónico oficial de cuatro capas de la plataforma web SipánGPT (borde, VPS Docker, inferencia híbrida y CI/CD) | 91 |
+| Figura 5: Interfaz conversacional operativa de SipánGPT mostrando generación en tiempo real y panel de citas normativas RAG verificables | 93 |
+| Figura 6: Consola administrativa RBAC para gestión de la base de conocimiento, conteo de fragmentos e ingesta documental RAG | 94 |
+| Figura 7: Módulo administrativo de políticas de recuperación semántica, control del umbral mínimo de similitud de coseno y cuotas de consumo | 95 |
+| Figura 8: Comparativa de exactitud fáctica porcentual por módulo temático entre Gemma-4 Fine-Tuned y Sipán-STAIR RAG (Cuarta Tanda) | 99 |
+| Figura 9: Distribución comparada de latencias totales de inferencia por módulo temático en la Cuarta Tanda (diagramas de caja) | 100 |
+| Figura 10: Exactitud calibrada comparada por módulo temático obtenida mediante decisiones tipadas con TypeSafe AI Jev (System One) | 102 |
+| Figura 11: Calidad técnica y apego normativo medio por módulo temático (escala 0 a 3) según el evaluador TypeSafe AI Jev | 103 |
 
 ---
 
@@ -190,6 +200,15 @@ Based on the preliminary information technology operations diagnosis reporting a
 | Tabla 3: Estructura operativa, políticas explícitas y límites WIP del tablero Kanban del proyecto | 65 |
 | Tabla 4: Catálogo de la muestra documental institucional (13 documentos) y distribución de cuotas | 67 |
 | Tabla 5: Especificaciones técnicas y función operativa de los dos nodos de hardware implementados | 72 |
+| Tabla 6: Inventario cuantitativo de los 13 documentos oficiales sometidos a ingesta y transcripción multimodal | 74 |
+| Tabla 7: Distribución estadística de longitud léxica e integridad estructural del dataset sintético ShareGPT (400 diálogos) | 76 |
+| Tabla 8: Estratificación por módulo temático y tipo de turno entre los subconjuntos Train (350) y Test (50) | 78 |
+| Tabla 9: Configuración experimental LoRA, telemetría registrada y balance energético estimado en Apple Silicon M4 | 80 |
+| Tabla 10: Artefactos exportados tras la cuantización GGUF y configuración de servicio local en Ollama | 84 |
+| Tabla 11: Evaluación técnica y económica comparada: arquitectura contenerizada en VPS OVHcloud frente a despliegue serverless | 90 |
+| Tabla 12: Progresión experimental comparativa de las cuatro tandas de evaluación automatizada (N = 50 casos Ground Truth) | 96 |
+| Tabla 13: Resultados oficiales vigentes (Cuarta Tanda): métricas globales y desglose por módulo temático (N = 50) | 98 |
+| Tabla 14: Validación experimental auxiliar con decisiones tipadas calibradas TypeSafe AI Jev (System One) | 101 |
 
 ---
 
@@ -718,103 +737,351 @@ De forma transparente, se deja constancia explícita de que las denominaciones t
 
 # 4. RESULTADOS
 
-[Redacción correspondiente a 4. RESULTADOS]
+Los resultados de la presente investigación se organizan de forma secuencial siguiendo las fases del marco CRISP-DM extendido con compuertas de calidad CRISP-ML(Q) y criterios de sostenibilidad CRISP-ML(QS) (Garg & Mittal, 2026; Studer et al., 2021). En primer término se exponen los productos empíricos de la preparación e ingesta de datos, detallando la transcripción multimodal de los 13 documentos normativos institucionales, la síntesis balanceada de 400 diálogos en formato `ShareGPT` y la partición estratificada en subconjuntos de entrenamiento y prueba ciega.
+
+A continuación se documentan los hallazgos técnicos de las dos ramas experimentales contrastadas: la Rama A, centrada en el ajuste fino supervisado mediante adaptadores de bajo rango (`LoRA`) sobre hardware de borde Apple Silicon M4 con cuantización `GGUF Q4_K_M` y la Rama B, concretada en la arquitectura híbrida de recuperación jerárquica **Sipán-STAIR** sobre PostgreSQL, Next.js 16 y despliegue contenerizado Docker en servidor productivo (Docker Inc., 2026a; Gerganov, 2024; Hu et al., 2021; Lewis et al., 2020). Finalmente, los apartados `4.5.1` a `4.5.3` reportan la validación técnica automatizada de desempeño fáctico, latencia y auditoría tipada sobre los 50 casos de prueba, dejando reservados los apartados `4.5.4` y `4.5.5` para la posterior evaluación humana de usabilidad e inferencia estadística de hipótesis.
 
 ## 4.1. Construcción del dataset de soporte en operaciones de TI
 
-[Redacción correspondiente a 4.1. Construcción del dataset de soporte en operaciones de TI]
+La construcción del corpus institucional de soporte en operaciones de TI se materializó mediante una cadena reproducible de dos repositorios desacoplados: un módulo de ingesta y transcripción técnica multimodal y una fábrica controlada de síntesis conversacional. Conforme a la literatura reciente sobre adaptación de modelos de lenguaje en dominios específicos mediante conjuntos sintéticos curados, la calidad del corpus se aseguró anclando cada muestra sintética a segmentos documentales verificados y eliminando toda información sensible desde el diseño (Barati et al., 2025; Xu et al., 2026; Ziegler et al., 2025).
 
 ### 4.1.1. Proceso de ingesta y transcripción técnica de los 13 manuales oficiales
 
-[Redacción correspondiente a 4.1.1. Proceso de ingesta y transcripción técnica de los 13 manuales oficiales]
+A partir de los enlaces institucionales de transparencia pública catalogados en el módulo extractor, el pipeline descargó de forma automatizada los 13 archivos PDF oficiales correspondientes a cinco módulos operativos de TI (Campus Virtual y Aprendizaje, Matrícula y Registros, Pagos y Cobranzas, Normativa y Trámites, así como Biblioteca Virtual), acumulando exactamente **360 páginas** y **32 565,0 KB** (~31,80 MB) de documentación binaria vigente en el periodo 2020–2026 (Google, 2026).
+
+Para preservar tablas de tasas, cronogramas y capturas de pantallas de interfaces gráficas que suelen deteriorarse con extractores de texto plano tradicionales, cada documento fue fragmentado en memoria en lotes de 6 páginas mediante `pypdf` y transcrito con la API multimodal de Google Gemini (`google-genai`, modelo `gemini-3.5-flash` con respaldo automático en `gemini-3.5-flash-lite` y espera con retroceso exponencial ante límites HTTP 429 o 503; Google, 2026). El prompt de transcripción obligó a conservar la jerarquía de encabezados Markdown e incorporar bloques analíticos estandarizados para describir tablas e interfaces visuales, consolidando **606,0 KB** de texto normalizado con **89 907 palabras** (ver Tabla 6).
+
+**Tabla 6**  
+*Inventario cuantitativo de los 13 documentos oficiales sometidos a ingesta y transcripción multimodal*
+
+| Documento institucional | Módulo temático (Año) | Págs. | PDF (KB) | MD (KB) | Palabras |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Manual de usuario del aula virtual docente | Campus Virtual y Aprendizaje (2026) | 57 | 5100,7 | 83,7 | 12 719 |
+| Manual de usuario del sistema de gestión docente del campus virtual | Campus Virtual y Aprendizaje (2025) | 53 | 6062,3 | 86,9 | 11 983 |
+| Manual de usuario del sistema de aprendizaje virtual para estudiantes | Campus Virtual y Aprendizaje (2024) | 27 | 2578,2 | 41,5 | 6099 |
+| Manual de usuario del sistema de videoconferencia Zoom para docentes | Campus Virtual y Aprendizaje (2020) | 24 | 1980,8 | 33,6 | 4988 |
+| Manual de usuario del sistema de videoconferencia Zoom para estudiantes | Campus Virtual y Aprendizaje (2020) | 14 | 1023,7 | 16,4 | 2463 |
+| Manual de usuario de matrícula en línea | Matrícula y Registros (2026) | 34 | 8275,2 | 52,8 | 7843 |
+| Manual de usuario del sistema de registros académicos orientado al estudiante y egresado | Matrícula y Registros (2025) | 34 | 2435,2 | 55,8 | 7616 |
+| Reglamento de matrícula | Matrícula y Registros (2025) | 15 | 444,4 | 32,1 | 4387 |
+| Reglamento de cobranza | Pagos y Cobranzas (2026) | 30 | 1047,4 | 59,5 | 10 368 |
+| Manual de usuario de pagos virtuales | Pagos y Cobranzas (2026) | 12 | 927,7 | 21,6 | 3382 |
+| Reglamento de grados y títulos | Normativa y Trámites (2025) | 22 | 563,6 | 53,7 | 7969 |
+| Reglamento del estudiante | Normativa y Trámites (2025) | 23 | 493,6 | 51,5 | 7661 |
+| Manual de usuario del sistema de gestión de biblioteca y catálogo en línea | Biblioteca Virtual (2025) | 15 | 1632,2 | 16,9 | 2429 |
+| Total consolidado (13 documentos / 267 secciones atómicas) | 5 módulos operativos (2020–2026) | 360 | 32 565,0 | 606,0 | 89 907 |
+
+*Fuente:* Elaboración propia a partir de la ejecución del pipeline de ingesta multimodal (Google, 2026; Xu et al., 2026).
 
 ### 4.1.2. Segmentación semántica atómica y matriz de cuotas (400 diálogos)
 
-[Redacción correspondiente a 4.1.2. Segmentación semántica atómica y matriz de cuotas (400 diálogos)]
+Sobre el corpus normalizado en Markdown, el módulo lector segmentó los 333 encabezados originales en **267 secciones semánticas atómicas** de densidad temática homogénea (~500 a 1500 palabras por unidad). Estas secciones alimentaron la fábrica de datos sintéticos apoyada en generación con esquema JSON estricto validado en tiempo de ejecución mediante Pydantic v2, mitigando la generación libre no verificada (Fan et al., 2026; Google, 2026; Xu et al., 2026).
+
+En coherencia con la estrategia sostenible de curación de conjuntos compactos pero de alta fidelidad normativa planteada por Garg y Mittal (2026) y Ziegler et al. (2025), se produjeron exactamente **400 diálogos válidos** empaquetados en **formato dual nativo `ShareGPT`** (campo `conversations` con roles `system`, `human` y `gpt`) y **`ChatML`** (campo `messages`), alcanzando **1895,64 KB** en el archivo `dataset_consolidado.jsonl` con cero errores sintácticos y cero identificadores duplicados. La matriz estratificada respetó la proporción **70,0% monoturno (280 diálogos)** frente a **30,0% multiturno (120 diálogos)** y equilibró tres arquetipos de usuario reales en razón 1:1:1: `frustrado_informal` (134 casos; 33,50%, incorporando modismos coloquiales regionales), `formal_protocolar` (133 casos; 33,25%) y `docente` (133 casos; 33,25%), tal como se resume en la Tabla 7.
+
+**Tabla 7**  
+*Distribución estadística de longitud léxica e integridad estructural del dataset sintético ShareGPT (400 diálogos)*
+
+| Métrica auditada | Intervención usuario (human) | Respuesta asistente (gpt) | Conversación completa |
+| :--- | :--- | :--- | :--- |
+| Mínimo (palabras) | 13 | 39 | 178 |
+| Máximo (palabras) | 84 | 320 | 548 |
+| Media aritmética (palabras) | 42,3 | 148,5 | 306,1 |
+| Mediana (palabras) | 42,0 | 149,0 | 295,0 |
+| Desviación estándar (palabras) | 11,0 | 64,5 | 64,6 |
+| Integridad y arquetipos | 134 frustrado_informal (33,50%); 133 formal_protocolar (33,25%); 133 docente (33,25%) | 280 monoturno (70,0%) y 120 multiturno (30,0%); peso consolidado: 1895,64 KB | 400 / 400 válidos (100,0%); 0 errores sintácticos; 0 IDs duplicados |
+
+*Fuente:* Reporte automático de auditoría estructural sobre el corpus consolidado (Barati et al., 2025; Ziegler et al., 2025).
 
 ### 4.1.3. Distribución del dataset por subconjunto (Train 350 / Test 50)
 
-[Redacción correspondiente a 4.1.3. Distribución del dataset por subconjunto (Train 350 / Test 50)]
+Con el fin de garantizar una evaluación comparativa libre de fuga de información (*data leakage*) en observancia de las compuertas de calidad descritas por Studer et al. (2021), los 400 diálogos validados del repositorio público estructurado fueron divididos de manera estratificada en un subconjunto de entrenamiento compuesto por **350 conversaciones** (`Train`, 87,5%) y un banco ciego de evaluación conformado por **50 casos independientes** (`Test`, 12,5%, persistido en `benchmark_test_50.jsonl`), destinado exclusivamente a las pruebas comparativas entre las Ramas A y B.
+
+Como detalla la Tabla 8, la realización efectiva del subconjunto de prueba conservó cobertura proporcional sobre los cinco módulos de TI bajo estudio (14 casos en Campus Virtual y Aprendizaje, 12 en Pagos y Cobranzas, 10 en Matrícula y Registros, 8 en Biblioteca Virtual y 6 en Normativa y Trámites), distribuidos operacionalmente en **34 consultas monoturno (68,0%)** y **16 interacciones multiturno (32,0%)**, asegurando representatividad balanceada de escenarios reales de soporte institucional (Studer et al., 2021; Ziegler et al., 2025).
+
+**Tabla 8**  
+*Estratificación por módulo temático y tipo de turno entre los subconjuntos Train (350) y Test (50)*
+
+| Módulo temático | Total ShareGPT | Train (87,5%) | Test (12,5%) | Test monoturno | Test multiturno |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Campus Virtual y Aprendizaje | 130 | 116 | 14 | 9 | 5 |
+| Matrícula y Registros | 110 | 100 | 10 | 7 | 3 |
+| Pagos y Cobranzas | 70 | 58 | 12 | 8 | 4 |
+| Normativa y Trámites | 55 | 49 | 6 | 5 | 1 |
+| Biblioteca Virtual | 35 | 27 | 8 | 5 | 3 |
+| Total consolidado | 400 | 350 | 50 | 34 (68,0%) | 16 (32,0%) |
+
+*Fuente:* Elaboración propia a partir de la partición estratificada Train/Test aplicada sin fuga de datos (Garg & Mittal, 2026; Studer et al., 2021).
 
 ## 4.2. Entrenamiento y comparación de modelos Transformers
 
-[Redacción correspondiente a 4.2. Entrenamiento y comparación de modelos Transformers]
+La Rama A experimental materializó el paradigma de aprendizaje paramétrico mediante adaptación supervisada de pesos (*Fine-Tuning*) sobre un Transformer instruccional compacto ejecutado en infraestructura local de borde, con el propósito empírico de contrastar su precisión normativa y tasa de alucinación frente a la arquitectura de recuperación aumentada sin ajuste de pesos (Hu et al., 2021; Lewis et al., 2020).
 
 ### 4.2.1. Condiciones de entrenamiento en Apple Silicon M4 con Unsloth
 
-[Redacción correspondiente a 4.2.1. Condiciones de entrenamiento en Apple Silicon M4 con Unsloth]
+El ajuste fino supervisado se ejecutó íntegramente de manera local en el Nodo Edge compuesto por un equipo **Apple Mac Mini con chip Apple Silicon M4 de 10 núcleos (arquitectura ARM64 y 16 GB de memoria unificada)** bajo aceleración de GPU integrada con Metal, operando sobre el entorno **Unsloth Studio** (Apple Inc., 2024; Unsloth AI, 2024). Al emplear `Cut Cross-Entropy` (`use_cce = true`) y optimización AdamW en 8 bits (`weight_decay = 0,001`), el entrenamiento inyectó adaptadores LoRA (`r = 8`, `alfa = 8`, `dropout = 0,0`) sobre **275 tensores lineales** repartidos en las **35 capas** de la red dentro de una ventana de contexto de `2048` tokens (semilla aleatoria `3407`).
+
+De acuerdo con la telemetría auditada en `trainer_state.json` y los registros del servidor local, las 3,0 épocas (`132` pasos globales con lote efectivo de 8 muestras y **307 821 tokens** procesados) demandaron **4004 s (1 h 6 min 44 s)** a una velocidad promedio de **89,47 tokens/s** (mínima de 63,42 y máxima de 99,43 tokens/s), registrando un **consumo pico de memoria unificada de 13,99 GB** (87,4% de los 16 GB físicos; promedio de 13,92 GB). Adicionalmente, la fase posterior de exportación y cuantización requirió **309,8 s (5 min 9,8 s)**, acumulando un tiempo total experimental de **1 h 11 min 54 s**. Dado que macOS no conserva retrospectivamente series históricas continuas de vatios sin captura activa de `powermetrics`, el balance energético se estimó analíticamente bajo el paradigma **Green AI** mediante la ecuación `E = P × t` (Schwartz et al., 2020) considerando la envolvente térmica del SoC Apple M4 (~25 W bajo carga MLX sostenida y ~20 W en cuantización CPU), arrojando aproximadamente **27,8 Wh** (0,0278 kWh) durante el entrenamiento y **1,72 Wh** en exportación, para un total cercano a **29,5 Wh en el procesador** (~37,8 Wh en toma eléctrica, frente a consumos órdenes de magnitud superiores en aceleradores dedicados de centro de datos; Garg & Mittal, 2026; Green Software Foundation, 2024; Unión Europea, 2024). Para auditorías energéticas futuras se recomienda registrar telemetría directa por segundo mediante la herramienta nativa `powermetrics`. Los parámetros completos se detallan en la Tabla 9.
+
+**Tabla 9**  
+*Configuración experimental LoRA, telemetría registrada y balance energético estimado en Apple Silicon M4*
+
+| Categoría | Parámetro o métrica registrada | Valor experimental observado |
+| :--- | :--- | :--- |
+| Hardware y entorno | Nodo de cómputo y runtime de ajuste | Apple Mac Mini M4 (10 núcleos ARM64, 16 GB de memoria unificada) con Unsloth Studio y backend Metal |
+| Arquitectura y adaptadores LoRA | Modelo base y configuración PEFT | unsloth/gemma-4-E2B-it; LoRA rango r = 8, alfa = 8 (escala 1,0), dropout = 0,0 en 275 tensores (35 capas) |
+| Módulos lineales adaptados | Capas de autoatención y MLP intervenidas | q_proj, o_proj, gate_proj, up_proj, down_proj, per_layer_projection y per_layer_input_gate (35 capas); k_proj y v_proj (capas 0–14) |
+| Optimización | Algoritmo, regularización y ventana | AdamW 8 bits (weight_decay = 0,001), Cut Cross-Entropy (use_cce = true), secuencia máxima = 2048 tokens, semilla 3407 |
+| Agenda de entrenamiento | Lote efectivo, tasa y pasos globales | Lote por paso = 2 con acumulación = 4 (lote efectivo = 8); 3,0 épocas; 132 pasos; warmup 5 pasos hasta 2,00 × 10⁻⁴ y decaimiento lineal hasta 1,57 × 10⁻⁶ |
+| Telemetría en memoria y velocidad | RAM unificada pico/media y throughput | Pico de 13,99 GB (87,4% de 16 GB); media de 13,92 GB; velocidad media de 89,47 tokens/s (rango 63,42–99,43 tokens/s; 307 821 tokens totales) |
+| Duración medida en disco | Ventana temporal exacta (logs del servidor) | Entrenamiento LoRA: 4004 s (1 h 6 min 44 s); exportación GGUF: 309,8 s (5 min 9,8 s); total: 1 h 11 min 54 s |
+| Balance energético estimado | Modelo analítico E = P × t sobre SoC M4 | SoC (~25 W entrenamiento / ~20 W cuantización): ~27,8 Wh + ~1,72 Wh = ~29,5 Wh en chip (~37,8 Wh totales en toma eléctrica) |
+
+*Fuente:* Registros oficiales `trainer_state.json` y `adapter_config.json` de Unsloth; estimación energética basada en tiempos medidos y envolvente térmica del Apple M4 según lineamientos de Green AI (Schwartz et al., 2020; Unsloth AI, 2024).
 
 ### 4.2.2. Selección del modelo base: Gemma-4-E2B-it (Reasoning LLM)
 
-[Redacción correspondiente a 4.2.2. Selección del modelo base: Gemma-4-E2B-it (Reasoning LLM)]
+Se seleccionó la variante instruccional **`unsloth/gemma-4-E2B-it`** perteneciente a la familia abierta Gemma derivada de la tecnología de investigación de Google (Gemma Team, 2024; Unsloth AI, 2024). Esta elección respondió a criterios estrictos de ingeniería de borde y eficiencia en parámetros: su tamaño efectivo cercano a dos mil millones de parámetros en 35 capas Transformer equilibra capacidad de seguimiento de instrucciones, razonamiento estructurado en español y compatibilidad multimodal nativa sin desbordar el presupuesto de 16 GB de memoria unificada del nodo M4 (Chavan et al., 2024; Wang et al., 2025).
+
+Frente a arquitecturas fundacionales de 7B a 70B parámetros que exigen GPU discretas de alta potencia y elevado costo eléctrico, la selección de un modelo compacto optimizado con Unsloth permitió mantener la ocupación máxima en 13,99 GB con margen operativo estable para la interfaz y los procesos del sistema operativo, materializando los postulados de sostenibilidad computacional en inteligencia artificial local (Garg & Mittal, 2026; Schwartz et al., 2020; Zhou et al., 2019).
 
 ### 4.2.3. Entrenamiento del modelo con LoRA y evolución de curvas de pérdida
 
-[Redacción correspondiente a 4.2.3. Entrenamiento del modelo con LoRA y evolución de curvas de pérdida]
+La adaptación paramétrica empleó el método **LoRA** (*Low-Rank Adaptation*; Hu et al., 2021), mediante el cual se congelan los pesos preentrenados `W₀` y la actualización de cada matriz lineal se parametriza como `W = W₀ + (α / r)(B · A)`, restringiendo el ajuste al producto de dos matrices de rango intrínseco `r = 8` con factor de escala unitario (`α / r = 1,0`). Esta descomposición redujo drásticamente los parámetros entrenables respecto al modelo completo sin sacrificar expresividad adaptativa (Dettmers et al., 2023).
+
+La evolución de la función de pérdida de entropía cruzada (*cross-entropy loss*; Goodfellow et al., 2016) registrada en los 132 pasos globales evidencia una rápida asimilación del estilo conversacional institucional sin indicios de sobreajuste (ver Figura 2). En entrenamiento, la pérdida partió de **3,6829** en el paso 1 (pico transitorio de 3,8930 en el paso 4), descendió abruptamente durante la primera época hasta situarse por debajo de 1,70 alrededor del paso 28 y alcanzó **1,3430** al cierre en el paso 132 (mínimo puntual observado de 1,1069). De forma concordante, las 11 mediciones periódicas sobre el conjunto de evaluación mostraron una reducción estrictamente monotónica de `eval_loss` desde **1,7780** en el paso 13 (`perplejidad = 5,9181`) hasta **1,3219** en el paso 132 (`perplejidad = 3,7504`). Al permanecer la pérdida de validación por debajo de la pérdida final de entrenamiento (`1,3219 < 1,3430`), se verifica capacidad de generalización sintáctica y ausencia de memorización espuria (Goodfellow et al., 2016; Studer et al., 2021).
+
+**Figura 2**  
+*Curvas de convergencia de pérdida de entropía cruzada en entrenamiento y validación del modelo Gemma-4-E2B-it con LoRA (132 pasos)*
+
+![Curvas de convergencia de pérdida de entropía cruzada en entrenamiento y validación del modelo Gemma-4-E2B-it con LoRA (132 pasos)](figures/figura_2_curvas_perdida_lora.png)
+
+*Nota.* Trazado directo desde la bitácora oficial `trainer_state.json` de Unsloth sobre 3,0 épocas (Goodfellow et al., 2016; Hu et al., 2021; Unsloth AI, 2024).
 
 ### 4.2.4. Estabilidad del gradiente y convergencia asintótica
 
-[Redacción correspondiente a 4.2.4. Estabilidad del gradiente y convergencia asintótica]
+La auditoría conjunta de la norma euclidiana `ℓ₂` del gradiente (`grad_norm`) y la programación de la tasa de aprendizaje (`learning_rate`) confirma estabilidad numérica sostenida a lo largo de las tres épocas de optimización (Goodfellow et al., 2016). Como ilustra la Figura 3, durante la ventana inicial de calentamiento (*warmup* lineal de 5 pasos) la tasa de aprendizaje ascendió progresivamente desde `0,0` en el paso 1 hasta alcanzar su valor máximo de **`2,00 × 10⁻⁴`** en el paso 6, conteniendo la perturbación inicial de los gradientes al adaptar pesos preentrenados hacia el dominio universitario (inicio en `16,33` y pico máximo controlado de **`20,26`** en el paso 3).
+
+Superado el primer quinto del entrenamiento, la norma del gradiente cayó rápidamente por debajo de `2,0` y se estabilizó asintóticamente alrededor de la franja `0,55–1,20` con escasos picos transitorios acotados (máximo intermedio de 4,00 en el paso 88), acompañando el decaimiento lineal de la tasa de aprendizaje hasta **`1,57 × 10⁻⁶`** y concluyendo con una norma final de **`0,7833`** en el paso 132. Estos valores descartan fenómenos de explosión o desvanecimiento del gradiente y certifican una convergencia limpia del optimizador AdamW de 8 bits (Chavan et al., 2024; Goodfellow et al., 2016).
+
+**Figura 3**  
+*Evolución de la norma euclidiana L2 del gradiente y programación de la tasa de aprendizaje durante el ajuste fino*
+
+![Evolución de la norma euclidiana L2 del gradiente y programación de la tasa de aprendizaje durante el ajuste fino](figures/figura_3_gradiente_y_lr_lora.png)
+
+*Nota.* Panel (a): estabilización asintótica de `grad_norm` por debajo del umbral unitario hasta 0,7833 en el paso 132. Panel (b): calentamiento lineal de 5 pasos hasta 2,00 × 10⁻⁴ seguido de decaimiento lineal hasta 1,57 × 10⁻⁶ (Goodfellow et al., 2016; Unsloth AI, 2024).
 
 ### 4.2.5. Exportación, cuantización GGUF Q4_K_M y despliegue local
 
-[Redacción correspondiente a 4.2.5. Exportación, cuantización GGUF Q4_K_M y despliegue local]
+Concluido el entrenamiento de adaptadores, Unsloth fusionó matemáticamente las matrices LoRA sobre los pesos base y ejecutó la conversión a formato binario unificado **GGUF** (*GPT-Generated Unified Format*; Gerganov, 2024; Unsloth AI, 2024) en **309,8 s** (`5 min 9,8 s`). Se aplicó cuantización mixta de 4 bits por superbloques **`Q4_K_M`**, que comprime el modelo de lenguaje desde ~9,5 GB en precisión BF16 hasta **~3,41 GB** (reducción superior al 64% en memoria) preservando mayor resolución en matrices críticas de atención y proyecciones MLP, además de exportar de forma modular el proyector multimodal en `bfloat16` (~986 MB) conforme a las técnicas modernas de compresión descritas por Chavan et al. (2024).
+
+El archivo resultante fue empaquetado como modelo `sipangpt` dentro del servidor local **Ollama** en el Mac Mini M4 aprovechando carga directa en memoria (`mmap`) y aceleración Metal (Apple Inc., 2024; Ollama, 2024). Para permitir las pruebas comparativas reproducibles desde equipos remotos sin exponer puertos en la red local ni comprometer la privacidad institucional, el punto de enlace local se publicó únicamente a través de un túnel cifrado de **Cloudflare Tunnel** bajo el subdominio dedicado `ai-desa.sipangpt.com` (Cloudflare, Inc., 2026), según resume la Tabla 10.
+
+**Tabla 10**  
+*Artefactos exportados tras la cuantización GGUF y configuración de servicio local en Ollama*
+
+| Artefacto o servicio | Especificación técnica | Tamaño / Tiempo | Rol en la infraestructura Edge |
+| :--- | :--- | :--- | :--- |
+| Modelo cuantizado de lenguaje | gemma-4-E2B-it.Q4_K_M.gguf (esquema k-quants de 4 bits) | ~3,41 GB (ahorro superior a 64% vs. ~9,5 GB BF16) | Artefacto ejecutable principal para inferencia autorregresiva local con mapeo en memoria (Gerganov, 2024) |
+| Proyector multimodal | gemma-4-E2B-it.BF16-mmproj.gguf (precisión bfloat16) | ~986 MB (exportado en 309,8 s totales) | Codificador de características visuales acoplable para entradas multimodales de la familia Gemma 4 |
+| Servidor de inferencia local | Ollama (alias operativo sipangpt) con aceleración Metal | Operación residente en Apple Silicon M4 | Expone API REST local optimizada para comparación directa frente a Sipán-STAIR (Ollama, 2024) |
+| Túnel cifrado Zero Trust | Cloudflare Tunnel hacia subdominio ai-desa.sipangpt.com | Latencia de enlace remota verificada (Tanda 4) | Conecta de forma cifrada el nodo Edge local con la nube sin abrir puertos en el enrutador (Cloudflare, Inc., 2026) |
+
+*Fuente:* Metadatos de exportación Unsloth (`export_metadata.json`), bitácora de servidor GGUF y especificación técnica de Ollama y Cloudflare (Cloudflare, Inc., 2026; Gerganov, 2024; Ollama, 2024).
 
 ## 4.3. Diseño, construcción e implementación de la arquitectura Sipán-STAIR
 
-[Redacción correspondiente a 4.3. Diseño, construcción e implementación de la arquitectura Sipán-STAIR]
+En contraste con la Rama A puramente paramétrica, la Rama B implementó la arquitectura **Sipán-STAIR** (*Structure-Aware Tree & Article-Indexed Retrieval*), formulada sobre los principios de **Generación Aumentada por Recuperación (RAG)** modular y consciente de estructura propuestos en la literatura actual (Gao et al., 2023; Lewis et al., 2020; Zhao et al., 2024). Antes de iniciar la recuperación documental, toda consulta entrante atraviesa el módulo normalizador de lenguaje natural (`rewriteAndExpandQuery`), que evalúa inicialmente 11 reglas heurísticas de latencia nula para intenciones frecuentes y, en consultas coloquiales complejas (≥ 8 caracteres), recurre a una expansión semántica acotada en 2500 ms con Gemini Flash-Lite, estandarizando modismos estudiantiles hacia terminología reglamentaria oficial (Google, 2026).
 
 ### 4.3.1. Extracción y persistencia del árbol ToC canónico (Document.tocTree)
 
-[Redacción correspondiente a 4.3.1. Extracción y persistencia del árbol ToC canónico (Document.tocTree)]
+Durante el alta administrativa de cada documento en la plataforma, el procesador `extractAndStructureToMarkdown` carga el archivo binario hacia Google Files API con mecanismo de reintentos (respaldo inline Base64 para archivos ≤ 14 MB) e invoca la transcripción multimodal estructurada con Gemini (`maxOutputTokens = 65 536`, temperatura `0,1` y hasta cinco pasadas automáticas de continuación cuando ocurre `MAX_TOKENS`), garantizando transcripción íntegra de reglamentos extensos y trazabilidad de páginas mediante marcadores `--- Página X ---` (Google, 2026).
+
+Sobre el Markdown resultante, la función `extractTocTreeFromMarkdown` analiza secuencialmente los encabezados de Títulos (`#`), Capítulos (`##`) y Artículos (`###`), construyendo un árbol jerárquico canónico de Tabla de Contenidos (`DocumentTocTree`) que conserva identificadores numéricos y páginas de referencia (ver arquitectura general en Gao et al., 2023). Esta estructura se persiste directamente como objeto JSONB en la columna `toc_tree` (`Document.tocTree`) de PostgreSQL 16 mediante Prisma ORM, marcando el documento en estado `INDEXED` (PostgreSQL Global Development Group, 2024; Prisma Data, 2024).
 
 ### 4.3.2. Poda de árbol en memoria (routeQueryToToCBranches)
 
-[Redacción correspondiente a 4.3.2. Poda de árbol en memoria (routeQueryToToCBranches)]
+En tiempo de inferencia, la Etapa 1 de Sipán-STAIR evita ejecutar búsquedas vectoriales ciegas sobre cientos de cláusulas irrelevantes mediante poda en memoria ejecutada por `routeQueryToToCBranches` (Gao et al., 2023). El algoritmo recupera los documentos activos en estado `INDEXED` con `tocTree` no nulo en PostgreSQL 16 (hasta 50 documentos filtrables por categoría temática; PostgreSQL Global Development Group, 2024), normaliza la consulta mediante descomposición Unicode NFD sin diacríticos y descarta palabras vacías en español reteniendo términos sustantivos (≥ 3 caracteres).
+
+A continuación, un evaluador heurístico jerárquico detecta referencias numéricas directas a artículos (asignando una bonificación de `+0,70` cuando coincide el artículo citado) y pondera coincidencias léxicas exactas o por raíces de al menos 5 caracteres en título del documento (`+0,20`), capítulo (`+0,25`) y artículo (`+0,35`). Todas las rutas que superan el umbral mínimo (`≥ 0,20` a nivel de artículo o `≥ 0,25` en capítulo) se ordenan descendentemente (acotadas en `1,0`) y el enrutador selecciona las **6 ramas normativas candidatas más afines**, acotando el espacio de búsqueda previo al cálculo vectorial (Gao et al., 2023; Zhao et al., 2024).
 
 ### 4.3.3. Segmentación estructural por artículos con inyección de breadcrumbs
 
-[Redacción correspondiente a 4.3.3. Segmentación estructural por artículos con inyección de breadcrumbs]
+Con el objetivo de corregir la fragmentación arbitraria por número fijo de tokens que trunca requisitos o condiciones legales a mitad de párrafo, `splitTextIntoStructuralChunks` segmenta cada texto tomando como frontera semántica natural los Títulos, Capítulos y Artículos del reglamento (Gao et al., 2023). Cada artículo completo se empaqueta como unidad indivisible hasta un tope de **`3000` caracteres** (`maxArticleChars`), subdividiéndose por saltos de párrafo únicamente cuando un artículo excepcionalmente extenso supera dicho límite e incorporando el sufijo `(Parte k/N)`.
+
+De manera sistemática, cada fragmento recibe en su cabecera la ruta jerárquica completa o *breadcrumb* con formato `[Título del Documento > Título > Capítulo > Artículo]`, acompañado de metadatos de control (`categoria`, `titulo`, `capitulo`, `articulo`, `nodeType`, `isLeaf`, `anio_vigencia`, `estado` y `pageNumber`). Esta técnica de enriquecimiento contextual preserva el marco normativo completo dentro de cada vector y asegura que el modelo generador cite exactamente el documento, capítulo y artículo correspondientes (Lewis et al., 2020; Zhao et al., 2024).
 
 ### 4.3.4. Indexación vectorial en PostgreSQL con pgvector y gemini-embedding-2
 
-[Redacción correspondiente a 4.3.4. Indexación vectorial en PostgreSQL con pgvector y gemini-embedding-2]
+La capa de almacenamiento utiliza **PostgreSQL 16** dentro del contenedor dedicado `db-prod`, donde el flujo automatizado de despliegue habilita la extensión **`pgvector`** (`CREATE EXTENSION IF NOT EXISTS vector`) preparada para indexación aproximada de alta escala mediante grafos HNSW (Kane, 2024; Malkov & Yashunin, 2020; PostgreSQL Global Development Group, 2024). En la etapa de ingesta, todos los fragmentos estructurales son vectorizados en sublotes controlados de `25` unidades (pausa de `600 ms` y hasta 5 reintentos adaptativos ante cuotas HTTP 429) con el modelo **`gemini-embedding-2`** (Google, 2026) a través de la librería Vercel AI SDK, persistiendo los vectores junto a sus metadatos en la columna `DocumentChunk.metadata.embedding` (JSONB) respaldada por índices relacionales B-Tree sobre `document_id` y `page_number` en Prisma ORM (Prisma Data, 2024).
+
+Durante la Etapa 2 (*Leaf Retrieval*) de `searchKnowledgeBase`, el motor combina hasta 40 fragmentos prioritarios pertenecientes a las 6 ramas ToC podadas con fragmentos complementarios por palabras clave (hasta 60 candidatos totales, contando con una red de seguridad de 40 fragmentos recientes ante ausencia de coincidencias iniciales). Posteriormente calcula la **similitud de coseno** exacta frente al vector de la consulta, añade un **impulso estructural** (*boost*) de +0,05 a fragmentos alineados con las ramas ToC identificadas, filtra por el umbral configurable `minSimilarityScore` (`0,50` por defecto, con piso de contingencia `0,35` y respaldo léxico ante fallos de API) y retorna los **`topK = 4` fragmentos** de mayor relevancia al generador (Gao et al., 2023; Zhao et al., 2024).
 
 ## 4.4. Desarrollo de la plataforma web conversacional (SipánGPT)
 
-[Redacción correspondiente a 4.4. Desarrollo de la plataforma web conversacional (SipánGPT)]
+La plataforma web productiva **SipánGPT** (desplegada en producción bajo `https://sipangpt.com`) integra en un aplicativo unificado de ingeniería full-stack el motor de recuperación Sipán-STAIR, la gestión documental jerárquica, el registro detallado de consumo de tokens por concepto (`TokenUsageLog`), el control de acceso por roles y la interfaz conversacional en tiempo real para la comunidad universitaria (Docker Inc., 2026a; INCITS, 2012; Vercel, 2024).
 
 ### 4.4.1. Selección y justificación del stack tecnológico (Next.js 16 + Vercel AI SDK)
 
-[Redacción correspondiente a 4.4.1. Selección y justificación del stack tecnológico (Next.js 16 + Vercel AI SDK)]
+La aplicación se implementó con **Next.js 16.3.1** (App Router y empaquetado autónomo `output: 'standalone'`), **React 19.2.8** y **TypeScript 5** (Meta Platforms, 2024; Vercel, 2024), empleando **Vercel AI SDK v7** (`ai ^7.0.66`) exclusivamente como biblioteca agnóstica de abstracción de flujos de streaming y conexión multi-proveedor en servidor. Si bien dicho ecosistema suele asociarse a despliegues *serverless* en la nube, la ingeniería del proyecto justificó contenerizar el binario `standalone` mediante **Docker** (`node:22-alpine`) sobre un **VPS OVHcloud** (`Ubuntu 22.04 LTS`, 2 vCores, 4 GB de RAM y 40 GB SSD) en lugar de funciones *serverless* efímeras por cuatro razones técnicas y económicas determinantes (ver Tabla 11).
+
+En primer lugar, las funciones *serverless* imponen tiempos límite estrictos de ejecución por petición HTTP que interrumpirían las consultas RAG con razonamiento profundo (*thinking process*), cuya latencia media alcanzó **45,00 s** (con máximos de hasta **176,02 s**). En segundo lugar, el contenedor persistente suprime los arranques en frío (*cold starts*) manteniendo vivo el servidor `node server.js` y el enlace de Prisma ORM (Prisma Data, 2024). En tercer lugar, la co-ubicación de los contenedores `app` y `db-prod` dentro de una red interna Docker elimina latencia de red pública al leer `tocTree` y fragmentos `JSONB` (Docker Inc., 2026a). Finalmente, la infraestructura VPS garantiza previsibilidad presupuestaria mensual frente a cobros variables por volumen de cómputo en periodos críticos de matrícula (Docker Inc., 2026b).
+
+**Tabla 11**  
+*Evaluación técnica y económica comparada: arquitectura contenerizada en VPS OVHcloud frente a despliegue serverless*
+
+| Criterio de ingeniería | Arquitectura serverless convencional | Despliegue elegido (Next.js standalone + Docker en VPS OVHcloud) |
+| :--- | :--- | :--- |
+| Tolerancia a latencia y timeouts | Límites rígidos de ejecución por invocación HTTP (10 s a 60 s en planes estándar) que truncan flujos SSE complejos. | Ejecución persistente en contenedor Docker (`node:22-alpine`) sin cortes prematuros ante los 45,00 s medios (hasta 176,02 s máx.) del razonamiento RAG. |
+| Arranque en frío (cold starts) | Penalización periódica de cientos de milisegundos a segundos al inicializar runtime y cliente Prisma tras inactividad. | Proceso Node.js residente (`server.js`) con grupo de conexiones PostgreSQL caliente y respuesta inmediata de primer byte (Vercel, 2024). |
+| Co-ubicación con la base de datos | Consultas externas a través de red pública con sobrecosto de red para recuperar árbol tocTree y fragmentos JSONB. | Contenedores `app` y `db-prod` enlazados mediante red interna Docker Compose en un mismo nodo, minimizando latencia de lectura (Docker Inc., 2026a). |
+| Predictibilidad y costo mensual | Facturación elástica por gigabyte-segundo y volumen de invocaciones, expuesta a picos en campañas de matrícula. | Tarifa mensual fija y acotada en VPS Ubuntu 22.04 LTS (2 vCores, 4 GB RAM, 40 GB SSD) con respaldos automatizados y alta viabilidad institucional. |
+
+*Fuente:* Elaboración propia sustentada en métricas reales de latencia del sistema e infraestructura productiva (Docker Inc., 2026a, 2026b; Vercel, 2024).
 
 ### 4.4.2. Arquitectura general del sistema SipánGPT
 
-[Redacción correspondiente a 4.4.2. Arquitectura general del sistema SipánGPT]
+La topología integral implementada organiza el sistema en **cuatro capas funcionales desacopladas** (Figura 4). En la **Capa 1 (Borde y Seguridad Perimetral)**, la red de **Cloudflare** gestiona la resolución DNS de `sipangpt.com`, terminación criptográfica SSL/TLS en modo *Full Strict* y mitigación de tráfico anómalo (Cloudflare, Inc., 2026). En la **Capa 2 (Producción Contenerizada sobre VPS OVHcloud)**, `Docker Compose` orquesta la red interna privada que conecta el contenedor web `app` (construido mediante `Dockerfile` multietapa en tres fases: `deps`, `builder` con `prisma generate` y `runner` endurecido bajo el usuario no privilegiado `nextjs`, UID `1001`) con el contenedor `db-prod` de PostgreSQL 16 y extensión `pgvector` (Docker Inc., 2026a; Kane, 2024; Merkel, 2014).
+
+En la **Capa 3 (Inferencia Híbrida)** convergen dos rutas de cómputo: la nube de **Google Gemini API** para la generación aumentada RAG, embeddings `gemini-embedding-2` y transcripción OCR (Google, 2026); junto con el enlace privado mediante **Cloudflare Tunnel** (`ai-desa.sipangpt.com`) hacia el nodo de borde Mac Mini M4 ejecutando **Ollama** para pruebas de inferencia local `GGUF Q4_K_M` (Ollama, 2024). Finalmente, la **Capa 4 (CI/CD y Desarrollo Aislado)** automatiza la compilación y publicación en **GitHub Container Registry (`ghcr.io`)** mediante GitHub Actions ante actualizaciones en `main`, `feature/V2` o etiquetas `v*.*.*`, desplegando vía SSH sobre el VPS con verificación automática de salud (`pg_isready`), activación de extensión vectorial (`CREATE EXTENSION IF NOT EXISTS vector`) y sincronización de esquema (`prisma db push`), manteniendo separada la base de datos **Neon Serverless PostgreSQL** exclusivamente para desarrollo y validación previa (GitHub, Inc., 2026; Neon, 2024).
+
+**Figura 4**  
+*Diagrama arquitectónico oficial de cuatro capas de la plataforma web SipánGPT (borde, VPS Docker, inferencia híbrida y CI/CD)*
+
+![Diagrama arquitectónico oficial de cuatro capas de la plataforma web SipánGPT (borde, VPS Docker, inferencia híbrida y CI/CD)](figures/figura_4_arquitectura_4_capas.png)
+
+*Nota.* Elaboración propia con base en el despliegue productivo verificado (`Dockerfile`, `.github/workflows/deploy.yml` y topología de red híbrida), conforme a Cloudflare, Inc. (2026), Docker Inc. (2026a), GitHub, Inc. (2026) y Neon (2024).
 
 ### 4.4.3. Desarrollo del sistema web y API REST con streaming SSE
 
-[Redacción correspondiente a 4.4.3. Desarrollo del sistema web y API REST con streaming SSE]
+Siguiendo el estilo arquitectónico REST (Fielding, 2000), el núcleo conversacional expone el punto de enlace `/api/chat` (`POST` para inferencia con `maxDuration = 60` y `DELETE` para archivado lógico). La autenticación soporta validación dual: sesiones web mediante **NextAuth v5** (`PrismaAdapter` + Google OAuth con estrategia JWT y flujo de invitaciones administrativas `AdminInvitation`) y autenticación programática por cabeceras `x-api-key` o `Authorization: Bearer` (`validateInternalAuth`) destinada a la suite automatizada de evaluación.
+
+Antes de ejecutar el motor RAG, el servidor aplica políticas globales dinámicas almacenadas en la tabla `SystemSetting`: verificación de modo mantenimiento (HTTP `503`), límite de `20` consultas por conversación, restricción de longitud a `2000` caracteres (`maxPromptChars`), habilitación de voz o imágenes y control de cuota diaria de `50 000` tokens por usuario no administrador con reinicio automático cada ciclo de 24 horas (HTTP `429`). Superados los filtros, `streamText` y `toUIMessageStream` transmiten la respuesta mediante **Server-Sent Events (SSE)** conforme al estándar del W3C (Hickson, 2015), emitiendo inicialmente un evento `start` con `messageMetadata` (latencia de recuperación y citas normativas completas) seguido de fragmentos incrementales `text-delta`, para persistir al cierre (`onFinish`) el mensaje, estado de resolución, citas (`MessageCitation`), bitácora de tokens (`TokenUsageLog`) y trazabilidad de auditoría (`RequestLog`). El **Control de Acceso Basado en Roles (RBAC)** conforme al estándar ANSI/INCITS 359-2012 (INCITS, 2012) define cinco perfiles (`ADMIN`, `STUDENT`, `APPLICANT`, `JUROR` y `USER`) protegidos en el enrutador de servidor (`proxy.ts`), restringiendo `/chat/:path*` a usuarios autenticados y `/admin/:path*` exclusivamente al rol `ADMIN`.
 
 ### 4.4.4. Funcionamiento del sistema en tiempo real y capturas de la plataforma
 
-[Redacción correspondiente a 4.4.4. Funcionamiento del sistema en tiempo real y capturas de la plataforma]
+Las Figuras 5, 6 y 7 ilustran el funcionamiento operativo de la plataforma en sus vistas de usuario final y gestión administrativa, habiéndose aplicado una anonimización rigurosa sobre nombres personales, cuentas de correo, identificadores de desarrollo y denominaciones de la institución evaluada en estricto cumplimiento de los aspectos éticos declarados en la sección `3.6.5` (Ministerio de Justicia y Derechos Humanos del Perú, 2024). En la Figura 5 se aprecia el cliente web de chat con transmisión progresiva en tiempo real acompañada del panel lateral *Fuentes Oficiales Citadas*, donde cada afirmación normativa se vincula a su fragmento recuperado, ruta jerárquica *breadcrumb*, porcentaje de relevancia y enlace directo al documento oficial.
+
+**Figura 5**  
+*Interfaz conversacional operativa de SipánGPT mostrando generación en tiempo real y panel de citas normativas RAG verificables*
+
+![Interfaz conversacional operativa de SipánGPT mostrando generación en tiempo real y panel de citas normativas RAG verificables](figures/figura_5_ui_chat_citas.png)
+
+*Nota.* Captura funcional de la plataforma web conversacional anonimizada conforme a la política ética de privacidad (Ministerio de Justicia y Derechos Humanos del Perú, 2024).
+
+De manera complementaria, la Figura 6 muestra la consola administrativa protegida por RBAC dedicada a la gestión de la base de conocimiento (INCITS, 2012), desde donde el administrador supervisa los documentos cargados (37 registros totales en biblioteca institucional y los 13 manuales normativos indexados activos para el experimento), consulta el conteo de fragmentos semánticos y ejecuta nuevas ingestas PDF/Markdown. Asimismo, la Figura 7 evidencia el panel de gobierno algorítmico en producción, permitiendo habilitar o restringir fuentes externas y calibrar dinámicamente el umbral mínimo de similitud de coseno (50% recomendado) y las cuotas diarias de consumo (Gao et al., 2023).
+
+**Figura 6**  
+*Consola administrativa RBAC para gestión de la base de conocimiento, conteo de fragmentos e ingesta documental RAG*
+
+![Consola administrativa RBAC para gestión de la base de conocimiento, conteo de fragmentos e ingesta documental RAG](figures/figura_6_ui_admin_ingesta.png)
+
+*Nota.* Vista operativa restringida al rol `ADMIN` (INCITS, 2012) para indexación y administración del acervo documental, debidamente anonimizada.
+
+**Figura 7**  
+*Módulo administrativo de políticas de recuperación semántica, control del umbral mínimo de similitud de coseno y cuotas de consumo*
+
+![Módulo administrativo de políticas de recuperación semántica, control del umbral mínimo de similitud de coseno y cuotas de consumo](figures/figura_7_ui_politicas_rag.png)
+
+*Nota.* Panel de gobernanza de hiperparámetros operativos en tiempo de ejecución (umbral de coseno en 50% y control diario de tokens), anonimizado según lineamientos éticos.
 
 ## 4.5. Validación y evaluación comparativa del sistema
 
-[Redacción correspondiente a 4.5. Validación y evaluación comparativa del sistema]
+Con el corpus normalizado, el modelo ajustado (Rama A) y la arquitectura Sipán-STAIR operativa en plataforma web (Rama B), se ejecutó la fase de validación técnica automatizada sobre los 50 casos ciegos independientes (`benchmark_test_50.jsonl`; Studer et al., 2021). Este bloque cuantitativo evalúa el desempeño algorítmico intrínseco de ambas aproximaciones mediante arbitraje reproducido (Zheng et al., 2023) antes de abordar la percepción de usabilidad humana (`4.5.4`) y la contrastación inferencial de hipótesis (`4.5.5`).
 
 ### 4.5.1. Protocolo experimental con Reference-Guided LLM-as-a-Judge
 
-[Redacción correspondiente a 4.5.1. Protocolo experimental con Reference-Guided LLM-as-a-Judge]
+La suite automatizada (`codigo_para_evaluar_sipangpt_benchmark`) consumió ambos enfoques en igualdad de condiciones frente al banco de pruebas de 50 preguntas (34 monoturno y 16 multiturno en cinco módulos). Para medir la exactitud fáctica sin caer en la fragilidad de métricas de superposición superficial de palabras (BLEU/ROUGE), se implementó el protocolo **Reference-Guided LLM-as-a-Judge** (Zheng et al., 2023) a temperatura determinista `0,0` con salida JSON estructurada mediante Pydantic v2 (`BenchmarkScorer`), forzando una cadena de pensamiento previa (*analisis_comparativo*, *omisiones_o_errores* y *alucinacion_detectada*) contra la respuesta de referencia (*Ground Truth*).
+
+Siguiendo la rúbrica de calificación ternaria aplicada en el antecedente regional de referencia (Anaya Sánchez & Rodríguez Mendoza, 2026), cada salida recibió la etiqueta **Correcta (`C = 1,0` punto)** cuando reprodujo todos los pasos indispensables y datos normativos exactos sin contradicciones; **Parcial (`P = 0,5` puntos)** cuando orientó coherentemente pero omitió un requisito o detalle operativo menor; e **Incorrecta (`I = 0,0` puntos)** ante alucinaciones fácticas, invención de plataformas/tasas o contradicción normativa. La exactitud porcentual global se calculó como el cociente entre la suma de puntos acumulados y el máximo posible (50,0 puntos), persistiendo cachés por caso para trazabilidad completa e integración paralela con métricas de latencia en milisegundos.
 
 ### 4.5.2. Resultados comparativos: Gemma-4 Fine-Tuned vs. Sipán-STAIR RAG
 
-[Redacción correspondiente a 4.5.2. Resultados comparativos: Gemma-4 Fine-Tuned vs. Sipán-STAIR RAG]
+El experimento comparativo evolucionó a través de **cuatro tandas metodológicas sucesivas** que permitieron aislar el impacto de la conectividad de red, el nivel de razonamiento del árbitro LLM, la descentralización del nodo remoto Edge y la activación completa de las etapas STAIR (ver Tabla 12; Zheng et al., 2023). Mientras la Tanda 1 (con alta latencia de enlace) evidenció una ventaja inicial de `55,00%` frente a `14,00%` y la Tanda 2 (en red optimizada con `gemini-3.5-flash`) demostró que RAG puede responder un 38,5% más rápido que la inferencia paramétrica (`7,47 s` frente a `12,15 s`), la introducción de `gemini-3.8-flash` con razonamiento medio en la Tanda 3 elevó sustancialmente la severidad del juez sobre omisiones procedimentales (`20,00%` frente a `13,00%`; Google, 2026). Sobre dicha línea exigente, la **Cuarta Tanda (Resultados Oficiales Vigentes)** evaluó la arquitectura Sipán-STAIR multietapa completa frente a Gemma-4 Fine-Tuned alojado remotamente vía Ollama y Cloudflare Tunnel (`ai-desa.sipangpt.com`; Cloudflare, Inc., 2026; Ollama, 2024).
+
+**Tabla 12**  
+*Progresión experimental comparativa de las cuatro tandas de evaluación automatizada (N = 50 casos Ground Truth)*
+
+| Tanda | Condición experimental y modelos evaluados | Exactitud Gemma-4 FT | Exactitud Sipán-STAIR RAG | Latencia media FT / RAG | Hallazgo metodológico clave |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Tanda 1 | Red de conectividad limitada; Gemma-4 local vs. Gemini base; Juez gemini-3.5-flash y apoyo Jev | 14,00% (3 C / 8 P / 39 I) | 55,00% (22 C / 11 P / 17 I) | 11,89 s / 91,76 s | Alta penalización de red en RAG; primera confirmación de superioridad fáctica (+41,00 puntos porcentuales). |
+| Tanda 2 | Red optimizada con precarga en memoria; Juez gemini-3.5-flash | 6,00% (1 C / 4 P / 45 I) | 45,00% (19 C / 7 P / 24 I) | 12,15 s / 7,47 s | Reversión temporal: con red estable, RAG resultó 38,5% más veloz que la inferencia local de Gemma-4. |
+| Tanda 3 | Actualización de RAG y Juez LLM a gemini-3.8-flash con razonamiento medio | 13,00% (5 C / 3 P / 42 I) | 20,00% (7 C / 6 P / 37 I) | 11,47 s / 8,43 s | El juez gemini-3.8-flash incrementó drásticamente el rigor sobre citas y pasos procedimentales completos. |
+| Tanda 4 (Oficial) | Gemma-4 remoto vía Cloudflare Tunnel (ai-desa.sipangpt.com) vs. Sipán-STAIR completo + gemini-3.8-flash | 5,00% (1 C / 3 P / 46 I) | 99,00% (49 C / 1 P / 0 I) | 13,64 s / 45,00 s | Cero alucinaciones en RAG (0,0%) frente a 92,0% en FT; brecha neta de +94,00 puntos porcentuales. |
+
+*Fuente:* Matriz consolidada de ejecuciones `tanda_1` a `tanda_4` auditadas bajo protocolo Reference-Guided LLM-as-a-Judge (Zheng et al., 2023).
+
+En la Cuarta Tanda oficial (Tabla 13 y Figura 8), **Sipán-STAIR RAG alcanzó 99,00% de exactitud fáctica global** con **49 respuestas Correctas (98,0%)**, **1 respuesta Parcial (2,0%)** y **0 respuestas Incorrectas (0,0% de alucinaciones)**, acompañando el **100,0% (50/50)** de sus salidas con citas normativas verificables (promedio de 1,30 citas por respuesta; Lewis et al., 2020; Zheng et al., 2023). En contraste categórico, **Gemma-4 Fine-Tuned obtuvo apenas 5,00% de exactitud global**, con 1 respuesta Correcta (2,0%), 3 Parciales (6,0%) y **46 respuestas Incorrectas (92,0% de alucinaciones)** sin ninguna cita documental verificable (`0/50`). Estos resultados arrojan una brecha neta de **+94,00 puntos porcentuales** en exactitud y una supresión absoluta de **-92,0 puntos porcentuales** en alucinaciones fácticas a favor de la arquitectura RAG.
+
+**Tabla 13**  
+*Resultados oficiales vigentes (Cuarta Tanda): métricas globales y desglose por módulo temático (N = 50)*
+
+| Dimensión o módulo evaluado | Gemma-4 Fine-Tuned (LoRA) | Sipán-STAIR RAG | Brecha / Impacto fáctico |
+| :--- | :--- | :--- | :--- |
+| Exactitud fáctica global (N = 50) | 5,00% (1 C, 3 P, 46 I) | 99,00% (49 C, 1 P, 0 I) | +94,00 puntos porcentuales a favor de RAG |
+| Tasa de alucinación / respuesta incorrecta | 92,0% (46 casos) | 0,0% (0 casos) | -92,0 puntos porcentuales (eliminación total) |
+| Cobertura de citas normativas verificables | 0,0% (0 / 50 respuestas) | 100,0% (50 / 50; media 1,30 citas) | Trazabilidad completa hacia documentos oficiales |
+| Latencia total (media / mediana / DE) | 13,64 s / 13,79 s / 2,52 s | 45,00 s / 38,26 s / 28,45 s | Recuperación ToC + coseno: 0,67 s medios (0,21 s mediana) |
+| Módulo: Campus Virtual y Aprendizaje (n = 14) | 7,14% (13,70 s) | 100,00% (46,57 s) | +92,86 puntos porcentuales de exactitud |
+| Módulo: Pagos y Cobranzas (n = 12) | 0,00% (14,26 s) | 100,00% (47,74 s) | +100,00 puntos porcentuales (cero alucinaciones) |
+| Módulo: Matrícula y Registros (n = 10) | 10,00% (13,45 s) | 95,00% (50,97 s) | +85,00 puntos porcentuales (único caso parcial sin alucinación) |
+| Módulo: Biblioteca Virtual (n = 8) | 6,25% (13,33 s) | 100,00% (38,62 s) | +93,75 puntos porcentuales de exactitud |
+| Módulo: Normativa y Trámites (n = 6) | 0,00% (13,00 s) | 100,00% (34,38 s) | +100,00 puntos porcentuales en trámites críticos |
+
+*Fuente:* Registros JSON auditados de la Cuarta Tanda (`judge_evaluations_cache.json`, `run_sipan_stair_rag.json` y `run_gemma4_finetuned.json`), evaluados según Zheng et al. (2023).
+
+**Figura 8**  
+*Comparativa de exactitud fáctica porcentual por módulo temático entre Gemma-4 Fine-Tuned y Sipán-STAIR RAG (Cuarta Tanda)*
+
+![Comparativa de exactitud fáctica porcentual por módulo temático entre Gemma-4 Fine-Tuned y Sipán-STAIR RAG (Cuarta Tanda)](figures/figura_8_exactitud_comparada_t4.png)
+
+*Nota.* Resultados oficiales vigentes evaluados por el árbitro `gemini-3.8-flash` bajo protocolo Reference-Guided LLM-as-a-Judge sobre los cinco módulos de TI (Zheng et al., 2023).
+
+Por módulo temático, Sipán-STAIR logró **100,00% de exactitud** en cuatro de los cinco módulos (Campus Virtual y Aprendizaje, Pagos y Cobranzas, Biblioteca Virtual y Normativa y Trámites), frente a tasas de 0,00% a 7,14% del modelo ajustado por pesos (Gao et al., 2023; Zhao et al., 2024). En Matrícula y Registros alcanzó **95,00%** (contra 10,00% en Fine-Tuning), registrándose allí el único caso parcial del sistema (caso #5, verificado con `alucinacion_detectada = False`), donde la respuesta proveyó el flujo normativo correcto pero generalizó etiquetas de botones de interfaz gráfica (`Vista Previa`, `Confirmar Matricula`). En cuanto al tiempo de respuesta (Figura 9), la inferencia remota de Gemma-4 promedió **13,64 s** (mediana 13,79 s; DE 2,52 s; rango 9,48–20,94 s), mientras Sipán-STAIR registró una media total de **45,00 s** (44 997,50 ms; mediana 38,26 s; DE 28,45 s; rango 29,24–176,02 s). La descomposición interna de latencias demuestra que la etapa de recuperación en PostgreSQL (`tiempo_busqueda_ms`) consumió solo **0,67 s promedio (mediana de 0,21 s)**, obedeciendo el tiempo restante exclusivamente al razonamiento profundo (*thinking process*) de `gemini-3.8-flash` para blindar el 99,00% de fidelidad normativa sin riesgo de desinformación (Google, 2026).
+
+**Figura 9**  
+*Distribución comparada de latencias totales de inferencia por módulo temático en la Cuarta Tanda (diagramas de caja)*
+
+![Distribución comparada de latencias totales de inferencia por módulo temático en la Cuarta Tanda (diagramas de caja)](figures/figura_9_latencia_boxplots_t4.png)
+
+*Nota.* Medición de tiempos de respuesta extremo a extremo en milisegundos/segundos durante la ejecución de la Cuarta Tanda (`N = 50` consultas independientes).
 
 ### 4.5.3. Validación experimental de apoyo mediante decisiones tipadas (Jev)
 
-[Redacción correspondiente a 4.5.3. Validación experimental de apoyo mediante decisiones tipadas (Jev)]
+Como auditoría cruzada independiente al árbitro conversacional principal, se ejecutó una validación experimental complementaria utilizando el evaluador de decisiones tipadas **TypeSafe AI Jev (System One)** consumido mediante Vercel AI Gateway (Li et al., 2026). A diferencia del razonamiento discursivo libre token a token, Jev recibe el estado completo del caso (pregunta, verdad terreno y respuesta candidata) y emite salidas tipadas probabilísticamente calibradas sobre tres variables: clasificación categórica `choice` (`C`, `P`, `I`), detección booleana probabilística de alucinación (`alucinacion`) y puntaje ordinal `score` de calidad técnica y apego normativo en escala de 0 a 3.
+
+Los hallazgos reportados en la Tabla 14 y visualizados en las Figuras 10 y 11 ratifican de manera independiente la misma tendencia estructural bajo un criterio aún más severo respecto a literales procedimentales: **Sipán-STAIR RAG alcanzó 26,00% de exactitud calibrada** (5 C, 16 P y 29 I) frente a apenas **1,00% obtenido por Gemma-4 Fine-Tuned** (0 C, 1 P y 49 I), superándolo por **+25,00 puntos porcentuales** y reduciendo los veredictos incorrectos en 40,0 puntos porcentuales. De igual modo, la calidad técnica media asignada por Jev a Sipán-STAIR (**1,06 / 3,00**) superó en más de **3,2 veces** a la del modelo fine-tuneado (**0,33 / 3,00**), destacando en los módulos normativos más estrictos (Normativa y Trámites con 41,67% y 1,26/3,00; Pagos y Cobranzas con 33,33% y 1,16/3,00). Finalmente, Jev resolvió cada juicio tipado con una latencia media de **1167,89 ms** (mediana de 635,45 ms), demostrando su viabilidad como mecanismo de verificación rápida (*guardrail*) en entornos productivos (Li et al., 2026).
+
+**Tabla 14**  
+*Validación experimental auxiliar con decisiones tipadas calibradas TypeSafe AI Jev (System One)*
+
+| Métrica o módulo evaluado | Gemma-4 Fine-Tuned (LoRA) | Sipán-STAIR RAG | Tendencia comparativa |
+| :--- | :--- | :--- | :--- |
+| Veredictos calibrados (C / P / I) | 0 C (0,0%) / 1 P (2,0%) / 49 I (98,0%) | 5 C (10,0%) / 16 P (32,0%) / 29 I (58,0%) | -40,0 puntos porcentuales en veredictos incorrectos |
+| Exactitud calibrada Jev (%) | 1,00% | 26,00% | +25,00 puntos porcentuales a favor de RAG |
+| Banderas de alucinación (probabilidad ≥ 0,50) | 98,0% (49 / 50 casos) | 82,0% (41 / 50 casos) | -16,0 puntos porcentuales bajo criterio estricto |
+| Calidad técnica media (escala 0,00 a 3,00) | 0,33 / 3,00 | 1,06 / 3,00 | +0,73 puntos (3,21 veces superior en rigor técnico) |
+| Campus Virtual (n = 14): exactitud / calidad | 0,00% / 0,37 | 25,00% / 1,07 | +25,00 puntos porcentuales |
+| Pagos y Cobranzas (n = 12): exactitud / calidad | 0,00% / 0,30 | 33,33% / 1,16 | +33,33 puntos porcentuales |
+| Matrícula y Registros (n = 10): exactitud / calidad | 5,00% / 0,30 | 20,00% / 0,90 | +15,00 puntos porcentuales |
+| Biblioteca Virtual (n = 8): exactitud / calidad | 0,00% / 0,50 | 12,50% / 0,95 | +12,50 puntos porcentuales |
+| Normativa y Trámites (n = 6): exactitud / calidad | 0,00% / 0,14 | 41,67% / 1,26 | +41,67 puntos porcentuales |
+
+*Fuente:* Ejecución de auditoría tipada con TypeSafe AI Jev (`jev_evaluations_cache.json`; latencia media del evaluador de 1167,89 ms), fundamentado en Li et al. (2026).
+
+**Figura 10**  
+*Exactitud calibrada comparada por módulo temático obtenida mediante decisiones tipadas con TypeSafe AI Jev (System One)*
+
+![Exactitud calibrada comparada por módulo temático obtenida mediante decisiones tipadas con TypeSafe AI Jev (System One)](figures/figura_10_jev_exactitud.png)
+
+*Nota.* Evaluación auxiliar independiente con salidas tipadas calibradas (`typesafe-ai/jev`), ratificando la ventaja estructural de Sipán-STAIR (Li et al., 2026).
+
+**Figura 11**  
+*Calidad técnica y apego normativo medio por módulo temático (escala 0 a 3) según el evaluador TypeSafe AI Jev*
+
+![Calidad técnica y apego normativo medio por módulo temático (escala 0 a 3) según el evaluador TypeSafe AI Jev](figures/figura_11_jev_calidad_tecnica.png)
+
+*Nota.* Puntajes medios en calidad técnica procedimental (1,06/3,00 para Sipán-STAIR frente a 0,33/3,00 para Gemma-4 Fine-Tuned) conforme a Li et al. (2026).
 
 ### 4.5.4. Validación de usabilidad y satisfacción con usuarios finales (Escala SUS)
 

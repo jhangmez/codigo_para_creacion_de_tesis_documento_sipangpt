@@ -1,0 +1,584 @@
+"""
+Genera y prepara las 10 figuras del Capítulo 4 (Figura 2 a Figura 11) en resolución de 300 DPI:
+- Figura 2 y Figura 3: Curvas de pérdida (entropía cruzada / evaluación), norma L2 del gradiente y tasa de
+  aprendizaje trazadas desde `trainer_state.json` real de Unsloth.
+- Figura 4: Diagrama arquitectónico oficial de 4 capas de la plataforma web SipánGPT (anonimizado).
+- Figura 5 a Figura 7: Capturas de pantalla operativas anonimizadas mediante Pillow (sin PII, URLs privadas ni marcas).
+- Figura 8 a Figura 11: Copia directa de los 4 gráficos oficiales a 300 DPI de la Cuarta Tanda y TypeSafe AI Jev.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.ticker import ScalarFormatter
+from PIL import Image, ImageDraw
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FIG_DIR = BASE_DIR / "figures"
+
+TRAINER_STATE_PATH = Path(r"c:\Users\jhan\Downloads\trainer_state.json")
+BENCHMARK_FIG_DIR = Path(
+    r"F:\TRABAJOS\TESIS\V2\codigo_para_evaluar_sipangpt_benchmark\reports\figures\tanda_4"
+)
+UI_UPLOAD_DIR = Path(
+    r"C:\Users\jhan\.gemini\antigravity\brain\0ee1d9a9-746a-402e-9b9d-a954f4051543\.user_uploaded"
+)
+
+NAVY = "#1B365D"
+STEEL = "#2C5E8A"
+AMBER = "#9A5B13"
+AMBER_BG = "#FDF7EF"
+AMBER_BORDER = "#C88A3B"
+GREEN = "#1E6B52"
+GREEN_BG = "#F2F8F5"
+GREEN_BORDER = "#2F7D61"
+BLUE_BOX = "#EDF3FA"
+BLUE_BOX_DARK = "#DDE8F6"
+PURPLE = "#5B3A8C"
+PURPLE_BG = "#F6F2FC"
+PURPLE_BORDER = "#8B6BB7"
+BORDER_GRAY = "#5C6F84"
+TEXT_DARK = "#16202A"
+TEXT_MUTED = "#384654"
+
+
+def format_es(value: float, decimals: int = 4) -> str:
+    """Formatea un número flotante con coma decimal española."""
+    return f"{value:.{decimals}f}".replace(".", ",")
+
+
+def load_trainer_telemetry(path: Path) -> dict[str, list[float]]:
+    """Extrae las series reales paso a paso desde `trainer_state.json`."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    lh = data["log_history"]
+    train_entries = [x for x in lh if "loss" in x]
+    eval_entries = [x for x in lh if "eval_loss" in x]
+
+    return {
+        "steps": [x["step"] for x in train_entries],
+        "loss": [x["loss"] for x in train_entries],
+        "grad_norm": [x["grad_norm"] for x in train_entries],
+        "lr": [x["learning_rate"] for x in train_entries],
+        "eval_steps": [x["step"] for x in eval_entries],
+        "eval_loss": [x["eval_loss"] for x in eval_entries],
+        "eval_ppl": [x["eval_perplexity"] for x in eval_entries],
+    }
+
+
+def ema_series(values: list[float], alpha: float = 0.22) -> list[float]:
+    """Calcula media móvil exponencial causal para suavizado visual de la pérdida."""
+    out: list[float] = []
+    prev = values[0]
+    for v in values:
+        prev = alpha * v + (1.0 - alpha) * prev
+        out.append(prev)
+    return out
+
+
+def generate_fig2_loss_curves(tel: dict[str, list[float]], out_path: Path) -> None:
+    """Genera Figura 2: Curvas de pérdida de entrenamiento y evaluación (132 pasos)."""
+    plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
+    fig, ax = plt.subplots(figsize=(10.2, 4.7), dpi=300)
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#FFFFFF")
+
+    steps = tel["steps"]
+    losses = tel["loss"]
+    smooth = ema_series(losses, alpha=0.22)
+    eval_steps = tel["eval_steps"]
+    eval_losses = tel["eval_loss"]
+
+    for ep_step, ep_lbl in [(44, "Fin Época 1"), (88, "Fin Época 2")]:
+        ax.axvline(ep_step, color="#B0BEC5", linestyle="--", linewidth=1.0, zorder=1)
+        ax.text(ep_step + 1.2, 3.82, ep_lbl, color="#546E7A", fontsize=8.3, style="italic")
+
+    ax.plot(
+        steps,
+        losses,
+        color="#90CAF9",
+        linewidth=1.15,
+        alpha=0.85,
+        label="Pérdida por paso (train loss)",
+        zorder=2,
+    )
+    ax.plot(
+        steps,
+        smooth,
+        color=NAVY,
+        linewidth=2.1,
+        label="Tendencia suavizada (EMA)",
+        zorder=3,
+    )
+    ax.plot(
+        eval_steps,
+        eval_losses,
+        color="#B71C1C",
+        marker="o",
+        markersize=5.2,
+        linewidth=2.0,
+        label="Pérdida de validación (eval loss)",
+        zorder=4,
+    )
+
+    ax.annotate(
+        f"Inicio: {format_es(losses[0], 4)}",
+        xy=(1, losses[0]),
+        xytext=(10, 3.45),
+        fontsize=8.6,
+        fontweight="bold",
+        color=NAVY,
+        arrowprops={"arrowstyle": "->", "color": STEEL, "lw": 1.0},
+    )
+    ax.annotate(
+        f"Train final (paso 132): {format_es(losses[-1], 4)}",
+        xy=(132, losses[-1]),
+        xytext=(91, 2.22),
+        fontsize=8.6,
+        fontweight="bold",
+        color=NAVY,
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": BLUE_BOX, "edgecolor": STEEL, "lw": 0.8},
+        arrowprops={"arrowstyle": "->", "color": NAVY, "lw": 1.0},
+    )
+    ax.annotate(
+        f"Eval final: {format_es(eval_losses[-1], 4)}\n(Perplejidad: {format_es(tel['eval_ppl'][-1], 4)})",
+        xy=(132, eval_losses[-1]),
+        xytext=(84, 1.56),
+        fontsize=8.6,
+        fontweight="bold",
+        color="#8E0000",
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": "#FDECEA", "edgecolor": "#C62828", "lw": 0.8},
+        arrowprops={"arrowstyle": "->", "color": "#B71C1C", "lw": 1.0},
+    )
+
+    ax.set_title(
+        "Convergencia de Pérdida de Entropía Cruzada: Gemma-4-E2B-it LoRA (132 pasos / 3 épocas)",
+        fontsize=11.0,
+        fontweight="bold",
+        color=TEXT_DARK,
+        pad=10,
+    )
+    ax.set_xlabel("Paso global de optimización (Global Step)", fontsize=9.5, fontweight="bold", color=TEXT_DARK)
+    ax.set_ylabel("Pérdida de Entropía Cruzada", fontsize=9.5, fontweight="bold", color=TEXT_DARK)
+    ax.set_xlim(0, 136)
+    ax.set_ylim(0.95, 4.10)
+    ax.set_xticks([1, 22, 44, 66, 88, 110, 132])
+    ax.grid(True, linestyle=":", alpha=0.55, color="#CFD8DC")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.legend(loc="upper right", frameon=True, facecolor="#FFFFFF", edgecolor="#CFD8DC", fontsize=8.5)
+
+    plt.tight_layout()
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="#FFFFFF")
+    plt.close(fig)
+    print(f"[FIGURA 2] Generada a 300 DPI en: {out_path}")
+
+
+def generate_fig3_grad_and_lr(tel: dict[str, list[float]], out_path: Path) -> None:
+    """Genera Figura 3: Evolución de la norma del gradiente L2 y tasa de aprendizaje."""
+    plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.4), dpi=300)
+    fig.patch.set_facecolor("#FFFFFF")
+
+    steps = tel["steps"]
+    gnorms = tel["grad_norm"]
+    lrs = [v * 1e4 for v in tel["lr"]]
+
+    # Panel A: Grad Norm
+    ax1.set_facecolor("#FFFFFF")
+    ax1.plot(steps, gnorms, color="#C86D14", linewidth=1.7, label="Norma del gradiente (L2)", zorder=3)
+    ax1.axhline(1.0, color=GREEN, linestyle="--", linewidth=1.15, label="Referencia de estabilidad (1,0)", zorder=2)
+
+    peak_idx = int(np.argmax(gnorms))
+    peak_step = steps[peak_idx]
+    peak_val = gnorms[peak_idx]
+    ax1.annotate(
+        f"Pico inicial: {format_es(peak_val, 2)}\n(paso {peak_step})",
+        xy=(peak_step, peak_val),
+        xytext=(22, 17.8),
+        fontsize=8.3,
+        fontweight="bold",
+        color=AMBER,
+        arrowprops={"arrowstyle": "->", "color": AMBER, "lw": 1.0},
+    )
+    ax1.annotate(
+        f"Cierre (paso 132): {format_es(gnorms[-1], 4)}",
+        xy=(132, gnorms[-1]),
+        xytext=(70, 6.8),
+        fontsize=8.3,
+        fontweight="bold",
+        color=GREEN,
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": GREEN_BG, "edgecolor": GREEN_BORDER, "lw": 0.8},
+        arrowprops={"arrowstyle": "->", "color": GREEN, "lw": 1.0},
+    )
+    ax1.set_title("(a) Estabilidad de la Norma del Gradiente", fontsize=10.2, fontweight="bold", color=TEXT_DARK, pad=8)
+    ax1.set_xlabel("Paso global de optimización", fontsize=9.0, fontweight="bold", color=TEXT_DARK)
+    ax1.set_ylabel("Norma euclidiana L2 del gradiente", fontsize=9.0, fontweight="bold", color=TEXT_DARK)
+    ax1.set_xlim(0, 136)
+    ax1.set_ylim(-0.4, 22.0)
+    ax1.set_xticks([1, 28, 55, 82, 109, 132])
+    ax1.grid(True, linestyle=":", alpha=0.55, color="#CFD8DC")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.legend(loc="upper right", frameon=True, facecolor="#FFFFFF", edgecolor="#CFD8DC", fontsize=8.0)
+
+    # Panel B: Learning Rate
+    ax2.set_facecolor("#FFFFFF")
+    ax2.plot(steps, lrs, color=PURPLE, linewidth=2.0, label="Tasa de aprendizaje (× 10⁻⁴)", zorder=3)
+    ax2.axvspan(1, 6, color="#EDE7F6", alpha=0.75, label="Warmup lineal (5 pasos)", zorder=1)
+    ax2.annotate(
+        "Máximo: 2,00 × 10⁻⁴\n(paso 6)",
+        xy=(6, lrs[5]),
+        xytext=(24, 1.85),
+        fontsize=8.3,
+        fontweight="bold",
+        color=PURPLE,
+        arrowprops={"arrowstyle": "->", "color": PURPLE, "lw": 1.0},
+    )
+    ax2.annotate(
+        f"Decaimiento final:\n{format_es(tel['lr'][-1] * 1e6, 2)} × 10⁻⁶",
+        xy=(132, lrs[-1]),
+        xytext=(84, 0.55),
+        fontsize=8.3,
+        fontweight="bold",
+        color=NAVY,
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": BLUE_BOX, "edgecolor": STEEL, "lw": 0.8},
+        arrowprops={"arrowstyle": "->", "color": NAVY, "lw": 1.0},
+    )
+    ax2.set_title("(b) Programación de la Tasa de Aprendizaje", fontsize=10.2, fontweight="bold", color=TEXT_DARK, pad=8)
+    ax2.set_xlabel("Paso global de optimización", fontsize=9.0, fontweight="bold", color=TEXT_DARK)
+    ax2.set_ylabel("Tasa de aprendizaje (× 10⁻⁴)", fontsize=9.0, fontweight="bold", color=TEXT_DARK)
+    ax2.set_xlim(0, 136)
+    ax2.set_ylim(-0.08, 2.22)
+    ax2.set_xticks([1, 28, 55, 82, 109, 132])
+    ax2.yaxis.set_major_formatter(ScalarFormatter())
+    ax2.grid(True, linestyle=":", alpha=0.55, color="#CFD8DC")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.legend(loc="upper right", frameon=True, facecolor="#FFFFFF", edgecolor="#CFD8DC", fontsize=8.0)
+
+    plt.tight_layout(w_pad=2.4)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="#FFFFFF")
+    plt.close(fig)
+    print(f"[FIGURA 3] Generada a 300 DPI en: {out_path}")
+
+
+def _draw_box(
+    ax,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    title: str,
+    subtitle: str,
+    facecolor: str,
+    edgecolor: str,
+    title_color: str,
+    title_size: float = 8.9,
+    sub_size: float = 7.7,
+    title_y_ratio: float = 0.72,
+    sub_y_ratio: float = 0.34,
+) -> None:
+    box = FancyBboxPatch(
+        (x, y),
+        w,
+        h,
+        boxstyle="round,pad=0.35,rounding_size=0.8",
+        facecolor=facecolor,
+        edgecolor=edgecolor,
+        linewidth=1.35,
+        zorder=3,
+    )
+    ax.add_patch(box)
+    cx = x + w / 2.0
+    ax.text(cx, y + h * title_y_ratio, title, ha="center", va="center", fontsize=title_size, fontweight="bold", color=title_color, zorder=4)
+    ax.text(cx, y + h * sub_y_ratio, subtitle, ha="center", va="center", fontsize=sub_size, color=TEXT_DARK, linespacing=1.28, zorder=4)
+
+
+def _draw_arrow(ax, start: tuple[float, float], end: tuple[float, float], color: str, lw: float = 1.45, bidirectional: bool = False) -> None:
+    style = "<|-|>,head_length=5.2,head_width=3.0" if bidirectional else "-|>,head_length=5.2,head_width=3.0"
+    arr = FancyArrowPatch(
+        start,
+        end,
+        arrowstyle=style,
+        color=color,
+        linewidth=lw,
+        shrinkA=0,
+        shrinkB=0,
+        zorder=5,
+    )
+    ax.add_patch(arr)
+
+
+def _draw_orthogonal_tunnel(ax, pts: list[tuple[float, float]], color: str, lw: float = 1.45) -> None:
+    """Dibuja una ruta ortogonal bidireccional que esquiva cajas interiores."""
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    ax.plot(xs, ys, color=color, linewidth=lw, solid_capstyle="round", solid_joinstyle="round", zorder=5)
+    _draw_arrow(ax, pts[1], pts[0], color=color, lw=lw)
+    _draw_arrow(ax, pts[-2], pts[-1], color=color, lw=lw)
+
+
+def generate_fig4_arch_4_layers(out_path: Path) -> None:
+    """Genera Figura 4: Diagrama oficial de 4 capas de la plataforma SipánGPT (anonimizado)."""
+    plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
+    fig, ax = plt.subplots(figsize=(13.6, 8.2), dpi=300)
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#FFFFFF")
+    ax.set_xlim(0, 102)
+    ax.set_ylim(0, 64)
+    ax.axis("off")
+
+    def layer_band(y: float, h: float, label: str, bg: str, border: str, tag_color: str) -> None:
+        band = FancyBboxPatch(
+            (2.0, y),
+            94.5,
+            h,
+            boxstyle="round,pad=0.25,rounding_size=0.9",
+            facecolor=bg,
+            edgecolor=border,
+            linewidth=1.25,
+            zorder=1,
+        )
+        ax.add_patch(band)
+        pill = FancyBboxPatch(
+            (3.2, y + h - 3.0),
+            35.5,
+            2.3,
+            boxstyle="round,pad=0.15,rounding_size=0.5",
+            facecolor=tag_color,
+            edgecolor=tag_color,
+            linewidth=0.8,
+            zorder=3,
+        )
+        ax.add_patch(pill)
+        ax.text(20.95, y + h - 1.85, label, ha="center", va="center", fontsize=8.3, fontweight="bold", color="#FFFFFF", zorder=4)
+
+    # CAPA 1: Cloudflare Edge (y = 51.2..62.4)
+    layer_band(51.2, 11.2, "CAPA 1 · Borde y Seguridad Perimetral", "#EEF4FA", STEEL, NAVY)
+    _draw_box(
+        ax, 4.5, 52.4, 26.5, 6.2,
+        "Usuarios Institucionales",
+        "Estudiantes, docentes y personal admin.\nNavegador web vía HTTPS (sipangpt.com)",
+        "#FFFFFF", STEEL, NAVY, title_size=8.6, sub_size=7.4, title_y_ratio=0.69, sub_y_ratio=0.31,
+    )
+    _draw_arrow(ax, (31.5, 55.5), (36.5, 55.5), NAVY, bidirectional=True)
+    _draw_box(
+        ax, 37.0, 52.4, 57.0, 6.2,
+        "Cloudflare Edge Network (DNS + Reverse Proxy + SSL/TLS)",
+        "Resolución autoritativa | Cifrado SSL/TLS Full Strict | Terminación TLS en el borde\nMitigación DDoS y enrutamiento seguro hacia el servidor de aplicación y túnel privado",
+        "#FFFFFF", STEEL, STEEL, title_size=8.7, sub_size=7.4, title_y_ratio=0.69, sub_y_ratio=0.31,
+    )
+
+    # CAPA 2: VPS OVHcloud Docker (y = 31.8..48.2)
+    layer_band(31.8, 16.4, "CAPA 2 · Producción Contenerizada (VPS OVHcloud)", "#F0F8F4", GREEN_BORDER, GREEN)
+    ax.text(67.2, 46.3, "Ubuntu 22.04 LTS · 2 vCores · 4 GB RAM · 40 GB SSD · Backups automatizados", ha="center", va="center", fontsize=7.6, style="italic", color=GREEN, zorder=4)
+
+    _draw_box(
+        ax, 4.5, 33.2, 42.5, 10.6,
+        "Contenedor Web: app (Docker / node:22-alpine)",
+        "Next.js 16.3.1 (output: standalone) + React 19 + Vercel AI SDK v7\nAPI REST /api/chat (SSE) | Motor Sipán-STAIR (ToC Routing + Cosine Rerank)\nControl RBAC (NextAuth v5 + proxy.ts) | Usuario no privilegiado nextjs (UID 1001)",
+        "#FFFFFF", GREEN_BORDER, GREEN, title_size=8.7, sub_size=7.35, title_y_ratio=0.78, sub_y_ratio=0.36,
+    )
+    _draw_arrow(ax, (47.5, 38.5), (53.5, 38.5), GREEN, bidirectional=True)
+    ax.text(50.5, 40.5, "Red interna\nDocker", ha="center", va="center", fontsize=6.9, color=GREEN, fontweight="bold", zorder=5)
+
+    _draw_box(
+        ax, 54.0, 33.2, 40.0, 10.6,
+        "Contenedor Base de Datos: db-prod",
+        "PostgreSQL 16 + Extensión pgvector (CREATE EXTENSION vector)\nTablas Prisma 7.9.1: Document (tocTree JSONB), DocumentChunk,\nConversation, Message, MessageCitation, TokenUsageLog y UserUsage",
+        "#FFFFFF", GREEN_BORDER, GREEN, title_size=8.7, sub_size=7.35, title_y_ratio=0.78, sub_y_ratio=0.36,
+    )
+
+    # Flechas entre capas (sin cruzar dentro de ningún bloque)
+    _draw_arrow(ax, (25.75, 51.0), (25.75, 48.5), NAVY, bidirectional=True)
+    _draw_arrow(ax, (25.75, 31.6), (25.75, 29.0), STEEL, bidirectional=True)
+
+    # Túnel cifrado Zero Trust por el carril exterior derecho (x=99.0) sin cruzar Capa 2
+    _draw_orthogonal_tunnel(
+        ax,
+        [(94.5, 55.5), (99.0, 55.5), (99.0, 21.4), (94.5, 21.4)],
+        color=AMBER,
+        lw=1.55,
+    )
+    ax.text(
+        99.0,
+        38.5,
+        "Túnel Zero Trust\n(Cloudflare Tunnel)",
+        ha="center",
+        va="center",
+        rotation=90,
+        fontsize=7.3,
+        color=AMBER,
+        fontweight="bold",
+        bbox={"boxstyle": "round,pad=0.22", "facecolor": "#FFFFFF", "edgecolor": AMBER_BORDER, "lw": 0.8},
+        zorder=6,
+    )
+
+    # CAPA 3: Inferencia Híbrida (y = 16.6..28.8)
+    layer_band(16.6, 12.2, "CAPA 3 · Inferencia Híbrida (Nube + Borde)", "#FDF8F0", AMBER_BORDER, AMBER)
+    _draw_box(
+        ax, 4.5, 17.8, 42.5, 7.2,
+        "Rama B (Nube): Google Gemini API",
+        "Generación RAG: gemini-3.8-flash y gemini-3.1-flash-lite\nEmbeddings densos: gemini-embedding-2 | Ingesta OCR: Files API + PDF",
+        "#FFFFFF", STEEL, NAVY, title_size=8.6, sub_size=7.35, title_y_ratio=0.72, sub_y_ratio=0.32,
+    )
+    _draw_box(
+        ax, 54.0, 17.8, 40.0, 7.2,
+        "Rama A (Borde / Edge): Mac Mini M4 + Ollama",
+        "Hardware: Apple M4 (10 núcleos, 16 GB RAM unificada, aceleración Metal)\nModelo GGUF Q4_K_M (~3,41 GB) | Exposición: ai-desa.sipangpt.com",
+        "#FFF8ED", AMBER, AMBER, title_size=8.6, sub_size=7.35, title_y_ratio=0.72, sub_y_ratio=0.32,
+    )
+
+    # CAPA 4: CI/CD + Desarrollo (y = 1.8..13.8)
+    layer_band(1.8, 12.0, "CAPA 4 · CI/CD y Entorno de Desarrollo", "#F6F2FC", PURPLE_BORDER, PURPLE)
+    _draw_box(
+        ax, 4.5, 3.0, 60.5, 7.0,
+        "Pipeline Automatizado: GitHub Actions y GitHub Container Registry (GHCR)",
+        "Disparador en ramas main / feature/V2 y etiquetas v*.*.* → Compilación Dockerfile multietapa\nPublicación en ghcr.io → Despliegue SSH en VPS (compose pull/up, pg_isready, pgvector y prisma db push)",
+        "#FFFFFF", PURPLE_BORDER, PURPLE, title_size=8.6, sub_size=7.3, title_y_ratio=0.72, sub_y_ratio=0.32,
+    )
+    _draw_box(
+        ax, 67.5, 3.0, 26.5, 7.0,
+        "Desarrollo Aislado: Neon DB",
+        "PostgreSQL Serverless aislado\npara pruebas, esquemas Prisma\ny validación pre-producción",
+        "#FFFFFF", PURPLE_BORDER, PURPLE, title_size=8.6, sub_size=7.3, title_y_ratio=0.72, sub_y_ratio=0.32,
+    )
+
+    # Flecha CI/CD -> Capa 2 pasando por el pasillo central x=50.5 (libre de texto en Capa 3)
+    _draw_arrow(ax, (50.5, 14.0), (50.5, 31.6), PURPLE, bidirectional=False)
+    ax.text(
+        52.0,
+        15.1,
+        "Despliegue SSH continuo",
+        ha="left",
+        va="center",
+        fontsize=7.1,
+        color=PURPLE,
+        fontweight="bold",
+        zorder=5,
+    )
+
+    plt.tight_layout(pad=0.3)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="#FFFFFF")
+    plt.close(fig)
+    print(f"[FIGURA 4] Generada a 300 DPI en: {out_path}")
+
+
+def _sample_bg(im: Image.Image, x: int, y: int) -> tuple[int, int, int]:
+    """Muestrea el color de fondo cercano a una coordenada dentro del límite de la imagen."""
+    px = max(0, min(im.width - 1, x))
+    py = max(0, min(im.height - 1, y))
+    return im.getpixel((px, py))
+
+
+def redact_screenshot(
+    src_path: Path,
+    out_path: Path,
+    boxes_with_sample: list[tuple[tuple[int, int, int, int], tuple[int, int]]],
+    label_overlays: list[tuple[tuple[int, int], str, tuple[int, int, int]]] | None = None,
+) -> None:
+    """Anonimiza cajas específicas mezclando con el tono exacto del fondo y guarda a 300 DPI."""
+    im = Image.open(src_path).convert("RGB")
+    draw = ImageDraw.Draw(im)
+    for (x1, y1, x2, y2), (sx, sy) in boxes_with_sample:
+        bg_col = _sample_bg(im, sx, sy)
+        draw.rectangle([x1, y1, x2, y2], fill=bg_col)
+    if label_overlays:
+        for (tx, ty), txt, fg_col in label_overlays:
+            draw.text((tx, ty), txt, fill=fg_col)
+    im.save(out_path, format="PNG", dpi=(300, 300))
+    print(f"[SCREENSHOT ANONIMIZADO] {out_path.name} ({im.size[0]}x{im.size[1]} @ 300 DPI)")
+
+
+def copy_tanda4_charts() -> None:
+    """Copia a `figures/` los 4 gráficos oficiales a 300 DPI de Tanda 4 y Jev."""
+    mapping = [
+        ("curva_exactitud_comparada.png", "figura_8_exactitud_comparada_t4.png"),
+        ("latencia_boxplots.png", "figura_9_latencia_boxplots_t4.png"),
+        ("jev_exactitud_comparada.png", "figura_10_jev_exactitud.png"),
+        ("jev_calidad_tecnica.png", "figura_11_jev_calidad_tecnica.png"),
+    ]
+    for src_name, dst_name in mapping:
+        src = BENCHMARK_FIG_DIR / src_name
+        dst = FIG_DIR / dst_name
+        assert src.exists(), f"Falta gráfico benchmark 300 DPI: {src}"
+        shutil.copy2(src, dst)
+        print(f"[COPIA 300 DPI] {src_name} -> {dst_name}")
+
+
+def main() -> None:
+    """Ejecuta la generación y preparación integral de las Figuras 2 a 11."""
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    assert TRAINER_STATE_PATH.exists(), f"No existe trainer_state.json: {TRAINER_STATE_PATH}"
+
+    tel = load_trainer_telemetry(TRAINER_STATE_PATH)
+    generate_fig2_loss_curves(tel, FIG_DIR / "figura_2_curvas_perdida_lora.png")
+    generate_fig3_grad_and_lr(tel, FIG_DIR / "figura_3_gradiente_y_lr_lora.png")
+    generate_fig4_arch_4_layers(FIG_DIR / "figura_4_arquitectura_4_capas.png")
+
+    # Figura 5: Chat en vivo + panel Fuentes Oficiales Citadas
+    redact_screenshot(
+        UI_UPLOAD_DIR / "media_1795242966291_add35337.jpg",
+        FIG_DIR / "figura_5_ui_chat_citas.png",
+        boxes_with_sample=[
+            ((704, 89, 732, 117), (704, 122)),      # Avatar circular junto al globo usuario
+            ((252, 434, 336, 449), (245, 440)),     # informes@uss.edu.pe en mensaje asistente
+            ((346, 503, 408, 517), (416, 510)),     # "sobre la USS..." en caja de entrada
+            ((937, 119, 974, 132), (976, 125)),     # "de la USS" en banner Citas Normativas
+            ((890, 417, 976, 429), (977, 423)),     # "Universidad Señor de" en card 2
+            ((794, 428, 846, 440), (791, 434)),     # "Sipán (USS)" en card 2
+            ((7, 512, 34, 540), (3, 520)),          # Avatar barra lateral izquierda
+            ((34, 512, 92, 527), (98, 518)),        # Nombre "Jhan Gómez" (conserva insignia ADMIN)
+            ((984, 509, 1016, 542), (978, 525)),    # Botón dev 'N' esquina inferior derecha
+        ],
+        label_overlays=[
+            ((35, 515), "Usuario Auth.", (200, 206, 210)),
+        ],
+    )
+
+    # Figura 6: Panel Administrador - Base de Conocimiento e Ingesta RAG
+    redact_screenshot(
+        UI_UPLOAD_DIR / "media_1795243063843_7afe76b7.jpg",
+        FIG_DIR / "figura_6_ui_admin_ingesta.png",
+        boxes_with_sample=[
+            ((912, 8, 1012, 24), (898, 15)),        # "Gestión Institucional USS" cabecera derecha
+            ((452, 75, 488, 88), (545, 80)),        # "de la USS." en subtítulo superior
+            ((389, 269, 415, 287), (430, 277)),     # "USS" en "Ingesta de Documentos y Reglamentos USS"
+            ((6, 512, 34, 541), (2, 520)),          # Avatar barra lateral izquierda
+            ((34, 512, 92, 527), (98, 518)),        # Nombre "Jhan Gómez" (conserva insignia ADMIN)
+            ((984, 510, 1012, 542), (978, 525)),    # Botón dev 'N' esquina inferior derecha
+        ],
+        label_overlays=[
+            ((35, 515), "Usuario Admin.", (200, 206, 210)),
+        ],
+    )
+
+    # Figura 7: Panel Administrador - Políticas de Búsqueda IA y Umbral Coseno
+    redact_screenshot(
+        UI_UPLOAD_DIR / "media_1795243082280_41a7cd4a.jpg",
+        FIG_DIR / "figura_7_ui_politicas_rag.png",
+        boxes_with_sample=[
+            ((912, 8, 1012, 24), (898, 15)),        # "Gestión Institucional USS" cabecera derecha
+            ((332, 173, 407, 190), (330, 172)),     # "(Documentos USS)" en tarjeta Vectorial RAG
+            ((485, 262, 518, 275), (522, 268)),     # "de la USS" en descripción tarjeta Maps
+            ((6, 512, 34, 541), (2, 520)),          # Avatar barra lateral izquierda
+            ((34, 511, 94, 527), (98, 518)),        # Nombre "Jhan Gómez" (conserva ADMIN)
+            ((0, 536, 92, 545), (96, 540)),         # URL localhost:3000/chat esquina inferior izquierda
+            ((984, 510, 1012, 542), (978, 525)),    # Botón dev 'N' esquina inferior derecha
+        ],
+        label_overlays=[
+            ((35, 514), "Usuario Admin.", (200, 206, 210)),
+        ],
+    )
+
+    copy_tanda4_charts()
+
+
+if __name__ == "__main__":
+    main()
