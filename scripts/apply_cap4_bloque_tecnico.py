@@ -122,7 +122,7 @@ TABLE_SPECS: dict[str, dict] = {
         "cached_pg": "80",
         "bm": "_RefTab9",
         "rows": [
-            ["Hardware y entorno", "Nodo de cómputo y runtime de ajuste", "Apple Mac Mini M4 (10 núcleos ARM64, 16 GB de memoria unificada) con Unsloth Studio y backend Metal"],
+            ["Hardware y entorno", "Nodo de cómputo y runtime de ajuste", "Apple Mac Mini M4 (10 núcleos ARM64, 16 GB de memoria unificada) con Unsloth Studio y framework Apple MLX sobre GPU Metal"],
             ["Arquitectura y adaptadores LoRA", "Modelo base y configuración PEFT", "unsloth/gemma-4-E2B-it; LoRA rango r = 8, alfa = 8 (escala 1,0), dropout = 0,0 en 275 tensores (35 capas)"],
             ["Módulos lineales adaptados", "Capas de autoatención y MLP intervenidas", "q_proj, o_proj, gate_proj, up_proj, down_proj, per_layer_projection y per_layer_input_gate (35 capas); k_proj y v_proj (capas 0–14)"],
             ["Optimización", "Algoritmo, regularización y ventana", "AdamW 8 bits (weight_decay = 0,001), Cut Cross-Entropy (use_cce = true), secuencia máxima = 2048 tokens, semilla 3407"],
@@ -134,7 +134,7 @@ TABLE_SPECS: dict[str, dict] = {
         "source": (
             "*Fuente:* Registros oficiales `trainer_state.json` y `adapter_config.json` de Unsloth; estimación "
             "energética basada en tiempos medidos y envolvente térmica del Apple M4 según lineamientos de Green AI "
-            "(Schwartz et al., 2020; Unsloth AI, 2024)."
+            "(Hannun et al., 2023; Schwartz et al., 2020; Unsloth AI, 2024)."
         ),
     },
     "Tabla 10": {
@@ -439,14 +439,14 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "Sobre el corpus normalizado en Markdown, el módulo lector segmentó los 333 encabezados originales en "
             "267 secciones semánticas atómicas de densidad temática homogénea (~500 a 1500 palabras por unidad). "
             "Estas secciones alimentaron la fábrica de datos sintéticos apoyada en generación con esquema JSON "
-            "estricto validado en tiempo de ejecución mediante Pydantic v2, mitigando la generación libre no verificada "
+            "estricto validado en tiempo de ejecución mediante Pydantic v2 (Pydantic Services Inc., 2025), mitigando la generación libre no verificada "
             "(Fan et al., 2026; Google, 2026; Xu et al., 2026)."
         ),
         (
             "En coherencia con la estrategia sostenible de curación de conjuntos compactos pero de alta fidelidad "
             "normativa planteada por Garg y Mittal (2026) y Ziegler et al. (2025), se produjeron exactamente 400 "
             "diálogos válidos empaquetados en formato dual nativo `ShareGPT` (campo `conversations` con roles "
-            "`system`, `human` y `gpt`) y `ChatML` (campo `messages`), alcanzando 1895,64 KB en el archivo "
+            "`system`, `human` y `gpt`) y `ChatML` (campo `messages`; Kim, 2025), alcanzando 1895,64 KB en el archivo "
             "`dataset_consolidado.jsonl` con cero errores sintácticos y cero identificadores duplicados. La matriz "
             "estratificada respetó la proporción 70,0% monoturno (280 diálogos) frente a 30,0% multiturno "
             "(120 diálogos) y equilibró tres arquetipos de usuario reales en razón 1:1:1: `frustrado_informal` "
@@ -486,8 +486,8 @@ CHAPTER_4_CONTENT: dict[str, list] = {
         (
             "El ajuste fino supervisado se ejecutó íntegramente de manera local en el Nodo Edge compuesto por un "
             "equipo Apple Mac Mini con chip Apple Silicon M4 de 10 núcleos (arquitectura ARM64 y 16 GB de memoria "
-            "unificada) bajo aceleración de GPU integrada con Metal, operando sobre el entorno Unsloth Studio "
-            "(Apple Inc., 2024; Unsloth AI, 2024). Al emplear `Cut Cross-Entropy` (`use_cce = true`) y optimización "
+            "unificada) bajo el framework Apple MLX con aceleración de GPU Metal integrada, operando sobre el entorno Unsloth Studio "
+            "(Apple Inc., 2024; Hannun et al., 2023; Unsloth AI, 2024). Al emplear `Cut Cross-Entropy` (`use_cce = true`) y optimización "
             "AdamW en 8 bits (`weight_decay = 0,001`), el entrenamiento inyectó adaptadores LoRA (`r = 8`, `alfa = 8`, "
             "`dropout = 0,0`) sobre 275 tensores lineales repartidos en las 35 capas de la red dentro de una "
             "ventana de contexto de `2048` tokens (semilla aleatoria `3407`)."
@@ -746,7 +746,7 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "enlace `/api/chat` para inferencia mediante `POST` con `maxDuration = 60` (directiva heredada de "
             "Next.js que no impone corte forzado en la ejecución persistente `standalone` sobre Docker; Docker Inc., "
             "2026a; Vercel, 2024) y archivado lógico mediante `DELETE`. "
-            "La autenticación soporta validación dual: sesiones web mediante NextAuth v5 (`PrismaAdapter` + "
+            "La autenticación soporta validación dual: sesiones web mediante NextAuth v5 (Auth.js, 2026; `PrismaAdapter` + "
             "Google OAuth con estrategia JWT y flujo de invitaciones administrativas `AdminInvitation`) y autenticación "
             "programática por cabeceras `x-api-key` o `Authorization: Bearer` (`validateInternalAuth`) destinada a la "
             "suite automatizada de evaluación."
@@ -776,7 +776,10 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "Humanos del Perú, 2024). En la Figura 5 se aprecia el cliente web de chat con transmisión progresiva en "
             "tiempo real acompañada del panel lateral *Fuentes Oficiales Citadas*, donde cada afirmación normativa se "
             "vincula a su fragmento recuperado, ruta jerárquica *breadcrumb*, porcentaje de relevancia y enlace directo "
-            "al documento oficial."
+            "al documento oficial. Asimismo, la cabecera interactiva del cliente web habilita la selección dinámica de "
+            "modelo en producción, permitiendo alternar entre la variante ligera `gemini-3.1-flash-lite` para "
+            "respuestas rápidas de baja latencia y el modelo razonador `gemini-3.8-flash` (mostrado en la Figura 5 y "
+            "empleado en la Cuarta Tanda oficial) cuando se prioriza máxima auditoría normativa (Google, 2026)."
         ),
         {"type": "figure", "id": "Figura 5"},
         (
@@ -807,7 +810,7 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "condiciones frente al banco de pruebas de 50 preguntas (34 monoturno y 16 multiturno en cinco módulos). "
             "Para medir la exactitud fáctica sin caer en la fragilidad de métricas de superposición superficial de "
             "palabras (BLEU/ROUGE), se implementó el protocolo Reference-Guided LLM-as-a-Judge (Gu et al., 2026; "
-            "Zheng et al., 2023) a temperatura determinista `0,0` con salida JSON estructurada mediante Pydantic v2 (`BenchmarkScorer`), "
+            "Zheng et al., 2023) a temperatura determinista `0,0` con salida JSON estructurada mediante Pydantic v2 (`BenchmarkScorer`; Pydantic Services Inc., 2025), "
             "forzando una cadena de pensamiento previa (*analisis_comparativo*, *omisiones_o_errores* y "
             "*alucinacion_detectada*) contra la respuesta de referencia (*Ground Truth*)."
         ),
@@ -900,7 +903,7 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "triangulación multifuente de evaluadores (Gu et al., 2026), se ejecutó una validación experimental "
             "complementaria sobre las respuestas generadas en la Primera Tanda (Tanda 1, en paralelo con la "
             "evaluación inicial de `gemini-3.5-flash`; ver Tabla 12) utilizando el evaluador de decisiones tipadas "
-            "TypeSafe AI Jev (System One) consumido mediante Vercel AI Gateway (Li et al., 2026). A diferencia del "
+            "TypeSafe AI Jev (System One) consumido mediante Vercel AI Gateway (Li et al., 2026; Vercel, 2026). A diferencia del "
             "razonamiento discursivo libre token a token, Jev recibe el estado completo del caso (pregunta, verdad "
             "terreno y respuesta candidata) y emite salidas tipadas probabilísticamente calibradas sobre tres "
             "variables: clasificación categórica `choice` (`C`, `P`, `I`), detección booleana probabilística de "
@@ -1326,21 +1329,21 @@ def preflight_texts(md_path: Path) -> None:
     assert "4.5.4. Validación de usabilidad y satisfacción con usuarios finales (Escala SUS)" not in CHAPTER_4_CONTENT
     assert "4.5.5. Contrastación de las hipótesis de investigación" not in CHAPTER_4_CONTENT
 
-    # Validar citas contra las 108 referencias existentes
+    # Validar citas contra las 113 referencias existentes
     md_text = md_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     m = re.search(r"# 8\. REFERENCIAS\s*\n\n(.*?)\n---\s*\n\n# 9\. ANEXOS", md_text, flags=re.DOTALL)
     assert m is not None
     all_refs = [x.strip() for x in m.group(1).strip().split("\n\n") if x.strip()]
-    assert len(all_refs) == 108, f"Se esperaban 108 refs existentes, hay {len(all_refs)}"
+    assert len(all_refs) == 113, f"Se esperaban 113 refs existentes, hay {len(all_refs)}"
     refs_blob = "\n".join(all_refs)
 
     cited_authors = [
-        "Anaya Sánchez", "Apple Inc.", "Barati", "Chavan", "Cloudflare, Inc.", "Dettmers",
+        "Anaya Sánchez", "Apple Inc.", "Auth.js", "Barati", "Chavan", "Cloudflare, Inc.", "Dettmers",
         "Docker Inc.", "Fan", "Fawcett", "Fielding", "Gao", "Garg", "Gemma Team", "Gerganov",
-        "GitHub, Inc.", "Goodfellow", "Google", "Green Software Foundation", "Gu", "Hickson", "Hu",
-        "InterNational Committee for Information Technology Standards", "Kane", "Kumar", "Lewis", "Li",
+        "GitHub, Inc.", "Goodfellow", "Google", "Green Software Foundation", "Gu", "Hannun", "Hickson", "Hu",
+        "InterNational Committee for Information Technology Standards", "Kane", "Kim", "Kumar", "Lewis", "Li",
         "Majri", "Malkov", "Merkel", "Meta Platforms", "Ministerio de Justicia y Derechos Humanos del Perú",
-        "Neon", "Ollama", "PostgreSQL Global Development Group", "Prisma Data", "Schwartz",
+        "Neon", "Ollama", "PostgreSQL Global Development Group", "Prisma Data", "Pydantic Services Inc.", "Schwartz",
         "Studer", "TypeSafe AI", "Unión Europea", "Unsloth AI", "Vercel", "Wang", "Xu", "Zhao", "Zheng",
         "Zhou", "Ziegler",
     ]
@@ -1373,7 +1376,7 @@ def apply_docx(path: Path) -> tuple[list[str], list[str]]:
     """Inyecta 4. a 4.5.3, Tablas 6–14, Figuras 2–11 e índices dinámicos en .docx."""
     doc = docx.Document(str(path))
     orig_refs = [p.text.strip() for p in ref_paras(doc)]
-    assert len(orig_refs) == 108
+    assert len(orig_refs) == 113
 
     # Capturar todos los marcadores _Toc actuales de Cap. 4 y 5. DISCUSIÓN
     cap4_bms_before: list[str] = []
@@ -1596,9 +1599,9 @@ def verify(docx_path: Path, md_path: Path, orig_refs: list[str], expected_bms: l
         assert bm in all_bms, f"Falta marcador {bm}"
         assert any(f"PAGEREF {bm}" in (it or "") for it in instrs), f"Falta PAGEREF {bm}"
 
-    # 5. Referencias intactas (exactamente 108)
+    # 5. Referencias intactas (exactamente 113)
     final_refs = [p.text.strip() for p in ref_paras(d)]
-    assert final_refs == orig_refs and len(final_refs) == 108
+    assert final_refs == orig_refs and len(final_refs) == 113
 
     # 6. Verificación MD
     md = md_path.read_text(encoding="utf-8")
@@ -1612,7 +1615,7 @@ def verify(docx_path: Path, md_path: Path, orig_refs: list[str], expected_bms: l
 
     print(
         "[OK] Capítulo 4 (4. a 4.5.3) inyectado en DOCX y TESIS.md: "
-        "11 figuras (300 DPI), 14 tablas APA 7, índices PAGEREF completos, 4.5.4/4.5.5 intactos y 108 referencias sin cambios."
+        "11 figuras (300 DPI), 14 tablas APA 7, índices PAGEREF completos, 4.5.4/4.5.5 intactos y 113 referencias sin cambios."
     )
 
 
@@ -1621,7 +1624,7 @@ def main() -> None:
     ws_docx = get_workspace_path(DOCUMENT_DEFAULT_NAME)
     ws_md = get_workspace_path(MARKDOWN_DEFAULT_NAME)
     preflight_texts(ws_md)
-    print("[PREFLIGHT] Textos Cap. 4 (4. a 4.5.3), 9 tablas, 10 figuras, citas (108 refs) y reglas gramaticales validados.")
+    print("[PREFLIGHT] Textos Cap. 4 (4. a 4.5.3), 9 tablas, 10 figuras, citas (113 refs) y reglas gramaticales validados.")
     if "--dry-run" in sys.argv:
         print("[DRY-RUN] Validación completada sin modificar archivos.")
         return
