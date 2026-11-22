@@ -18,7 +18,7 @@ import numpy as np
 import openpyxl
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from matplotlib.ticker import FixedFormatter, FixedLocator, ScalarFormatter
-from PIL import Image, ImageDraw
+from PIL import Image
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FIG_DIR = BASE_DIR / "figures"
@@ -471,30 +471,23 @@ def generate_fig4_arch_4_layers(out_path: Path) -> None:
     print(f"[FIGURA 4] Generada a 300 DPI en: {out_path}")
 
 
-def _sample_bg(im: Image.Image, x: int, y: int) -> tuple[int, int, int]:
-    """Muestrea el color de fondo cercano a una coordenada dentro del límite de la imagen."""
-    px = max(0, min(im.width - 1, x))
-    py = max(0, min(im.height - 1, y))
-    return im.getpixel((px, py))
-
-
-def redact_screenshot(
-    src_path: Path,
-    out_path: Path,
-    boxes_with_sample: list[tuple[tuple[int, int, int, int], tuple[int, int]]],
-    label_overlays: list[tuple[tuple[int, int], str, tuple[int, int, int]]] | None = None,
-) -> None:
-    """Anonimiza cajas específicas mezclando con el tono exacto del fondo y guarda a 300 DPI."""
+def export_clean_screenshot(src_path: Path, out_path: Path) -> None:
+    """Exporta una captura limpia a formato PNG sin alterar sus píxeles ni dimensiones."""
+    assert src_path.exists(), f"Falta captura limpia de UI: {src_path}"
     im = Image.open(src_path).convert("RGB")
-    draw = ImageDraw.Draw(im)
-    for (x1, y1, x2, y2), (sx, sy) in boxes_with_sample:
-        bg_col = _sample_bg(im, sx, sy)
-        draw.rectangle([x1, y1, x2, y2], fill=bg_col)
-    if label_overlays:
-        for (tx, ty), txt, fg_col in label_overlays:
-            draw.text((tx, ty), txt, fill=fg_col)
     im.save(out_path, format="PNG", dpi=(300, 300))
-    print(f"[SCREENSHOT ANONIMIZADO] {out_path.name} ({im.size[0]}x{im.size[1]} @ 300 DPI)")
+    print(f"[SCREENSHOT LIMPIO] {out_path.name} ({im.size[0]}x{im.size[1]} @ 300 DPI)")
+
+
+def export_ui_screenshots() -> None:
+    """Exporta las Figuras 5, 6 y 7 desde las capturas anonimizadas de origen."""
+    ui_mapping = [
+        ("media_1795321440868_23d826a5.jpg", "figura_5_ui_chat_citas.png"),
+        ("media_1795321137995_f836388d.jpg", "figura_6_ui_admin_ingesta.png"),
+        ("media_1795321044204_e303cdf0.jpg", "figura_7_ui_politicas_rag.png"),
+    ]
+    for src_name, out_name in ui_mapping:
+        export_clean_screenshot(UI_UPLOAD_DIR / src_name, FIG_DIR / out_name)
 
 
 def _plot_horizontal_comparison(
@@ -698,6 +691,9 @@ def main() -> None:
     if "--only-benchmark" in sys.argv[1:]:
         generate_tanda4_and_jev_charts()
         return
+    if "--only-ui" in sys.argv[1:]:
+        export_ui_screenshots()
+        return
     assert TRAINER_STATE_PATH.exists(), f"No existe trainer_state.json: {TRAINER_STATE_PATH}"
 
     tel = load_trainer_telemetry(TRAINER_STATE_PATH)
@@ -705,61 +701,7 @@ def main() -> None:
     generate_fig3_grad_and_lr(tel, FIG_DIR / "figura_3_gradiente_y_lr_lora.png")
     generate_fig4_arch_4_layers(FIG_DIR / "figura_4_arquitectura_4_capas.png")
 
-    # Figura 5: Chat en vivo + panel Fuentes Oficiales Citadas
-    redact_screenshot(
-        UI_UPLOAD_DIR / "media_1795242966291_add35337.jpg",
-        FIG_DIR / "figura_5_ui_chat_citas.png",
-        boxes_with_sample=[
-            ((704, 89, 732, 117), (704, 122)),      # Avatar circular junto al globo usuario
-            ((252, 434, 336, 449), (245, 440)),     # informes@uss.edu.pe en mensaje asistente
-            ((346, 503, 408, 517), (416, 510)),     # "sobre la USS..." en caja de entrada
-            ((937, 119, 974, 132), (976, 125)),     # "de la USS" en banner Citas Normativas
-            ((890, 417, 976, 429), (977, 423)),     # "Universidad Señor de" en card 2
-            ((794, 428, 846, 440), (791, 434)),     # "Sipán (USS)" en card 2
-            ((7, 512, 34, 540), (3, 520)),          # Avatar barra lateral izquierda
-            ((34, 512, 92, 527), (98, 518)),        # Nombre "Jhan Gómez" (conserva insignia ADMIN)
-            ((984, 509, 1016, 542), (978, 525)),    # Botón dev 'N' esquina inferior derecha
-        ],
-        label_overlays=[
-            ((35, 515), "Usuario Auth.", (200, 206, 210)),
-        ],
-    )
-
-    # Figura 6: Panel Administrador - Base de Conocimiento e Ingesta RAG
-    redact_screenshot(
-        UI_UPLOAD_DIR / "media_1795243063843_7afe76b7.jpg",
-        FIG_DIR / "figura_6_ui_admin_ingesta.png",
-        boxes_with_sample=[
-            ((912, 8, 1012, 24), (898, 15)),        # "Gestión Institucional USS" cabecera derecha
-            ((452, 75, 488, 88), (545, 80)),        # "de la USS." en subtítulo superior
-            ((389, 269, 415, 287), (430, 277)),     # "USS" en "Ingesta de Documentos y Reglamentos USS"
-            ((6, 512, 34, 541), (2, 520)),          # Avatar barra lateral izquierda
-            ((34, 512, 92, 527), (98, 518)),        # Nombre "Jhan Gómez" (conserva insignia ADMIN)
-            ((984, 510, 1012, 542), (978, 525)),    # Botón dev 'N' esquina inferior derecha
-        ],
-        label_overlays=[
-            ((35, 515), "Usuario Admin.", (200, 206, 210)),
-        ],
-    )
-
-    # Figura 7: Panel Administrador - Políticas de Búsqueda IA y Umbral Coseno
-    redact_screenshot(
-        UI_UPLOAD_DIR / "media_1795243082280_41a7cd4a.jpg",
-        FIG_DIR / "figura_7_ui_politicas_rag.png",
-        boxes_with_sample=[
-            ((912, 8, 1012, 24), (898, 15)),        # "Gestión Institucional USS" cabecera derecha
-            ((332, 173, 407, 190), (330, 172)),     # "(Documentos USS)" en tarjeta Vectorial RAG
-            ((485, 262, 518, 275), (522, 268)),     # "de la USS" en descripción tarjeta Maps
-            ((6, 512, 34, 541), (2, 520)),          # Avatar barra lateral izquierda
-            ((34, 511, 94, 527), (98, 518)),        # Nombre "Jhan Gómez" (conserva ADMIN)
-            ((0, 536, 92, 545), (96, 540)),         # URL localhost:3000/chat esquina inferior izquierda
-            ((984, 510, 1012, 542), (978, 525)),    # Botón dev 'N' esquina inferior derecha
-        ],
-        label_overlays=[
-            ((35, 514), "Usuario Admin.", (200, 206, 210)),
-        ],
-    )
-
+    export_ui_screenshots()
     generate_tanda4_and_jev_charts()
 
 
