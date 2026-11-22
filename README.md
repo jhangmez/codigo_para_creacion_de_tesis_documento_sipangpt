@@ -31,14 +31,18 @@ El sistema resuelve las limitaciones de edición remota en Word Online y provee 
    - **Windows:** Detección automática de rutas sincronizadas vía `%OneDrive%`, `%OneDriveConsumer%` y Registro de Windows.
 3. **Paginación Dinámica y Partición de Secciones OpenXML:**
    - Partición formal en secciones independientes: preliminares con pie vacío (sin foliación visible en portada) y cuerpo capitular desvinculado (`is_linked_to_previous = False`) con campo dinámico nativo `PAGE` reiniciando en página 1 desde la Introducción.
-4. **Tabla de Contenidos (TOC) Automatizada:**
+4. **Tabla de Contenidos (TOC) e Índices Dinámicos Automatizados:**
    - Contenedor Structured Document Tag (`<w:sdt>`) con instrucción de campo `TOC \o "1-3" \h \z \u` y tabulación derecha con puntos guía fijada a 15,0 cm (`8504 dxa`), erradicando desbordes de línea en títulos largos.
+   - Índice de Figuras (`11` entradas con campos dinámicos `PAGEREF _RefFig1..11`) e Índice de Tablas (`14` entradas con campos `PAGEREF _RefTab1..14`) vinculados a títulos APA 7 en dos líneas sin nivel de esquema (`outlineLvl`).
 5. **Auditoría Estricta de Normas Académicas y Estilo en Español:**
    - **0 comas de Oxford:** Erradicación del vicio anglosajón de coma previa a conjunción copulativa (`", y"` / `", e"`).
    - **0 guiones largos o em-dashes (`—`):** Normalización a paréntesis o comas explicativas para evitar inconsistencias tipográficas.
    - **0 citas numéricas entre corchetes:** Adhesión estricta al sistema autor-año de las normas APA 7ma edición.
+   - **0 negritas inline en prosa corrida y 0 residuos LaTeX (`$`):** Cumplimiento de la sección 6.22 de APA 7 en todos los párrafos narrativos, limpieza de sintaxis `$...$` en el `.docx` y coma decimal española uniforme en texto, tablas y gráficos.
 6. **Gestión Dinámica de Referencias:**
-   - Compilación y ordenamiento alfabético automatizado (con normalización Unicode de tildes y política de solo-inserción) de **92 fuentes bibliográficas** consolidadas en el Capítulo 8 (antecedentes nacionales e internacionales, bases teóricas de Transformers/RAG/LLM-as-a-Judge, infraestructura real Docker/GHCR/Cloudflare, literatura Open Access 2024–2026 de calidad de servicio/satisfacción y marcos metodológicos CRISP-ML(Q)/CRISP-ML(QS)/Kanban), aplicando sangría francesa de 1,27 cm (0,5 pulg.) e interlineado 1.5.
+   - Compilación y ordenamiento alfabético automatizado (con normalización Unicode de tildes y política de solo-inserción) de **108 fuentes bibliográficas** consolidadas en el Capítulo 8 (antecedentes nacionales e internacionales, bases teóricas de Transformers/RAG/*LLM-as-a-Judge*/SUS/Jev/ShareGPT, infraestructura real Docker/GHCR/Cloudflare/OVHcloud, literatura Open Access 2024–2026 de calidad de servicio/satisfacción, encuesta `Gu et al. (2026)`, fundamentos STAIR `Kumar et al. (2026)`/`Majri (2026)` y marcos metodológicos CRISP-ML(Q)/CRISP-ML(QS)/Kanban), aplicando sangría francesa de 1,27 cm (0,5 pulg.) e interlineado 1.5.
+7. **Pipeline Programático de Figuras 300 DPI y Tablas APA 7:**
+   - Generación automatizada de **11 figuras a 300 DPI** (`figures/figura_1..11`) a partir de arquitectura del sistema, telemetría real de entrenamiento (`trainer_state.json`), capturas anonimizadas de producción y resultados auditados del benchmark (`tanda_4` y `tanda_1`), junto con **14 tablas APA 7** calibradas al ancho útil de 15,0 cm.
 
 ---
 
@@ -49,26 +53,52 @@ codigo_para_creacion_de_tesis_documento_sipangpt/
 ├── .gitattributes             # Normalización de saltos de línea LF y declaración binaria de .docx
 ├── .gitignore                # Reglas estrictas de exclusión (secretos, temporales de Word, SO)
 ├── README.md                 # Documentación técnica principal del repositorio
-├── requirements.txt          # Dependencias de Python requeridas (python-docx, lxml)
+├── requirements.txt          # Dependencias base de Python (python-docx, lxml)
 ├── agents.md                 # Guía de operación, lecciones aprendidas y bitácora técnica para agentes IA
 ├── TESIS.md                  # Versión completa del documento de tesis en formato Markdown
 ├── TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx # Documento oficial de tesis en formato Word
-└── scripts/                  # Scripts de automatización y auditoría multiplataforma
+├── figures/                  # Figuras oficiales a 300 DPI generadas programáticamente (Figuras 1–11)
+│   ├── figura_1_flujo_sistema.png
+│   ├── figura_2_curvas_perdida_lora.png
+│   ├── figura_3_gradiente_y_lr_lora.png
+│   ├── figura_4_arquitectura_4_capas.png
+│   ├── figura_5_ui_chat_citas.png
+│   ├── figura_6_ui_admin_ingesta.png
+│   ├── figura_7_ui_politicas_rag.png
+│   ├── figura_8_exactitud_comparada_t4.png
+│   ├── figura_9_latencia_boxplots_t4.png
+│   ├── figura_10_jev_exactitud.png
+│   └── figura_11_jev_calidad_tecnica.png
+└── scripts/                  # Scripts de automatización, generación gráfica y auditoría multiplataforma
     ├── __init__.py
     ├── platform_utils.py     # Detección de rutas OneDrive, backup y guardado dual (macOS/Windows)
     ├── audit_style_grammar.py# Validador regex de directivas académicas (0 comas Oxford, 0 em-dashes, 0 [1])
+    ├── fix_toc_bookmarks.py  # Reparación de marcadores OpenXML del TOC
+    ├── update_sdt_cached_pages.py # Sincronización de entradas en caché del campo TOC
     ├── apply_page_numbering.py # Inyección de foliación automática OpenXML en pie derecho
     ├── anonymize_institution.py # Anonimización institucional y neutralización regional SipánGPT
     ├── apply_audit_revisions.py # Consolidación de referencias reales APA 7, reordenamiento y Anexo H
+    ├── apply_obs_b_c.py      # Correcciones de observaciones iniciales de estructura y citas
     ├── apply_puntos_3_4.py   # Corrección de Ramírez, pleonasmo y siglas en mayúsculas (LLMs, human-AI)
     ├── apply_hipotesis_muestra.py # Reincorporación de hipótesis en Capítulo 1 y precisión muestral en Resumen
     ├── apply_hito17_fixes.py # Concisión de Resumen/Abstract, eliminación de página en blanco y Neumann (2025)
+    ├── apply_bases_teoricas.py # Ensamblaje inicial de bases teóricas (2.2)
     ├── apply_cap2_completo.py# Redacción de las 19 subsecciones de 2.2, 2.3, tabla APA 7 y 28 referencias
     ├── apply_infra_cap2.py   # Actualización a Docker multietapa, GitHub Actions/GHCR, Cloudflare y VPS OVHcloud
     ├── apply_pulido_cap2.py  # Ajuste de anchos de columna, renumeración a Tabla 1 e Índice de tablas
     ├── apply_reemplazo_refs_oa.py # Reemplazo de citas antiguas/cerradas por artículos Open Access (2024–2026)
     ├── fix_semver_docx.py    # Corrección tipográfica de comodines de versión semántica (v*.*.*) en 2.2.4.7
     ├── apply_2248_metodologia.py # Incorporación de 2.2.4.8 (CRISP-DM / CRISP-ML(Q) y Kanban) y 5 refs OA
+    ├── apply_cap2_huecos_y_455.py # Cierre de 3 huecos (SUS, Jev, ShareGPT), 3 micro-refuerzos y renombre 4.5.5
+    ├── generate_figura1_flujo.py # Generación de Figura 1 (300 DPI) del flujo de trabajo en Cap. 3
+    ├── apply_cap3_metodologia.py # Redacción completa de Cap. 3 (3.1–3.6.5), Figura 1, Tablas 2–5 y 5 refs
+    ├── apply_obs_fase2.py    # Subsanación Fase 2 ($X$/$Y$, pág. 11 vacía, PAGEREF, Tabla 1 y Tablas 2–3)
+    ├── generate_cap4_figures.py # Generación 300 DPI de Figuras 2–11 (--only-benchmark para Fig. 8–11)
+    ├── apply_cap4_bloque_tecnico.py # Bloque técnico Cap. 4 (4.1–4.5.3), Tablas 6–14, Figuras 2–11 y --dry-run
+    ├── apply_obs_fase3.py    # Subsanación Fase 3-A (título Figura 9, cita Anaya y Tablas 7, 11 y 12)
+    ├── apply_obs_fase3_b.py  # Subsanación Fase 3-B (Jev Tanda 1 en 4.5.3, maxDuration en 4.4.3 e integración Gu et al.)
+    ├── apply_obs_fase3_c.py  # Subsanación Fase 3-C (depuración de 4 tandas en 4.5.2/Tabla 12 y retiro de negritas Cap. 3–4)
+    ├── apply_obs_fase3_d.py  # Subsanación Fase 3-D (Fig. 8–11 con coma decimal, STAIR/Fawcett, pareada y Artículo 101253)
     ├── update_resumen_benchmark.py # Sincronización de métricas del benchmark en Resumen/Abstract
     └── evidence_tools/       # Utilidades de procesamiento de evidencia científica bibliográfica
         ├── __init__.py
@@ -84,6 +114,7 @@ codigo_para_creacion_de_tesis_documento_sipangpt/
 ### Prerrequisitos
 - **Python 3.10** o superior instalado en el sistema.
 - Cliente de **Microsoft OneDrive** configurado (opcional si solo se desea editar en local).
+- `requirements.txt` instala las dependencias base de manipulación documental (`python-docx` y `lxml`). Si deseas regenerar las figuras a 300 DPI (`scripts/generate_figura1_flujo.py` y `scripts/generate_cap4_figures.py --only-benchmark`), asegúrate de contar además con `matplotlib`, `numpy`, `openpyxl` y `Pillow`.
 
 ---
 
@@ -98,14 +129,15 @@ cd codigo_para_creacion_de_tesis_documento_sipangpt
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-# 3. Instalar dependencias
+# 3. Instalar dependencias base
 pip install -r requirements.txt
 
-# 4. Ejecutar auditoría de estilo y calidad
+# 4. Ejecutar auditoría de estilo y validación preflight de Cap. 4
 python scripts\audit_style_grammar.py
+python scripts\apply_cap4_bloque_tecnico.py --dry-run
 
-# 5. Ejecutar actualización o sincronización
-python scripts\update_resumen_benchmark.py
+# 5. Regenerar gráficos comparativos del benchmark (opcional, requiere matplotlib/openpyxl)
+python scripts\generate_cap4_figures.py --only-benchmark
 ```
 
 > ⚠️ **Importante en Windows:** Antes de ejecutar cualquier script que modifique el archivo `.docx`, asegúrese de **cerrar Microsoft Word de escritorio** y **cerrar la pestaña de Word Online en el navegador** para evitar errores de bloqueo de archivo (`[WinError 32] Sharing violation`).
@@ -123,15 +155,18 @@ cd codigo_para_creacion_de_tesis_documento_sipangpt
 python3 -m venv .venv
 source .venv/bin/activate
 
-# 3. Instalar dependencias
+# 3. Instalar dependencias base
 pip install -r requirements.txt
 
-# 4. Ejecutar auditoría de estilo
+# 4. Ejecutar auditoría de estilo y validación preflight de Cap. 4
 python3 scripts/audit_style_grammar.py
+python3 scripts/apply_cap4_bloque_tecnico.py --dry-run
 
-# 5. Ejecutar actualización o sincronización
-python3 scripts/update_resumen_benchmark.py
+# 5. Regenerar gráficos comparativos del benchmark (opcional, requiere matplotlib/openpyxl)
+python3 scripts/generate_cap4_figures.py --only-benchmark
 ```
+
+> 📌 **Actualización de campos en Word:** Tras cualquier edición automatizada al `.docx`, abre el archivo en Microsoft Word de escritorio, presiona `Ctrl + E` (`Cmd + E` en macOS) seguido de `F9` y elige **Actualizar toda la tabla** en los índices para recalcular los campos `TOC` y `PAGEREF`.
 
 ---
 
@@ -139,16 +174,16 @@ python3 scripts/update_resumen_benchmark.py
 
 | Sección de la Tesis | Estado | Contenido Incorporado |
 | :--- | :---: | :--- |
-| **Páginas Preliminares** | ✅ Completo | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, Resumen y Abstract (concisos a ~330 palabras con precisión de muestra de 13 documentos de TI y eliminación de páginas en blanco), Índice general automático e Índice de tablas actualizado con la Tabla 1. |
+| **Páginas Preliminares** | ✅ Completo | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, Resumen y Abstract (concisos a ~330 palabras con precisión de muestra de 13 documentos de TI y sin páginas en blanco), Índice General automático (`TOC`), Índice de Figuras (`11` campos `PAGEREF _RefFig1..11`) e Índice de Tablas (`14` campos `PAGEREF _RefTab1..14`). |
 | **Capítulo 1: Introducción** | ✅ Completo | 1.1 Síntesis de la situación problemática, 1.2 Formulación del problema, 1.3 Hipótesis de la investigación (general y específicas contrastables), 1.4 Objetivos (general y 5 específicos), 1.5 Justificación cuatridimensional (teórica, práctica, social ODS y ambiental Green AI) y 1.6 Estructura del informe (armonizada a 7 capítulos). |
 | **Capítulo 2: Antecedentes (2.1)** | ✅ Completo | 25 estudios empíricos cuantitativos categorizados formalmente en 10 Nacionales y 15 Internacionales, con métricas inferenciales/descriptivas y párrafo de cierre de brecha científica. |
-| **Capítulo 2: Bases Teóricas y Variables (2.2 y 2.3)** | ✅ Completo | Redacción íntegra de las Bases Teóricas (2.2, incluyendo literatura Open Access 2024–2026 de calidad de servicio/satisfacción en 2.2.1.3–2.2.1.4, infraestructura productiva real con Docker multietapa, GitHub Actions/GHCR, VPS OVHcloud, separación Dev Neon vs. Prod Docker `db-prod`, Cloudflare Tunnels y nodo *Edge* M4 en 2.2.3.2/2.2.4.5/2.2.4.7, y marcos metodológicos CRISP-DM / CRISP-ML(Q) / CRISP-ML(QS) y Kanban en 2.2.4.8), Operacionalización de Variables (2.3) y Tabla 1 (con anchos de columna calibrados sin corte silábico). |
-| **Capítulo 3: Metodología** | ⏳ Borrador | Estructura definida con marcadores para CRISP-DM / CRISP-ML(Q), Kanban, población, muestra de 13 manuales y 400 diálogos ShareGPT. |
-| **Capítulo 4: Resultados** | ⏳ Borrador | Estructura definida con marcadores para ingesta, entrenamiento LoRA de Gemma-4, RAG Sipán-STAIR, plataforma web y benchmark (99,00% Sipán-STAIR vs 5,00% Gemma-4). |
-| **Capítulo 5: Discusión** | ⏳ Borrador | Estructura lista para contrastación. |
+| **Capítulo 2: Bases Teóricas y Variables (2.2 y 2.3)** | ✅ Completo | Redacción íntegra de las Bases Teóricas (2.2), cierre de 3 huecos teóricos (SUS, Jev, ShareGPT) y 3 micro-refuerzos, integración de `Gu et al. (2026)` en 2.2.2.2, literatura Open Access 2024–2026, infraestructura real Docker/GHCR/OVHcloud/Cloudflare/Edge M4, CRISP-ML(Q)/CRISP-ML(QS) y Kanban en 2.2.4.8, Operacionalización de Variables (2.3) y `Tabla 1` unificada en formato APA 7 de dos líneas. |
+| **Capítulo 3: Metodología** | ✅ Completo | Redacción integral (`3.1`–`3.6.5`): enfoque cuantitativo con diseño cuasi-experimental de contrastación experimental pareada (`N = 50`), ciclos CRISP-ML(Q)/CRISP-ML(QS), gestión Kanban con límites WIP, población y muestra de 13 manuales oficiales y 400 diálogos ShareGPT, técnicas/instrumentos/equipos/materiales, aspectos éticos, **Figura 1** (300 DPI) y **Tablas 2–5** en formato APA 7. |
+| **Capítulo 4: Resultados** | 🟡 En progreso (`4.1`–`4.5.3` completo) | Bloque técnico (`4.1`–`4.5.3`) completo, sin negritas inline en prosa y auditado: ingesta multimodal de 13 manuales (360 págs.), LoRA Gemma-4 en Mac Mini M4 (`13,99 GB` pico / `14,6 W`), arquitectura `Sipán-STAIR` (`Kumar et al., 2026`; `Majri, 2026`), plataforma Next.js 16 + Docker/VPS OVHcloud + Cloudflare Tunnel, trazabilidad de las 4 tandas (`maxOutputTokens` `600` → `2048`, filtro `INDEXED`/`DEINDEXED`), resultados oficiales (`99,00%` vs. `5,00%` exactitud; `0,0%` vs. `92,0%` alucinaciones; `45,00 s` vs. `13,64 s` latencia), validación auxiliar Jev (Tanda 1), **Tablas 6–14** APA 7 y **Figuras 2–11** a 300 DPI con coma decimal española. Pendientes: `4.5.4` (Escala SUS con usuarios finales) y `4.5.5` (Contrastación de hipótesis). |
+| **Capítulo 5: Discusión** | ⏳ Borrador | Estructura lista para contrastación una vez completados 4.5.4 y 4.5.5. |
 | **Capítulo 6: Conclusiones** | ⏳ Borrador | Estructura lista para síntesis de objetivos e hipótesis. |
 | **Capítulo 7: Recomendaciones** | ⏳ Borrador | Estructura lista para directivas de trabajo futuro. |
-| **Capítulo 8: Referencias** | ✅ Actualizado | 92 fuentes bibliográficas rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (incluyendo reemplazo de referencias antiguas/cerradas por artículos Open Access 2024–2026 y adición de 5 fuentes Open Access 2021–2026 para CRISP-ML(Q), CRISP-ML(QS) y Kanban). |
+| **Capítulo 8: Referencias** | ✅ Actualizado | **108 fuentes bibliográficas** rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (incluyendo `Artículo 101253` en `Gu et al., 2026` y fuentes para Cap. 2 completo, Cap. 3 y Cap. 4). |
 | **Anexos** | ✅ Actualizado | Estructura definida de Anexos A a G e incorporación transcrita y depurada del Anexo H (Guía de entrevista diagnóstica aplicada al personal de operaciones de TI). |
 
 ---

@@ -32,6 +32,7 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [7.6. Gestión Dinámica y Consistente de Referencias APA 7ma Edición](#76-gestión-dinámica-y-consistente-de-referencias-apa-7ma-edición)
   - [7.7. Reglas Ortográficas y de Estilo en Español: Erradicación de Anglicismos Tipográficos y Numéricos](#77-reglas-ortográficas-y-de-estilo-en-español-erradicación-de-anglicismos-tipográficos-y-numéricos)
   - [7.8. Configuración de Numeración Automática en Pie de Página y Partición de Secciones](#78-configuración-de-numeración-automática-en-pie-de-página-y-partición-de-secciones)
+  - [7.9. Estándares Visuales y Editoriales APA 7 en Capítulos Técnicos (Prosa Sin Negritas, Índices PAGEREF y Gráficos 300 DPI con Coma Decimal)](#79-estándares-visuales-y-editoriales-apa-7-en-capítulos-técnicos-prosa-sin-negritas-índices-pageref-y-gráficos-300-dpi-con-coma-decimal)
 - [8. Cronología Exhaustiva de Actividades y Pasos Ejecutados (Bitácora de Construcción)](#8-cronología-exhaustiva-de-actividades-y-pasos-ejecutados-bitácora-de-construcción)
   - [8.1. Hito 1: Diagnóstico de accesibilidad a OneDrive y descarte de scraping web](#81-hito-1-diagnóstico-de-accesibilidad-a-onedrive-y-descarte-de-scraping-web)
   - [8.2. Hito 2: Integración local vía File Provider y protocolo espejo dual](#82-hito-2-integración-local-vía-file-provider-y-protocolo-espejo-dual)
@@ -54,6 +55,12 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.19. Hito 19: Actualización de Infraestructura Real (Docker, GitHub Actions/GHCR, Cloudflare, VPS OVHcloud y Nodo Edge M4) con 5 Referencias APA 7](#819-hito-19-actualización-de-infraestructura-real-docker-github-actionsghcr-cloudflare-vps-ovhcloud-y-nodo-edge-m4-con-5-referencias-apa-7)
   - [8.20. Hito 20: Pulido del Capítulo 2, Ajuste de Anchos y Renumeración de Tabla 1, Subsanación de Encuesta de Satisfacción y Reemplazo por Artículos Open Access (2024–2026)](#820-hito-20-pulido-del-capítulo-2-ajuste-de-anchos-y-renumeración-de-tabla-1-subsanación-de-encuesta-de-satisfacción-y-reemplazo-por-artículos-open-access-20242026)
   - [8.21. Hito 21: Fundamentación Teórica de CRISP-DM / CRISP-ML(Q) / CRISP-ML(QS) y Kanban en 2.2.4.8 con 5 Referencias Open Access (92 Referencias Totales)](#821-hito-21-fundamentación-teórica-de-crisp-dm--crisp-mlq--crisp-mlqs-y-kanban-en-2248-con-5-referencias-open-access-92-referencias-totales)
+  - [8.22. Hito 22: Cierre de Huecos Teóricos en Capítulo 2 (SUS, Jev, ShareGPT), Renombre de 4.5.5 y 10 Referencias (102 Totales)](#822-hito-22-cierre-de-huecos-teóricos-en-capítulo-2-sus-jev-sharegpt-renombre-de-455-y-10-referencias-102-totales)
+  - [8.23. Hito 23: Redacción Completa del Capítulo 3, Figura 1 (300 DPI), Tablas 2–5 APA 7 y 5 Referencias (107 Totales)](#823-hito-23-redacción-completa-del-capítulo-3-figura-1-300-dpi-tablas-25-apa-7-y-5-referencias-107-totales)
+  - [8.24. Hito 24: Subsanación de Observaciones de Fase 2 (Erratas LaTeX, Página en Blanco, Campos PAGEREF y Tablas 1–3)](#824-hito-24-subsanación-de-observaciones-de-fase-2-erratas-latex-página-en-blanco-campos-pageref-y-tablas-13)
+  - [8.25. Hito 25: Redacción del Bloque Técnico del Capítulo 4 (4.1–4.5.3), Tablas 6–14 APA 7 y Figuras 2–11 a 300 DPI](#825-hito-25-redacción-del-bloque-técnico-del-capítulo-4-41453-tablas-614-apa-7-y-figuras-211-a-300-dpi)
+  - [8.26. Hito 26: Auditoría Integral de Fase 3, Integración de Gu et al. (2026) (108 Referencias), Trazabilidad de 4 Tandas y Retiro de Negritas Cap. 3–4](#826-hito-26-auditoría-integral-de-fase-3-integración-de-gu-et-al-2026-108-referencias-trazabilidad-de-4-tandas-y-retiro-de-negritas-cap-34)
+  - [8.27. Hito 27: Pulido Editorial Final de Fase 3 (Comas Decimales en Figuras 8–11, Citas STAIR/Fawcett, Pareada y Artículo 101253)](#827-hito-27-pulido-editorial-final-de-fase-3-comas-decimales-en-figuras-811-citas-stairfawcett-pareada-y-artículo-101253)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -510,6 +517,10 @@ Antes de dar por concluida la tarea y responder al usuario:
   3. El archivo espejo [TESIS.md](file:///Users/jhan/Documents/Proyectos/tesis/Documento_de_tesis/TESIS.md).
 * [ ] **Commit de Git descriptivo:** Se generó un commit en Git con mensaje convencional detallado (`feat:`, `fix:`, `docs:`) que especifica la sección alterada y la naturaleza del cambio.
 * [ ] **Verificación de sincronización OneDrive:** Se evaluó con `fileproviderctl evaluate` confirmando `isUploaded = 1`.
+* [ ] **Cero negritas inline en prosa corrida (APA 7, sección 6.22):** Mantener negritas exclusivamente en títulos/subtítulos numerados, etiquetas `Tabla X`/`Figura X`, encabezados y fila `Total` de tablas e ítems de definición en listas; las cursivas técnicas (p. ej. *fine-tuning*, *thinking process*, *Ground Truth*) se conservan.
+* [ ] **Cero residuos LaTeX (`$`) en el cuerpo del `.docx`:** Todo símbolo matemático o variable en prosa/tablas se escribe en texto plano o Unicode limpio sin delimitadores `$`.
+* [ ] **Coma decimal española uniforme en gráficos y tablas:** Verificar que los ejes, etiquetas de barras y valores en `figures/*.png` (a 300 DPI, mediante `FixedLocator`/`FixedFormatter`, leyenda fuera de barras y sin marcas institucionales expuestas) usen coma decimal española en coherencia con el texto y tablas.
+* [ ] **Índices de figuras y tablas (`PAGEREF`) sincronizados:** Validar que cada `Tabla X` y `Figura X` use encabezado APA 7 en dos líneas sin `outlineLvl` y que sus entradas en `Índice de tablas` (`_RefTab1..N`) e `Índice de figuras` (`_RefFig1..N`) conserven los campos dinámicos `PAGEREF`.
 
 ---
 
@@ -769,6 +780,13 @@ Esta sección recopila el conocimiento empírico, las incidencias resueltas y la
     ```
     Garantizando que Word comience a contar automáticamente desde 1 en la Introducción y actualice todos los números subsecuentes en tiempo real.
 
+### 7.9. Estándares Visuales y Editoriales APA 7 en Capítulos Técnicos (Prosa Sin Negritas, Índices PAGEREF y Gráficos 300 DPI con Coma Decimal)
+* **Prosa corrida sin negritas inline (APA 7, sección 6.22):** Al redactar en Markdown y trasladar a OpenXML, ningún término técnico, herramienta ni cifra porcentual dentro de párrafos narrativos debe renderizarse en negrita. Las negritas quedan restringidas a títulos/subtítulos numerados (`Heading 1`–`4`), etiquetas `Tabla X` / `Figura X`, encabezados y filas `Total` en tablas y encabezados iniciales en listas con viñetas/numeradas. Los extranjerismos técnicos (*fine-tuning*, *thinking process*, *breadcrumbs*, *Ground Truth*, *serverless*) se mantienen en cursiva para guardar uniformidad con los Capítulos 1 y 2.
+* **Erradicación de delimitadores LaTeX (`$`) en `.docx`:** Microsoft Word no interpreta delimitadores `$X$` ni `$Y$` como ecuaciones tipográficas al insertar texto plano; toda variable o expresión matemática en cuerpo y tablas debe escribirse en texto simple o Unicode limpio.
+* **Índices dinámicos (`PAGEREF`) y títulos APA 7 en dos líneas:** Todas las `Tabla X` y `Figura X` deben utilizar dos párrafos contiguos (`Tabla X` en negrita con marcador `_RefTabN` y título en cursiva debajo sin `outlineLvl`) para no colarse en la Tabla de Contenido general, enlazándose desde `Índice de tablas` e `Índice de figuras` mediante campos nativos `PAGEREF`. Antes de publicar, verificar que no existan saltos de página duplicados en preliminares (como ocurrió con la antigua página 11 en blanco).
+* **Gráficos científicos a 300 DPI con coma decimal española:** Todos los gráficos generados en Matplotlib (`scripts/generate_figura1_flujo.py` y `scripts/generate_cap4_figures.py`) deben emplear coma decimal española en etiquetas numéricas, ejes y escalas (`FixedLocator` + `FixedFormatter` en lugar de `ScalarFormatter` inglés), ubicar la leyenda centrada por encima del área de barras para evitar solapamiento y someter las capturas reales de producción (`Figura 5`–`7`) a redacción visual previa para eliminar marcas o correos institucionales.
+* **Prevención de bloqueos (`~$...`) y resolución de rutas Junction en Windows:** Antes de invocar `docx.Document()` o `dual_save()`, comprobar la ausencia del archivo temporal de bloqueo `~$TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx` tanto en el workspace como en OneDrive. En entornos Windows donde exista un vínculo NTFS Junction (`F:\TRABAJOS\HARKAY\...` → `F:\TRABAJOS\TESIS\V2\...`), `Path(__file__).resolve()` resuelve al destino físico real compartido sin duplicar archivos.
+
 ---
 
 ## 8. Cronología Exhaustiva de Actividades y Pasos Ejecutados (Bitácora de Construcción)
@@ -964,6 +982,41 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
   - Se insertaron alfabéticamente las 5 nuevas referencias Open Access (`Alaidaros et al., 2021`; `Coleman & Vacanti, 2025`; `Crespí et al., 2025`; `Garg & Mittal, 2026`; y `Studer et al., 2021`) verificando que las 87 referencias previas permanecieran intactas byte a byte (`set_before.issubset(set_after)`).
   - Ejecución exitosa de `scripts/audit_style_grammar.py` con 0 comas Oxford, 0 guiones largos (`—`) y 0 citas numéricas entre corchetes.
 
+### 8.22. Hito 22: Cierre de Huecos Teóricos en Capítulo 2 (SUS, Jev, ShareGPT), Renombre de 4.5.5 y 10 Referencias (102 Totales)
+* **Script ejecutor:** `scripts/apply_cap2_huecos_y_455.py` (commit `1e96081`).
+* **Cierre de brechas y micro-refuerzos teóricos en Cap. 2:**
+  - Incorporación de la **Escala de Usabilidad del Sistema (SUS)** (`Brooke, 1996`) al cierre de `2.2.1.4`, el marco de **Decisiones Tipadas** (*TypeSafe AI Jev / System One*, `Li et al., 2026; TypeSafe AI, 2026`) al cierre de `2.2.2.8` (vinculado en `2.3.2` y `Tabla 1`) y la fundamentación de **datos sintéticos en formato ShareGPT** en `2.2.2.5`.
+  - Adición de tres micro-refuerzos técnicos sobre *cross-entropy loss* / norma de gradiente (`2.2.2.5`), *embeddings* densos / similitud coseno / *reranking* (`2.2.2.6`) y desacoplamiento de proveedor en Vercel AI SDK (`2.2.4.4`).
+  - Renombre de la subsección `4.5.5` en índice y cuerpo e inserción alfabética de **10 referencias** verificadas (`92 → 102`).
+
+### 8.23. Hito 23: Redacción Completa del Capítulo 3, Figura 1 (300 DPI), Tablas 2–5 APA 7 y 5 Referencias (107 Totales)
+* **Scripts ejecutores:** `scripts/generate_figura1_flujo.py` y `scripts/apply_cap3_metodologia.py` (commit `afbdd6d`).
+* **Alcance metodológico (`3.1`–`3.6.5`):** Redacción integral de tipo y diseño de investigación (enfoque cuantitativo con diseño cuasi-experimental post-prueba), ciclo de ingeniería **CRISP-ML(Q) / CRISP-ML(QS)** (`Tabla 2`), flujo del sistema (`figures/figura_1_flujo_sistema.png` a 300 DPI), metodología ágil **Kanban** con límites WIP (`Tabla 3`), población y muestra (`13` manuales y `400` diálogos ShareGPT, `Tabla 4`), técnicas/instrumentos/equipos/materiales (`Tabla 5`) y aspectos éticos, incorporando **5 nuevas referencias** Open Access/oficiales (`102 → 107`).
+
+### 8.24. Hito 24: Subsanación de Observaciones de Fase 2 (Erratas LaTeX, Página en Blanco, Campos PAGEREF y Tablas 1–3)
+* **Script ejecutor:** `scripts/apply_obs_fase2.py` (commit `9fe419b`).
+* **Ajustes estructurales y de maquetación:**
+  - Eliminación de delimitadores `$` visibles en `3.1` (`variable independiente X`, `variable dependiente Y`).
+  - Supresión del salto de página sobrante que generaba una página en blanco (pág. 11) entre el Índice General y el Índice de Figuras.
+  - Conversión del `Índice de figuras` e `Índice de tablas` a campos dinámicos nativos `PAGEREF _RefFig1..N` / `_RefTab1..N`, unificación de `Tabla 1` al formato APA 7 de dos líneas (sin `outlineLvl` para excluirla de la Tabla de Contenido) y ajuste de `keep_with_next` / ancho de columna en `Tabla 2` y `Tabla 3`.
+
+### 8.25. Hito 25: Redacción del Bloque Técnico del Capítulo 4 (4.1–4.5.3), Tablas 6–14 APA 7 y Figuras 2–11 a 300 DPI
+* **Scripts ejecutores:** `scripts/generate_cap4_figures.py` y `scripts/apply_cap4_bloque_tecnico.py` (commit `90ec993`).
+* **Bloque técnico completo (`4.1`–`4.5.3`):** Documentación íntegra de ingesta multimodal de los 13 manuales (`360` páginas, `Tablas 6–8`), entrenamiento LoRA de `Gemma-4-E2B-it` en Apple Silicon M4 (`13,99 GB` pico, `14,6 W`, cuantización GGUF `Q4_K_M`, `Tablas 9–10` y `Figuras 2–3`), arquitectura híbrida **Sipán-STAIR** (poda `routeQueryToToCBranches`, *breadcrumbs* y `PostgreSQL + pgvector`), plataforma web Next.js 16 + Docker/VPS OVHcloud + Cloudflare Tunnel (`Tabla 11` y `Figuras 4–7` con capturas anonimizadas) y evaluación técnica bajo *Reference-Guided LLM-as-a-Judge* y TypeSafe AI Jev (`Tablas 12–14` y `Figuras 8–11`). Se dejó el modo `--dry-run` en `scripts/apply_cap4_bloque_tecnico.py` como validador *preflight* continuo de textos, tablas, figuras y citas.
+
+### 8.26. Hito 26: Auditoría Integral de Fase 3, Integración de Gu et al. (2026) (108 Referencias), Trazabilidad de 4 Tandas y Retiro de Negritas Cap. 3–4
+* **Scripts ejecutores:** `scripts/apply_obs_fase3.py`, `scripts/apply_obs_fase3_b.py` y `scripts/apply_obs_fase3_c.py` (commits `3ab8ea5`, `f25cb0f` y `543ef91`).
+* **Hallazgos y blindaje técnico:**
+  - Corrección del título de `Figura 9`, cita APA de Anaya y maquetación de `Tablas 7, 11 y 12` (`3ab8ea5`).
+  - Integración bibliográfica formal de la encuesta `Gu et al. (2026)` sobre *LLM-as-a-Judge* (`107 → 108` referencias), aclaración en `4.4.3` sobre `maxDuration = 60` en ejecución *standalone* sobre Docker y blindaje metodológico en `4.5.3` explicando la corrida exploratoria de `Jev` sobre la Tanda 1 conforme a `Li et al. (2026)` (`f25cb0f`).
+  - Documentación verificada contra commits (`feature/V2`) y JSONs de evaluación (`4.5.2` y `Tabla 12`) sobre la evolución en 4 tandas (*quality gates* CRISP-ML(Q)): elevación de `maxOutputTokens` (`600 → 2048`), ampliación `top_k` (`3 → 4`), activación de filtro `INDEXED`/`DEINDEXED` restringido a los 13 manuales (eliminando truncamientos de `38/50` a `0/50` casos y saltando de `20,00%` en Tanda 3 a `99,00%` en Tanda 4), y retiro integral de negritas inline en toda la prosa corrida de Cap. 3 y Cap. 4 (`543ef91`).
+
+### 8.27. Hito 27: Pulido Editorial Final de Fase 3 (Comas Decimales en Figuras 8–11, Citas STAIR/Fawcett, Pareada y Artículo 101253)
+* **Scripts ejecutores:** `scripts/generate_cap4_figures.py --only-benchmark` y `scripts/apply_obs_fase3_d.py` (commit `1644424`).
+* **Subsanación de las observaciones finales (Obs. 5–8 y 10–11):**
+  - **Gráficos 300 DPI con coma decimal española (Obs. 10):** Regeneración directa de `Figuras 8–11` desde `tanda_4` y `tanda_1` con etiquetas a dos decimales, escala `0,0`–`3,0` (`FixedLocator`/`FixedFormatter`) y leyenda centrada sobre las barras, reincrustadas en `.docx` con validación visual y estructural (`Drawings=11`, `Tablas=14`, `PAGEREF Fig:11/Tab:14`, `BoldProseCap34=0`).
+  - **Citas, rigor terminológico y APA 7 (Obs. 5, 6, 7, 8 y 11):** Atribución de la rúbrica C/P/I en `4.5.1` a `Fawcett (2006)` y `Zheng et al. (2023)` (con `Anaya y Rodríguez, 2026` únicamente como referente regional de contraste); eliminación de `(Google, 2026)` en `4.1.1` P1; adición de `Kumar et al. (2026)` y `Majri (2026)` junto con la precisión *"readaptación terminológica propia derivada del marco STAIR de Kumar et al., 2026"* en `4.3`–`4.3.2`; reemplazo a *"contrastación experimental pareada"* en `3.1`; formato `(«Vista Previa», «Confirmar Matrícula»)` en `4.5.2`; y adición de `Artículo 101253` en la entrada `Gu et al. (2026)` del Capítulo 8 (`108` referencias).
+
 ---
 
 ## 9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)
@@ -1077,7 +1130,7 @@ git grep -E "(api[_-]?key|secret|token|password|bearer|ghp_)"
 Si un nuevo agente de IA o desarrollador asume la continuidad de este proyecto:
 
 1. **Revisar `agents.md`:** Leer detenidamente este documento como la fuente única de verdad operativa y metodológica.
-2. **Respetar el Límite Estricto (*Strict Boundary*):** No redactar ni rellenar secciones marcadas como `[Redacción correspondiente a ...]` a menos que el usuario lo solicite expresamente y provea o apruebe la evidencia científica necesaria.
-3. **Mantener la Sincronía Espejo Dual:** Todo cambio efectuado en `TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx` debe replicarse exactamente en `TESIS.md`.
-4. **Ejecutar el Auditor de Estilo:** Antes de finalizar cualquier turno, correr `python scripts/audit_style_grammar.py` para garantizar 0 comas Oxford, 0 guiones largos y 0 citas numéricas entre corchetes.
-5. **Generar Commits Semánticos:** Confirmar cada hito de avance en Git con mensajes atómicos y descriptivos (`feat(...)`, `fix(...)`, `docs(...)`).
+2. **Respetar el Límite Estricto (*Strict Boundary*):** Estado vigente verificado: **Capítulos 1, 2, 3 y el bloque técnico `4.1`–`4.5.3` están completados y auditados** (`11` figuras a 300 DPI, `14` tablas APA 7 y `108` referencias). Permanecen con marcador pendiente exclusivamente **`4.5.4` (Validación de usabilidad con Escala SUS)**, **`4.5.5` (Contrastación de hipótesis)** y los **Capítulos 5, 6 y 7**; no redactar ni rellenar ninguno de esos apartados sin autorización expresa del usuario ni datos empíricos verificables.
+3. **Mantener la Sincronía Espejo Dual y Seguridad Previa:** Comprobar que no existan archivos temporales de bloqueo `~$...`, crear `.backup.docx` antes de modificar y replicar exactamente cada cambio entre `TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx` y `TESIS.md`.
+4. **Ejecutar los Auditores de Estilo y Consistencia:** Antes de finalizar cualquier turno, correr `python scripts/audit_style_grammar.py` (0 comas Oxford, 0 guiones largos, 0 citas numéricas) y, siempre que se altere contenido o citas del Capítulo 4, validar adicionalmente con `python scripts/apply_cap4_bloque_tecnico.py --dry-run` y comprobar ausencia de negritas inline en prosa corrida y signos `$` en `.docx`.
+5. **Generar Commits Semánticos y Recordar Actualización en Word:** Confirmar cada hito de avance en Git con mensajes atómicos y descriptivos (`feat(...)`, `fix(...)`, `docs(...)`) sin rastrear `.pdf` ni `.backup.docx`, y recordar siempre al usuario presionar `Ctrl + E` → `F9` (*Actualizar toda la tabla*) al reabrir el archivo en Word.
