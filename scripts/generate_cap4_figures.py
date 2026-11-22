@@ -10,21 +10,22 @@ Genera y prepara las 10 figuras del Capítulo 4 (Figura 2 a Figura 11) en resolu
 from __future__ import annotations
 
 import json
-import shutil
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+import openpyxl
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
-from matplotlib.ticker import ScalarFormatter
+from matplotlib.ticker import FixedFormatter, FixedLocator, ScalarFormatter
 from PIL import Image, ImageDraw
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FIG_DIR = BASE_DIR / "figures"
 
 TRAINER_STATE_PATH = Path(r"c:\Users\jhan\Downloads\trainer_state.json")
-BENCHMARK_FIG_DIR = Path(
-    r"F:\TRABAJOS\TESIS\V2\codigo_para_evaluar_sipangpt_benchmark\reports\figures\tanda_4"
+BENCHMARK_DATA_DIR = Path(
+    r"F:\TRABAJOS\TESIS\V2\codigo_para_evaluar_sipangpt_benchmark\data\results"
 )
 UI_UPLOAD_DIR = Path(
     r"C:\Users\jhan\.gemini\antigravity\brain\0ee1d9a9-746a-402e-9b9d-a954f4051543\.user_uploaded"
@@ -496,25 +497,207 @@ def redact_screenshot(
     print(f"[SCREENSHOT ANONIMIZADO] {out_path.name} ({im.size[0]}x{im.size[1]} @ 300 DPI)")
 
 
-def copy_tanda4_charts() -> None:
-    """Copia a `figures/` los 4 gráficos oficiales a 300 DPI de Tanda 4 y Jev."""
-    mapping = [
-        ("curva_exactitud_comparada.png", "figura_8_exactitud_comparada_t4.png"),
-        ("latencia_boxplots.png", "figura_9_latencia_boxplots_t4.png"),
-        ("jev_exactitud_comparada.png", "figura_10_jev_exactitud.png"),
-        ("jev_calidad_tecnica.png", "figura_11_jev_calidad_tecnica.png"),
+def _plot_horizontal_comparison(
+    mods_order: list[str],
+    ft_vals: list[float],
+    rag_vals: list[float],
+    decimals: int,
+    suffix: str,
+    title: str,
+    xlabel: str,
+    xlim: tuple[float, float],
+    out_name: str,
+    xtick_locs: list[float] | None = None,
+    xtick_labels: list[str] | None = None,
+) -> None:
+    """Renderiza un gráfico de barras horizontales comparativo a 300 DPI con coma decimal."""
+    fig, ax = plt.subplots(figsize=(10, 6), dpi=300)
+    y_pos = np.arange(len(mods_order))[::-1]
+    bar_h = 0.36
+
+    bars_ft = ax.barh(
+        y_pos + bar_h / 2,
+        ft_vals,
+        height=bar_h,
+        color="#D9534F",
+        label="Gemma-4 Fine-Tuned",
+        edgecolor="white",
+        linewidth=0.6,
+        zorder=3,
+    )
+    bars_rag = ax.barh(
+        y_pos - bar_h / 2,
+        rag_vals,
+        height=bar_h,
+        color="#0275D8",
+        label="Sipán-STAIR (RAG)",
+        edgecolor="white",
+        linewidth=0.6,
+        zorder=3,
+    )
+
+    x_span = xlim[1] - xlim[0]
+    offset = x_span * 0.012
+    for bars, vals in ((bars_ft, ft_vals), (bars_rag, rag_vals)):
+        for bar, val in zip(bars, vals):
+            lbl = f"{val:.{decimals}f}".replace(".", ",") + suffix
+            ax.text(
+                bar.get_width() + offset,
+                bar.get_y() + bar.get_height() / 2,
+                lbl,
+                va="center",
+                ha="left",
+                fontsize=9.5,
+                fontweight="bold",
+                color=TEXT_DARK,
+                zorder=4,
+            )
+
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(mods_order, fontsize=10, color=TEXT_DARK)
+    ax.set_ylabel("Módulo Evaluado", fontsize=11, fontweight="bold", color=TEXT_DARK)
+    ax.set_xlabel(xlabel, fontsize=11, fontweight="bold", color=TEXT_DARK)
+    ax.set_xlim(*xlim)
+    if xtick_locs is not None:
+        ax.xaxis.set_major_locator(FixedLocator(xtick_locs))
+    if xtick_labels is not None:
+        ax.xaxis.set_major_formatter(FixedFormatter(xtick_labels))
+    ax.tick_params(axis="x", labelsize=9.5, colors=TEXT_DARK)
+
+    ax.grid(axis="x", linestyle="--", alpha=0.45, color="#BDBDBD", zorder=0)
+    ax.set_axisbelow(True)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("#888888")
+    ax.spines["bottom"].set_color("#888888")
+
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.01),
+        ncol=2,
+        frameon=True,
+        edgecolor="#CCCCCC",
+        facecolor="white",
+        fontsize=9.5,
+    )
+    ax.set_title(title, fontsize=12.5, fontweight="bold", color=TEXT_DARK, pad=34)
+
+    fig.tight_layout()
+    out_path = FIG_DIR / out_name
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
+    print(f"[FIGURA 300 DPI] {out_name}")
+
+
+def generate_tanda4_and_jev_charts() -> None:
+    """Regenera a 300 DPI las Figuras 8 a 11 desde resultados JSON/Excel con coma decimal."""
+    tanda4_dir = BENCHMARK_DATA_DIR / "tanda_4"
+    tanda1_dir = BENCHMARK_DATA_DIR / "tanda_1"
+    xlsx_path = tanda4_dir / "banco_pruebas_50.xlsx"
+    judge_path = tanda4_dir / "judge_evaluations_cache.json"
+    ft_run_path = tanda4_dir / "run_gemma4_finetuned.json"
+    rag_run_path = tanda4_dir / "run_sipan_stair_rag.json"
+    jev_path = tanda1_dir / "jev_evaluations_cache.json"
+    for p in (xlsx_path, judge_path, ft_run_path, rag_run_path, jev_path):
+        assert p.exists(), f"Falta archivo fuente benchmark: {p}"
+
+    wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
+    ws = wb.active
+    cases = [(int(r[0]), str(r[1])) for r in ws.iter_rows(min_row=2, values_only=True) if r[0] is not None]
+    wb.close()
+
+    with open(judge_path, encoding="utf-8") as fh:
+        judge_cache = json.load(fh)
+    with open(ft_run_path, encoding="utf-8") as fh:
+        ft_run = json.load(fh)
+    with open(rag_run_path, encoding="utf-8") as fh:
+        rag_run = json.load(fh)
+    with open(jev_path, encoding="utf-8") as fh:
+        jev_cache = json.load(fh)
+
+    pts_map = {"C": 1.0, "P": 0.5, "I": 0.0}
+    mods_order = [
+        "Matrícula y Registros",
+        "Campus Virtual y Aprendizaje",
+        "Pagos y Cobranzas",
+        "Biblioteca Virtual",
+        "Normativa y Trámites",
     ]
-    for src_name, dst_name in mapping:
-        src = BENCHMARK_FIG_DIR / src_name
-        dst = FIG_DIR / dst_name
-        assert src.exists(), f"Falta gráfico benchmark 300 DPI: {src}"
-        shutil.copy2(src, dst)
-        print(f"[COPIA 300 DPI] {src_name} -> {dst_name}")
+
+    t4_acc_ft, t4_acc_rag = [], []
+    t4_lat_ft, t4_lat_rag = [], []
+    jev_acc_ft, jev_acc_rag = [], []
+    jev_qual_ft, jev_qual_rag = [], []
+
+    for mod in mods_order:
+        ids = [cid for cid, m in cases if m == mod]
+        n = len(ids)
+        t4_acc_ft.append(round(100.0 * sum(pts_map[judge_cache[f"case_{cid}_ft"]["veredicto"]] for cid in ids) / n, 2))
+        t4_acc_rag.append(round(100.0 * sum(pts_map[judge_cache[f"case_{cid}_rag"]["veredicto"]] for cid in ids) / n, 2))
+        t4_lat_ft.append(round(sum(ft_run[cid - 1]["tiempo_total_ms"] / 1000.0 for cid in ids) / n, 2))
+        t4_lat_rag.append(round(sum(rag_run[cid - 1]["tiempo_total_ms"] / 1000.0 for cid in ids) / n, 2))
+        jev_acc_ft.append(round(100.0 * sum(pts_map[jev_cache[f"case_{cid}_ft"]["veredicto_choice"]] for cid in ids) / n, 2))
+        jev_acc_rag.append(round(100.0 * sum(pts_map[jev_cache[f"case_{cid}_rag"]["veredicto_choice"]] for cid in ids) / n, 2))
+        jev_qual_ft.append(round(sum(jev_cache[f"case_{cid}_ft"]["calidad_score"] for cid in ids) / n, 2))
+        jev_qual_rag.append(round(sum(jev_cache[f"case_{cid}_rag"]["calidad_score"] for cid in ids) / n, 2))
+
+    _plot_horizontal_comparison(
+        mods_order=mods_order,
+        ft_vals=t4_acc_ft,
+        rag_vals=t4_acc_rag,
+        decimals=2,
+        suffix="%",
+        title="Exactitud Fáctica Comparada por Módulo Académico (50 Preguntas)",
+        xlabel="Exactitud (%)",
+        xlim=(0.0, 115.0),
+        out_name="figura_8_exactitud_comparada_t4.png",
+        xtick_locs=[0, 20, 40, 60, 80, 100],
+    )
+    _plot_horizontal_comparison(
+        mods_order=mods_order,
+        ft_vals=t4_lat_ft,
+        rag_vals=t4_lat_rag,
+        decimals=2,
+        suffix=" s",
+        title="Latencia Media de Inferencia por Módulo Académico (Segundos)",
+        xlabel="Tiempo de Respuesta Promedio (Segundos)",
+        xlim=(0.0, 60.0),
+        out_name="figura_9_latencia_boxplots_t4.png",
+        xtick_locs=[0, 10, 20, 30, 40, 50, 60],
+    )
+    _plot_horizontal_comparison(
+        mods_order=mods_order,
+        ft_vals=jev_acc_ft,
+        rag_vals=jev_acc_rag,
+        decimals=2,
+        suffix="%",
+        title="Exactitud Calibrada por Módulo Académico (TypeSafe AI Jev System One)",
+        xlabel="Exactitud Calibrada (%)",
+        xlim=(0.0, 105.0),
+        out_name="figura_10_jev_exactitud.png",
+        xtick_locs=[0, 20, 40, 60, 80, 100],
+    )
+    _plot_horizontal_comparison(
+        mods_order=mods_order,
+        ft_vals=jev_qual_ft,
+        rag_vals=jev_qual_rag,
+        decimals=2,
+        suffix="",
+        title="Calidad Técnica Media por Módulo Académico (Escala 0 a 3 - Jev)",
+        xlabel="Calidad Técnica Media (Puntos de 0,0 a 3,0)",
+        xlim=(0.0, 3.12),
+        out_name="figura_11_jev_calidad_tecnica.png",
+        xtick_locs=[0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0],
+        xtick_labels=["0,0", "0,5", "1,0", "1,5", "2,0", "2,5", "3,0"],
+    )
 
 
 def main() -> None:
     """Ejecuta la generación y preparación integral de las Figuras 2 a 11."""
     FIG_DIR.mkdir(parents=True, exist_ok=True)
+    if "--only-benchmark" in sys.argv[1:]:
+        generate_tanda4_and_jev_charts()
+        return
     assert TRAINER_STATE_PATH.exists(), f"No existe trainer_state.json: {TRAINER_STATE_PATH}"
 
     tel = load_trainer_telemetry(TRAINER_STATE_PATH)
@@ -577,7 +760,7 @@ def main() -> None:
         ],
     )
 
-    copy_tanda4_charts()
+    generate_tanda4_and_jev_charts()
 
 
 if __name__ == "__main__":

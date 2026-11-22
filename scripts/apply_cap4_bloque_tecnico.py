@@ -421,7 +421,7 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "pipeline descargó de forma automatizada los 13 archivos PDF oficiales correspondientes a cinco módulos "
             "operativos de TI (Campus Virtual y Aprendizaje, Matrícula y Registros, Pagos y Cobranzas, Normativa y "
             "Trámites, así como Biblioteca Virtual), acumulando exactamente 360 páginas y 32 565,0 KB "
-            "(~31,80 MB) de documentación binaria vigente en el periodo 2020–2026 (Google, 2026)."
+            "(~31,80 MB) de documentación binaria vigente en el periodo 2020–2026."
         ),
         (
             "Para preservar tablas de tasas, cronogramas y capturas de pantallas de interfaces gráficas que suelen "
@@ -594,9 +594,11 @@ CHAPTER_4_CONTENT: dict[str, list] = {
     "4.3. Diseño, construcción e implementación de la arquitectura Sipán-STAIR": [
         (
             "En contraste con la Rama A puramente paramétrica, la Rama B implementó la arquitectura Sipán-STAIR "
-            "(*Structure-Aware Tree & Article-Indexed Retrieval*), formulada sobre los principios de Generación "
-            "Aumentada por Recuperación (RAG) modular y consciente de estructura propuestos en la literatura actual "
-            "(Gao et al., 2023; Lewis et al., 2020; Zhao et al., 2024). Antes de iniciar la recuperación documental, "
+            "(*Structure-Aware Tree & Article-Indexed Retrieval*, readaptación terminológica propia derivada del "
+            "marco STAIR de Kumar et al., 2026), formulada sobre los principios de Generación Aumentada por "
+            "Recuperación (RAG) modular y consciente de estructura propuestos en la literatura actual (Gao et al., "
+            "2023; Kumar et al., 2026; Lewis et al., 2020; Majri, 2026; Zhao et al., 2024). Antes de iniciar la "
+            "recuperación documental, "
             "toda consulta entrante atraviesa el módulo normalizador de lenguaje natural (`rewriteAndExpandQuery`), que "
             "evalúa inicialmente 11 reglas heurísticas de latencia nula para intenciones frecuentes y, en consultas "
             "coloquiales complejas (≥ 8 caracteres), recurre a una expansión semántica acotada en 2500 ms con Gemini "
@@ -616,7 +618,8 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "Sobre el Markdown resultante, la función `extractTocTreeFromMarkdown` analiza secuencialmente los "
             "encabezados de Títulos (`#`), Capítulos (`##`) y Artículos (`###`), construyendo un árbol jerárquico "
             "canónico de Tabla de Contenidos (`DocumentTocTree`) que conserva identificadores numéricos y páginas de "
-            "referencia (ver arquitectura general en Gao et al., 2023). Esta estructura se persiste directamente como "
+            "referencia (ver arquitectura general en Gao et al., 2023; Kumar et al., 2026; Majri, 2026). Esta estructura "
+            "se persiste directamente como "
             "objeto JSONB en la columna `toc_tree` (`Document.tocTree`) de PostgreSQL 16 mediante Prisma ORM, marcando "
             "el documento en estado `INDEXED` (PostgreSQL Global Development Group, 2024; Prisma Data, 2024)."
         ),
@@ -625,7 +628,7 @@ CHAPTER_4_CONTENT: dict[str, list] = {
         (
             "En tiempo de inferencia, la Etapa 1 de Sipán-STAIR evita ejecutar búsquedas vectoriales ciegas sobre "
             "cientos de cláusulas irrelevantes mediante poda en memoria ejecutada por `routeQueryToToCBranches` "
-            "(Gao et al., 2023). El algoritmo recupera los documentos activos en estado `INDEXED` con `tocTree` no "
+            "(Gao et al., 2023; Kumar et al., 2026; Majri, 2026). El algoritmo recupera los documentos activos en estado `INDEXED` con `tocTree` no "
             "nulo en PostgreSQL 16 (hasta 50 documentos filtrables por categoría temática; PostgreSQL Global Development "
             "Group, 2024), normaliza la consulta mediante descomposición Unicode NFD sin diacríticos y descarta palabras "
             "vacías en español reteniendo términos sustantivos (≥ 3 caracteres)."
@@ -637,7 +640,7 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "(`+0,25`) y artículo (`+0,35`). Todas las rutas que superan el umbral mínimo (`≥ 0,20` a nivel de artículo "
             "o `≥ 0,25` en capítulo) se ordenan descendentemente (acotadas en `1,0`) y el enrutador selecciona las "
             "6 ramas normativas candidatas más afines, acotando el espacio de búsqueda previo al cálculo vectorial "
-            "(Gao et al., 2023; Zhao et al., 2024)."
+            "(Gao et al., 2023; Kumar et al., 2026; Majri, 2026; Zhao et al., 2024)."
         ),
     ],
     "4.3.3. Segmentación estructural por artículos con inyección de breadcrumbs": [
@@ -809,8 +812,9 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "*alucinacion_detectada*) contra la respuesta de referencia (*Ground Truth*)."
         ),
         (
-            "Siguiendo la rúbrica de calificación ternaria aplicada en el antecedente regional de referencia (Anaya & "
-            "Rodríguez, 2026), cada salida recibió la etiqueta Correcta (`C = 1,0` punto) cuando "
+            "Siguiendo la rúbrica de calificación ternaria sustentada en Fawcett (2006) y Zheng et al. (2023), "
+            "considerando a Anaya y Rodríguez (2026) únicamente como referente regional de contraste frente a "
+            "documentación institucional oficial, cada salida recibió la etiqueta Correcta (`C = 1,0` punto) cuando "
             "reprodujo todos los pasos indispensables y datos normativos exactos sin contradicciones; Parcial "
             "(`P = 0,5` puntos) cuando orientó coherentemente pero omitió un requisito o detalle operativo menor; e "
             "Incorrecta (`I = 0,0` puntos) ante alucinaciones fácticas, invención de plataformas/tasas o "
@@ -879,8 +883,8 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "0,00% a 7,14% del modelo ajustado por pesos (Gao et al., 2023; Zhao et al., 2024). En Matrícula y "
             "Registros alcanzó 95,00% (contra 10,00% en Fine-Tuning), registrándose allí el único caso parcial "
             "del sistema (caso #5, verificado con `alucinacion_detectada = False`), donde la respuesta proveyó el "
-            "flujo normativo correcto pero generalizó etiquetas de botones de interfaz gráfica (`Vista Previa`, "
-            "`Confirmar Matricula`). En cuanto al tiempo de respuesta (Figura 9), la inferencia remota de Gemma-4 "
+            "flujo normativo correcto pero generalizó etiquetas de botones de interfaz gráfica («Vista Previa», "
+            "«Confirmar Matrícula»). En cuanto al tiempo de respuesta (Figura 9), la inferencia remota de Gemma-4 "
             "promedió 13,64 s (mediana 13,79 s; DE 2,52 s; rango 9,48–20,94 s), mientras Sipán-STAIR registró "
             "una media total de 45,00 s (44 997,50 ms; mediana 38,26 s; DE 28,45 s; rango 29,24–176,02 s). La "
             "descomposición interna de latencias demuestra que la etapa de recuperación en PostgreSQL "
@@ -1332,10 +1336,10 @@ def preflight_texts(md_path: Path) -> None:
 
     cited_authors = [
         "Anaya Sánchez", "Apple Inc.", "Barati", "Chavan", "Cloudflare, Inc.", "Dettmers",
-        "Docker Inc.", "Fan", "Fielding", "Gao", "Garg", "Gemma Team", "Gerganov",
+        "Docker Inc.", "Fan", "Fawcett", "Fielding", "Gao", "Garg", "Gemma Team", "Gerganov",
         "GitHub, Inc.", "Goodfellow", "Google", "Green Software Foundation", "Gu", "Hickson", "Hu",
-        "InterNational Committee for Information Technology Standards", "Kane", "Lewis", "Li",
-        "Malkov", "Merkel", "Meta Platforms", "Ministerio de Justicia y Derechos Humanos del Perú",
+        "InterNational Committee for Information Technology Standards", "Kane", "Kumar", "Lewis", "Li",
+        "Majri", "Malkov", "Merkel", "Meta Platforms", "Ministerio de Justicia y Derechos Humanos del Perú",
         "Neon", "Ollama", "PostgreSQL Global Development Group", "Prisma Data", "Schwartz",
         "Studer", "TypeSafe AI", "Unión Europea", "Unsloth AI", "Vercel", "Wang", "Xu", "Zhao", "Zheng",
         "Zhou", "Ziegler",
