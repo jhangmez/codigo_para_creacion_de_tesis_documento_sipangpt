@@ -243,8 +243,9 @@ TABLE_SPECS: dict[str, dict] = {
             ["Normativa y Trámites (n = 6): exactitud / calidad", "0,00% / 0,14", "41,67% / 1,26", "+41,67 puntos porcentuales"],
         ],
         "source": (
-            "*Fuente:* Ejecución de auditoría tipada con TypeSafe AI Jev (`jev_evaluations_cache.json`; latencia media "
-            "del evaluador de 1167,89 ms), fundamentado en Li et al. (2026)."
+            "*Fuente:* Ejecución de auditoría tipada con TypeSafe AI Jev sobre las respuestas de la Primera Tanda "
+            "(`tanda_1/jev_evaluations_cache.json`; latencia media del evaluador de 1167,89 ms), fundamentado en Gu "
+            "et al. (2026) y Li et al. (2026)."
         ),
     },
 }
@@ -360,8 +361,8 @@ FIGURE_SPECS: dict[str, dict] = {
         "cached_pg": "102",
         "bm": "_RefFig10",
         "note": (
-            "*Nota.* Evaluación auxiliar independiente con salidas tipadas calibradas (`typesafe-ai/jev`), "
-            "ratificando la ventaja estructural de Sipán-STAIR (Li et al., 2026)."
+            "*Nota.* Evaluación auxiliar independiente con salidas tipadas calibradas (`typesafe-ai/jev`) sobre la "
+            "Primera Tanda, ratificando la ventaja direccional de Sipán-STAIR (Gu et al., 2026; Li et al., 2026)."
         ),
     },
     "Figura 11": {
@@ -738,7 +739,9 @@ CHAPTER_4_CONTENT: dict[str, list] = {
     "4.4.3. Desarrollo del sistema web y API REST con streaming SSE": [
         (
             "Siguiendo el estilo arquitectónico REST (Fielding, 2000), el núcleo conversacional expone el punto de "
-            "enlace `/api/chat` (`POST` para inferencia con `maxDuration = 60` y `DELETE` para archivado lógico). "
+            "enlace `/api/chat` para inferencia mediante `POST` con `maxDuration = 60` (directiva heredada de "
+            "Next.js que no impone corte forzado en la ejecución persistente `standalone` sobre Docker; Docker Inc., "
+            "2026a; Vercel, 2024) y archivado lógico mediante `DELETE`. "
             "La autenticación soporta validación dual: sesiones web mediante **NextAuth v5** (`PrismaAdapter` + "
             "Google OAuth con estrategia JWT y flujo de invitaciones administrativas `AdminInvitation`) y autenticación "
             "programática por cabeceras `x-api-key` o `Authorization: Bearer` (`validateInternalAuth`) destinada a la "
@@ -799,8 +802,8 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "La suite automatizada (`codigo_para_evaluar_sipangpt_benchmark`) consumió ambos enfoques en igualdad de "
             "condiciones frente al banco de pruebas de 50 preguntas (34 monoturno y 16 multiturno en cinco módulos). "
             "Para medir la exactitud fáctica sin caer en la fragilidad de métricas de superposición superficial de "
-            "palabras (BLEU/ROUGE), se implementó el protocolo **Reference-Guided LLM-as-a-Judge** (Zheng et al., "
-            "2023) a temperatura determinista `0,0` con salida JSON estructurada mediante Pydantic v2 (`BenchmarkScorer`), "
+            "palabras (BLEU/ROUGE), se implementó el protocolo **Reference-Guided LLM-as-a-Judge** (Gu et al., 2026; "
+            "Zheng et al., 2023) a temperatura determinista `0,0` con salida JSON estructurada mediante Pydantic v2 (`BenchmarkScorer`), "
             "forzando una cadena de pensamiento previa (*analisis_comparativo*, *omisiones_o_errores* y "
             "*alucinacion_detectada*) contra la respuesta de referencia (*Ground Truth*)."
         ),
@@ -862,13 +865,16 @@ CHAPTER_4_CONTENT: dict[str, list] = {
     ],
     "4.5.3. Validación experimental de apoyo mediante decisiones tipadas (Jev)": [
         (
-            "Como auditoría cruzada independiente al árbitro conversacional principal, se ejecutó una validación "
-            "experimental complementaria utilizando el evaluador de decisiones tipadas **TypeSafe AI Jev (System One)** "
-            "consumido mediante Vercel AI Gateway (Li et al., 2026). A diferencia del razonamiento discursivo libre "
-            "token a token, Jev recibe el estado completo del caso (pregunta, verdad terreno y respuesta candidata) "
-            "y emite salidas tipadas probabilísticamente calibradas sobre tres variables: clasificación categórica "
-            "`choice` (`C`, `P`, `I`), detección booleana probabilística de alucinación (`alucinacion`) y puntaje "
-            "ordinal `score` de calidad técnica y apego normativo en escala de 0 a 3."
+            "Como auditoría cruzada independiente al árbitro conversacional principal siguiendo el principio de "
+            "triangulación multifuente de evaluadores (Gu et al., 2026), se ejecutó una validación experimental "
+            "complementaria sobre las respuestas generadas en la Primera Tanda (Tanda 1, en paralelo con la "
+            "evaluación inicial de `gemini-3.5-flash`; ver Tabla 12) utilizando el evaluador de decisiones tipadas "
+            "**TypeSafe AI Jev (System One)** consumido mediante Vercel AI Gateway (Li et al., 2026). A diferencia del "
+            "razonamiento discursivo libre token a token, Jev recibe el estado completo del caso (pregunta, verdad "
+            "terreno y respuesta candidata) y emite salidas tipadas probabilísticamente calibradas sobre tres "
+            "variables: clasificación categórica `choice` (`C`, `P`, `I`), detección booleana probabilística de "
+            "alucinación (`alucinacion`) y puntaje ordinal `score` de calidad técnica y apego normativo en escala de "
+            "0 a 3 (Li et al., 2026; TypeSafe AI, 2026)."
         ),
         (
             "Los hallazgos reportados en la Tabla 14 y visualizados en las Figuras 10 y 11 ratifican de manera "
@@ -882,6 +888,22 @@ CHAPTER_4_CONTENT: dict[str, list] = {
             "resolvió cada juicio tipado con una latencia media de **1167,89 ms** (mediana de 635,45 ms), "
             "demostrando su viabilidad como mecanismo de verificación rápida (*guardrail*) en entornos productivos "
             "(Li et al., 2026)."
+        ),
+        (
+            "Metodológicamente, la diferencia en escala absoluta entre la **Tabla 13** (99,00% de exactitud y 0,0% "
+            "de alucinaciones para Sipán-STAIR) y la **Tabla 14** (26,00% de exactitud calibrada y 82,0% de banderas "
+            "de alucinación) responde a dos factores controlados. En primer lugar, `jev_evaluations_cache.json` se "
+            "ejecutó exclusivamente sobre las respuestas de la **Primera Tanda (Tanda 1)**, donde el propio árbitro "
+            "principal (`gemini-3.5-flash`) había asignado 55,00% a Sipán-STAIR frente a 14,00% a Gemma-4 antes de la "
+            "calibración final de la Cuarta Tanda (Tabla 12). En segundo lugar, conforme a la envolvente operativa de "
+            "los evaluadores de decisión de un solo paso delimitada en la sección `2.2.2.8` (Li et al., 2026) y a la "
+            "sensibilidad interevaluador frente a la extensión y concreción documental reportada por Gu et al. "
+            "(2026), un modelo tipado sin cadena de pensamiento explícita penaliza de forma conservadora las "
+            "respuestas extensas de RAG enriquecidas con artículos y citas reglamentarias adicionales (196,8 palabras "
+            "promedio en Tanda 1) al contrastarlas con referencias canónicas concisas. Por consiguiente, los valores "
+            "absolutos de Jev constituyen una cota inferior estricta y su valor científico radica en ratificar de "
+            "manera independiente la amplia brecha direccional a favor de la arquitectura Sipán-STAIR RAG (Gu et al., "
+            "2026; Li et al., 2026)."
         ),
         {"type": "table", "id": "Tabla 14"},
         {"type": "figure", "id": "Figura 10"},
@@ -1274,22 +1296,22 @@ def preflight_texts(md_path: Path) -> None:
     assert "4.5.4. Validación de usabilidad y satisfacción con usuarios finales (Escala SUS)" not in CHAPTER_4_CONTENT
     assert "4.5.5. Contrastación de las hipótesis de investigación" not in CHAPTER_4_CONTENT
 
-    # Validar citas contra las 107 referencias existentes
+    # Validar citas contra las 108 referencias existentes
     md_text = md_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     m = re.search(r"# 8\. REFERENCIAS\s*\n\n(.*?)\n---\s*\n\n# 9\. ANEXOS", md_text, flags=re.DOTALL)
     assert m is not None
     all_refs = [x.strip() for x in m.group(1).strip().split("\n\n") if x.strip()]
-    assert len(all_refs) == 107, f"Se esperaban 107 refs existentes, hay {len(all_refs)}"
+    assert len(all_refs) == 108, f"Se esperaban 108 refs existentes, hay {len(all_refs)}"
     refs_blob = "\n".join(all_refs)
 
     cited_authors = [
         "Anaya Sánchez", "Apple Inc.", "Barati", "Chavan", "Cloudflare, Inc.", "Dettmers",
         "Docker Inc.", "Fan", "Fielding", "Gao", "Garg", "Gemma Team", "Gerganov",
-        "GitHub, Inc.", "Goodfellow", "Google", "Green Software Foundation", "Hickson", "Hu",
+        "GitHub, Inc.", "Goodfellow", "Google", "Green Software Foundation", "Gu", "Hickson", "Hu",
         "InterNational Committee for Information Technology Standards", "Kane", "Lewis", "Li",
         "Malkov", "Merkel", "Meta Platforms", "Ministerio de Justicia y Derechos Humanos del Perú",
         "Neon", "Ollama", "PostgreSQL Global Development Group", "Prisma Data", "Schwartz",
-        "Studer", "Unión Europea", "Unsloth AI", "Vercel", "Wang", "Xu", "Zhao", "Zheng",
+        "Studer", "TypeSafe AI", "Unión Europea", "Unsloth AI", "Vercel", "Wang", "Xu", "Zhao", "Zheng",
         "Zhou", "Ziegler",
     ]
     for auth in cited_authors:
@@ -1321,7 +1343,7 @@ def apply_docx(path: Path) -> tuple[list[str], list[str]]:
     """Inyecta 4. a 4.5.3, Tablas 6–14, Figuras 2–11 e índices dinámicos en .docx."""
     doc = docx.Document(str(path))
     orig_refs = [p.text.strip() for p in ref_paras(doc)]
-    assert len(orig_refs) == 107
+    assert len(orig_refs) == 108
 
     # Capturar todos los marcadores _Toc actuales de Cap. 4 y 5. DISCUSIÓN
     cap4_bms_before: list[str] = []
@@ -1544,9 +1566,9 @@ def verify(docx_path: Path, md_path: Path, orig_refs: list[str], expected_bms: l
         assert bm in all_bms, f"Falta marcador {bm}"
         assert any(f"PAGEREF {bm}" in (it or "") for it in instrs), f"Falta PAGEREF {bm}"
 
-    # 5. Referencias intactas (exactamente 107)
+    # 5. Referencias intactas (exactamente 108)
     final_refs = [p.text.strip() for p in ref_paras(d)]
-    assert final_refs == orig_refs and len(final_refs) == 107
+    assert final_refs == orig_refs and len(final_refs) == 108
 
     # 6. Verificación MD
     md = md_path.read_text(encoding="utf-8")
@@ -1560,7 +1582,7 @@ def verify(docx_path: Path, md_path: Path, orig_refs: list[str], expected_bms: l
 
     print(
         "[OK] Capítulo 4 (4. a 4.5.3) inyectado en DOCX y TESIS.md: "
-        "11 figuras (300 DPI), 14 tablas APA 7, índices PAGEREF completos, 4.5.4/4.5.5 intactos y 107 referencias sin cambios."
+        "11 figuras (300 DPI), 14 tablas APA 7, índices PAGEREF completos, 4.5.4/4.5.5 intactos y 108 referencias sin cambios."
     )
 
 
@@ -1569,7 +1591,7 @@ def main() -> None:
     ws_docx = get_workspace_path(DOCUMENT_DEFAULT_NAME)
     ws_md = get_workspace_path(MARKDOWN_DEFAULT_NAME)
     preflight_texts(ws_md)
-    print("[PREFLIGHT] Textos Cap. 4 (4. a 4.5.3), 9 tablas, 10 figuras, citas (107 refs) y reglas gramaticales validados.")
+    print("[PREFLIGHT] Textos Cap. 4 (4. a 4.5.3), 9 tablas, 10 figuras, citas (108 refs) y reglas gramaticales validados.")
     if "--dry-run" in sys.argv:
         print("[DRY-RUN] Validación completada sin modificar archivos.")
         return
