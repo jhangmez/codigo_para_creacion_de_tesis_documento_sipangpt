@@ -10,6 +10,7 @@ Genera y prepara las 10 figuras del Capítulo 4 (Figura 2 a Figura 11) en resolu
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -383,8 +384,8 @@ def generate_fig4_arch_4_layers(out_path: Path) -> None:
     _draw_box(
         ax, 4.5, 33.2, 42.5, 10.6,
         "Contenedor Web: app (Docker / node:22-alpine)",
-        "Next.js 16.3.1 (output: standalone) + React 19 + Vercel AI SDK v7\nAPI REST /api/chat (SSE) | Motor Sipán-STAIR (ToC Routing + Cosine Rerank)\nControl RBAC (NextAuth v5 + proxy.ts) | Usuario no privilegiado nextjs (UID 1001)",
-        "#FFFFFF", GREEN_BORDER, GREEN, title_size=8.7, sub_size=7.35, title_y_ratio=0.78, sub_y_ratio=0.36,
+        "Next.js 16.3.1 (output: standalone) + React 19 + Vercel AI SDK v7\nAPI REST /api/chat (SSE) | Motor Sipán-STAIR (ToC + Float32Array KNN + BM25 + RRF)\nControl RBAC (NextAuth v5 + proxy.ts) | Usuario no privilegiado nextjs (UID 1001)",
+        "#FFFFFF", GREEN_BORDER, GREEN, title_size=8.7, sub_size=7.05, title_y_ratio=0.78, sub_y_ratio=0.36,
     )
     _draw_arrow(ax, (47.5, 38.5), (53.5, 38.5), GREEN, bidirectional=True)
     ax.text(50.5, 40.5, "Red interna\nDocker", ha="center", va="center", fontsize=6.9, color=GREEN, fontweight="bold", zorder=5)
@@ -426,8 +427,8 @@ def generate_fig4_arch_4_layers(out_path: Path) -> None:
     _draw_box(
         ax, 4.5, 17.8, 42.5, 7.2,
         "Rama B (Nube): Google Gemini API",
-        "Generación RAG: gemini-3.8-flash y gemini-3.1-flash-lite\nEmbeddings densos: gemini-embedding-2 | Ingesta OCR: Files API + PDF",
-        "#FFFFFF", STEEL, NAVY, title_size=8.6, sub_size=7.35, title_y_ratio=0.72, sub_y_ratio=0.32,
+        "Generación RAG: gemini-4-hydrogen (thinking: low) y gemini-3.1-flash-lite\nEmbeddings densos: gemini-embedding-2 | Ingesta OCR: Files API + PDF",
+        "#FFFFFF", STEEL, NAVY, title_size=8.6, sub_size=7.15, title_y_ratio=0.72, sub_y_ratio=0.32,
     )
     _draw_box(
         ax, 54.0, 17.8, 40.0, 7.2,
@@ -685,9 +686,141 @@ def generate_tanda4_and_jev_charts() -> None:
     )
 
 
+def prepare_tanda10_figures() -> None:
+    """Prepara las Figuras 8, 9 y 10 de tanda_10 a 300 DPI con coma decimal española."""
+    t10_fig_dir = BENCHMARK_DATA_DIR.parent / "figures" / "tanda_10"
+    if not t10_fig_dir.exists():
+        t10_fig_dir = Path(
+            r"F:\TRABAJOS\TESIS\V2\codigo_para_evaluar_sipangpt_benchmark\reports\figures\tanda_10"
+        )
+    src8 = t10_fig_dir / "curva_exactitud_comparada.png"
+    src9 = t10_fig_dir / "latencia_boxplots.png"
+    assert src8.exists(), f"Falta Figura 8 fuente: {src8}"
+    assert src9.exists(), f"Falta Figura 9 fuente: {src9}"
+
+    dst8 = FIG_DIR / "figura_8_exactitud_comparada_t10.png"
+    dst9 = FIG_DIR / "figura_9_latencia_boxplots_t10.png"
+    shutil.copyfile(src8, dst8)
+    shutil.copyfile(src9, dst9)
+    print(f"[FIGURA 8] Copiada a 300 DPI en: {dst8}")
+    print(f"[FIGURA 9] Copiada a 300 DPI en: {dst9}")
+
+    # Figura 10: Evolución Tanda 5 -> Tanda 10 bajo juez ciego gpt-6.2-astra
+    plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
+    fig, ax = plt.subplots(figsize=(10.4, 5.2), dpi=300)
+    fig.patch.set_facecolor("#FFFFFF")
+    ax.set_facecolor("#FFFFFF")
+
+    labels = [
+        "Tanda 5\nBaseline\ngemini-4-hydrogen",
+        "Tanda 6\nMultiturno +\ntopK = 8",
+        "Tanda 7\nKNN RAM + BM25\n+ RRF + vecinos",
+        "Tanda 8\nOCR visual +\nanti-recitación",
+        "Tanda 9\nFiltro resol. +\ndiversidad",
+        "Tanda 10\nAnti-contam. +\nauditoría OCR",
+    ]
+    rag_vals = [38.00, 45.00, 57.00, 67.00, 72.00, 77.00]
+    xs = np.arange(len(labels))
+
+    bars = ax.bar(
+        xs,
+        rag_vals,
+        width=0.52,
+        color="#0275D8",
+        edgecolor="white",
+        linewidth=0.8,
+        label="Sipán-STAIR (RAG) — Juez gpt-6.2-astra",
+        zorder=2,
+    )
+    ax.plot(
+        xs,
+        rag_vals,
+        color=NAVY,
+        marker="o",
+        markersize=5.5,
+        linewidth=1.8,
+        zorder=4,
+    )
+    for x, val in zip(xs, rag_vals):
+        ax.text(
+            x,
+            val + 2.4,
+            f"{val:.2f}%".replace(".", ","),
+            ha="center",
+            va="bottom",
+            fontsize=9.3,
+            fontweight="bold",
+            color=NAVY,
+            zorder=5,
+        )
+
+    ax.axhline(
+        2.00,
+        color="#D9534F",
+        linestyle="--",
+        linewidth=1.7,
+        label="Gemma-4 Fine-Tuned (línea base constante: 2,00%)",
+        zorder=3,
+    )
+    ax.text(
+        len(labels) - 0.18,
+        4.2,
+        "2,00%",
+        ha="right",
+        va="bottom",
+        fontsize=8.6,
+        fontweight="bold",
+        color="#B52B27",
+        bbox={"boxstyle": "round,pad=0.18", "facecolor": "#FFFFFF", "edgecolor": "#D9534F", "lw": 0.7},
+        zorder=5,
+    )
+
+    ax.set_xlim(-0.55, len(labels) - 0.10)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(labels, fontsize=8.4, color=TEXT_DARK)
+    ax.set_ylabel("Exactitud Fáctica Global (%)", fontsize=10.2, fontweight="bold", color=TEXT_DARK)
+    ax.set_ylim(0, 95)
+    ax.set_yticks([0, 20, 40, 60, 80])
+    ax.yaxis.set_major_formatter(FixedFormatter(["0%", "20%", "40%", "60%", "80%"]))
+    ax.tick_params(axis="y", labelsize=9.2, colors=TEXT_DARK)
+    ax.grid(axis="y", linestyle="--", alpha=0.45, color="#BDBDBD", zorder=0)
+    ax.set_axisbelow(True)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("#888888")
+    ax.spines["bottom"].set_color("#888888")
+
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.01),
+        ncol=2,
+        frameon=True,
+        edgecolor="#CCCCCC",
+        facecolor="white",
+        fontsize=9.0,
+    )
+    ax.set_title(
+        "Evolución Incremental de Exactitud Fáctica bajo Juez Ciego gpt-6.2-astra (Tandas 5 a 10)",
+        fontsize=11.6,
+        fontweight="bold",
+        color=TEXT_DARK,
+        pad=34,
+    )
+
+    fig.tight_layout()
+    out10 = FIG_DIR / "figura_10_evolucion_tandas_5_10.png"
+    fig.savefig(out10, dpi=300, bbox_inches="tight", pad_inches=0.2, facecolor="#FFFFFF")
+    plt.close(fig)
+    print(f"[FIGURA 10] Generada a 300 DPI en: {out10}")
+
+
 def main() -> None:
-    """Ejecuta la generación y preparación integral de las Figuras 2 a 11."""
+    """Ejecuta la generación y preparación integral de las Figuras 2 a 10."""
     FIG_DIR.mkdir(parents=True, exist_ok=True)
+    if "--only-tanda10" in sys.argv[1:]:
+        generate_fig4_arch_4_layers(FIG_DIR / "figura_4_arquitectura_4_capas.png")
+        prepare_tanda10_figures()
+        return
     if "--only-benchmark" in sys.argv[1:]:
         generate_tanda4_and_jev_charts()
         return
@@ -702,7 +835,7 @@ def main() -> None:
     generate_fig4_arch_4_layers(FIG_DIR / "figura_4_arquitectura_4_capas.png")
 
     export_ui_screenshots()
-    generate_tanda4_and_jev_charts()
+    prepare_tanda10_figures()
 
 
 if __name__ == "__main__":
