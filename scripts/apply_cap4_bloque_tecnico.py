@@ -1329,12 +1329,12 @@ def preflight_texts(md_path: Path) -> None:
     assert "4.5.4. Validación de usabilidad y satisfacción con usuarios finales (Escala SUS)" not in CHAPTER_4_CONTENT
     assert "4.5.5. Contrastación de las hipótesis de investigación" not in CHAPTER_4_CONTENT
 
-    # Validar citas contra las 115 referencias existentes
+    # Validar citas contra las 117 referencias existentes
     md_text = md_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     m = re.search(r"# 8\. REFERENCIAS\s*\n\n(.*?)\n---\s*\n\n# 9\. ANEXOS", md_text, flags=re.DOTALL)
     assert m is not None
     all_refs = [x.strip() for x in m.group(1).strip().split("\n\n") if x.strip()]
-    assert len(all_refs) == 115, f"Se esperaban 115 refs existentes, hay {len(all_refs)}"
+    assert len(all_refs) == 117, f"Se esperaban 117 refs existentes, hay {len(all_refs)}"
     refs_blob = "\n".join(all_refs)
 
     cited_authors = [
@@ -1376,7 +1376,7 @@ def apply_docx(path: Path) -> tuple[list[str], list[str]]:
     """Inyecta 4. a 4.5.3, Tablas 6–14, Figuras 2–11 e índices dinámicos en .docx."""
     doc = docx.Document(str(path))
     orig_refs = [p.text.strip() for p in ref_paras(doc)]
-    assert len(orig_refs) == 115
+    assert len(orig_refs) == 117
 
     # Capturar todos los marcadores _Toc actuales de Cap. 4 y 5. DISCUSIÓN
     cap4_bms_before: list[str] = []
@@ -1599,9 +1599,9 @@ def verify(docx_path: Path, md_path: Path, orig_refs: list[str], expected_bms: l
         assert bm in all_bms, f"Falta marcador {bm}"
         assert any(f"PAGEREF {bm}" in (it or "") for it in instrs), f"Falta PAGEREF {bm}"
 
-    # 5. Referencias intactas (exactamente 115)
+    # 5. Referencias intactas (exactamente 117)
     final_refs = [p.text.strip() for p in ref_paras(d)]
-    assert final_refs == orig_refs and len(final_refs) == 115
+    assert final_refs == orig_refs and len(final_refs) == 117
 
     # 6. Verificación MD
     md = md_path.read_text(encoding="utf-8")
@@ -1615,7 +1615,7 @@ def verify(docx_path: Path, md_path: Path, orig_refs: list[str], expected_bms: l
 
     print(
         "[OK] Capítulo 4 (4. a 4.5.3) inyectado en DOCX y TESIS.md: "
-        "11 figuras (300 DPI), 14 tablas APA 7, índices PAGEREF completos, 4.5.4/4.5.5 intactos y 115 referencias sin cambios."
+        "11 figuras (300 DPI), 14 tablas APA 7, índices PAGEREF completos, 4.5.4/4.5.5 intactos y 117 referencias sin cambios."
     )
 
 
@@ -1624,7 +1624,7 @@ def main() -> None:
     ws_docx = get_workspace_path(DOCUMENT_DEFAULT_NAME)
     ws_md = get_workspace_path(MARKDOWN_DEFAULT_NAME)
     preflight_texts(ws_md)
-    print("[PREFLIGHT] Textos Cap. 4 (4. a 4.5.3), 9 tablas, 10 figuras, citas (115 refs) y reglas gramaticales validados.")
+    print("[PREFLIGHT] Textos Cap. 4 (4. a 4.5.3), 9 tablas, 10 figuras, citas (117 refs) y reglas gramaticales validados.")
     if "--dry-run" in sys.argv:
         print("[DRY-RUN] Validación completada sin modificar archivos.")
         return

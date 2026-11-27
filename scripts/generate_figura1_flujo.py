@@ -340,11 +340,12 @@ def build_diagram(output_path: Path) -> None:
         6.2,
         13.8,
         15.2,
-        "PostgreSQL + pgvector",
-        "Contenedor db-prod (JSONB)\nCoseno exacto (≤ 60 cand.)\npgvector listo para HNSW\nDocker Compose + CI/CD",
+        "db-prod + Índice RAM",
+        "PostgreSQL 16 + pgvector (HNSW)\nHidratación RAM: Float32Array KNN\n+ BM25 + RRF (exacto)\nDocker Compose + CI/CD",
         facecolor="#FFFFFF",
         edgecolor=GREEN_BORDER,
         title_color=GREEN,
+        sub_size=7.3,
     )
     draw_arrow(ax, (56.3, 13.8), (57.7, 13.8), color=GREEN)
 
@@ -355,10 +356,11 @@ def build_diagram(output_path: Path) -> None:
         13.6,
         15.2,
         "Sipán-STAIR + Web",
-        "Poda ToC + Reranking\nGemini API + Next.js\nVercel AI SDK\n(API REST / SSE / RBAC)",
+        "Poda ToC + Vecinos (chunkIndex ± 1)\nFiltro resoluciones + Div. (topK = 8)\ngemini-4-hydrogen (thinking='low')\nNext.js / Vercel AI SDK / SSE / RBAC",
         facecolor="#E6F4EE",
         edgecolor=GREEN,
         title_color=GREEN,
+        sub_size=7.1,
     )
 
     # --- BIFURCACIÓN DESDE ETAPA 1 HACIA RAMA A Y RAMA B ---
@@ -390,10 +392,11 @@ def build_diagram(output_path: Path) -> None:
         19.4,
         10.5,
         "Banco Ciego (50 Casos)",
-        "Verdad terreno (Ground Truth)\n34 monoturno / 16 multiturno\nAislado del entrenamiento",
+        "Verdad terreno (Ground Truth)\n34 monoturno / 16 multiturno\nNormalizado (messages + gpt_turns[-1])",
         facecolor="#FFF9EF",
         edgecolor=AMBER,
         title_color=AMBER,
+        sub_size=7.3,
     )
     draw_arrow(ax, (87.3, 35.6), (87.3, 32.1), color=STEEL)
 
@@ -404,10 +407,11 @@ def build_diagram(output_path: Path) -> None:
         19.4,
         11.5,
         "Evaluación Automatizada",
-        "Reference-Guided\nLLM-as-a-Judge (C / P / I)\n+ TypeSafe AI Jev + Latencia",
+        "Juez Ciego Cross-Provider\ngpt-6.2-astra (Azure Responses API)\nPydantic v2 (C / P / I) + Latencia",
         facecolor=BLUE_BOX,
         edgecolor=STEEL,
         title_color=NAVY,
+        sub_size=7.3,
     )
 
     draw_box(
