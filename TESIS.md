@@ -1239,8 +1239,6 @@ León-Granizo, R. E., & León-Granizo, M. A. (2021). *Asistente virtual conversa
 
 Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. *Advances in Neural Information Processing Systems (NeurIPS 2020)*, 33, 9459–9474. https://doi.org/10.48550/arXiv.2005.11401
 
-Li, Y., Miao, Y., Krishnan, R., & Padman, R. (2026). JEV-as-a-Judge: Accept when confident, escalate when unsure. *arXiv preprint arXiv:2609.26550*. https://doi.org/10.48550/arXiv.2609.26550
-
 Lopez Huaringa, R. E., & Segura Ramos, E. J. (2023). *Chatbot con inteligencia artificial para la atención de consultas sobre grados académicos y títulos en el Instituto para la Calidad de la Educación de la USMP* [Tesis de pregrado, Universidad de San Martín de Porres]. Repositorio Académico USMP.
 
 Lorincz, J., Barišić, K., & Vlahović, V. (2026). Usability testing and the System Usability Scale effectiveness assessment on different sensing devices of prototype and live web system counterpart. *Sensors*, 26(2), Artículo 679. https://doi.org/10.3390/s26020679
@@ -1317,8 +1315,6 @@ Serrano, J., Faustino, J., Adriano, D., Pereira, R., & da Silva, M. M. (2021). A
 
 Studer, S., Bui, T. B., Drescher, C., Hanuschkin, A., Winkler, L., Peters, S., & Müller, K.-R. (2021). Towards CRISP-ML(Q): A machine learning process model with quality assurance methodology. *Machine Learning and Knowledge Extraction*, 3(2), 392–413. https://doi.org/10.3390/make3020020
 
-TypeSafe AI. (2026). *TypeSafe API reference and Jev System One decision engine documentation*. https://docs.typesafe.ai
-
 Unión Europea. (2024). Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial). *Diario Oficial de la Unión Europea*, L 2024/1689. https://data.europa.eu/eli/reg/2024/1689/oj
 
 Unsloth AI. (2024). *Unsloth: Fast and memory-efficient LLM fine-tuning with 4-bit LoRA and GGUF export* [Software de computadora]. GitHub. https://github.com/unslothai/unsloth
@@ -1330,8 +1326,6 @@ Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Ka
 Veliz Maza, J. E., & Velásquez Fernández, A. A. (2024). *Asistente virtual conversacional mediante un chatbot interactivo integrado a WhatsApp para la atención de consultas sobre procesos de gestión académica en la Universidad Nacional Pedro Ruiz Gallo* [Tesis de pregrado, Universidad Nacional Pedro Ruiz Gallo]. Repositorio Institucional UNPRG.
 
 Vercel. (2024). *Next.js App Router documentation*. Vercel Inc. https://nextjs.org/docs/app
-
-Vercel. (2026). *Vercel AI Gateway documentation*. Vercel Inc. https://vercel.com/docs/ai-gateway
 
 Voita, E., Talbot, D., Moiseev, F., Sennrich, R., & Titov, I. (2019). Analyzing multi-head self-attention: Specialized heads do the heavy lifting, the rest can be pruned. *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, 5797–5808. https://doi.org/10.18653/v1/p19-1580
 
