@@ -64,6 +64,9 @@ Este documento describe el procedimiento técnico, la arquitectura subyacente, l
   - [8.28. Hito 28: Reemplazo de Figuras 5, 6 y 7 con Capturas Limpias Anonimizadas de Origen (Sin Parches)](#828-hito-28-reemplazo-de-figuras-5-6-y-7-con-capturas-limpias-anonimizadas-de-origen-sin-parches)
   - [8.29. Hito 29: Alineación Técnica pgvector/JSONB, Declaración Formal de Apple MLX, Perplejidad, ChatML/Pydantic/NextAuth/Gateway y 113 Referencias](#829-hito-29-alineación-técnica-pgvectorjsonb-declaración-formal-de-apple-mlx-perplejidad-chatmlpydanticnextauthgateway-y-113-referencias)
   - [8.30. Hito 30: Actualización de Resumen y Abstract con Resultados Oficiales de Décima Tanda (tanda_10 y Juez Cross-Provider gpt-6.2-astra)](#830-hito-30-actualización-de-resumen-y-abstract-con-resultados-oficiales-de-décima-tanda-tanda_10-y-juez-cross-provider-gpt-62-astra)
+  - [8.31. Hito 31: Migración de Capítulo 2 (Diseño Teórico) hacia tanda_10 y Adición de Cormack et al. (2009) y Robertson y Zaragoza (2009) (115 Referencias)](#831-hito-31-migración-de-capítulo-2-diseño-teórico-hacia-tanda_10-y-adición-de-cormack-et-al-2009-y-robertson-y-zaragoza-2009-115-referencias)
+  - [8.32. Hito 32: Migración de Capítulo 3 (Diseño Metodológico), Figura 1 (300 DPI) hacia Rama B tanda_10 y Juez gpt-6.2-astra (117 Referencias)](#832-hito-32-migración-de-capítulo-3-diseño-metodológico-figura-1-300-dpi-hacia-rama-b-tanda_10-y-juez-gpt-62-astra-117-referencias)
+  - [8.33. Hito 33: Migración Integral de Capítulo 4 (Resultados 4.1–4.5.3), Figuras 4 y 8–10, Tablas 11–14, Meta-Evaluación e Hito Ético OCR](#833-hito-33-migración-integral-de-capítulo-4-resultados-41453-figuras-4-y-810-tablas-1114-meta-evaluación-e-hito-ético-ocr)
 - [9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)](#9-guía-integral-de-compatibilidad-multiplataforma-macos-y-windows)
   - [9.1. Arquitecturas de sincronización: Apple File Provider vs. Windows Cloud Files API (NTFS)](#91-arquitecturas-de-sincronización-apple-file-provider-vs-windows-cloud-files-api-ntfs)
   - [9.2. Módulo de resolución de rutas dinámicas: scripts/platform_utils.py](#92-módulo-de-resolución-de-rutas-dinámicas-scriptsplatform_utilspy)
@@ -1041,6 +1044,29 @@ Esta sección consolida la bitácora técnica de todas las fases, intervenciones
   - **Reemplazo completo de métricas previas (`tanda_4` → `tanda_10`):** Exactitud global `77,00%` (`32 C / 13 P / 5 I`; `100,00%` en *Normativa y Trámites* y `90,62%` en multiturno sin fallos `0 I`) frente a `2,00%` en Gemma-4 Fine-Tuned (`0 C / 2 P / 48 I`), brecha de `+75,00` puntos porcentuales (`38,5×` superior); reducción de alucinaciones explícitas desde `96,0%` (`48/50`) hasta `8,0%` (`4/50`, `-88,0` pp) con `90,0%` de orientación útil verificable (`45/50`); y latencia media de `12,46 s` en Sipán-STAIR frente a `11,28 s` en Gemma-4 Fine-Tuned.
   - **Suavización estilística y verificación:** Se retiraron expresiones absolutas (`"eliminando en su totalidad..."`, `"total fiabilidad..."`) conservando `[Z]`, `[X]` y `[Y]%`, con validación dual `RESUMEN` (`371` palabras) / `ABSTRACT` (`340` palabras), `0` comas Oxford, `0` em-dashes, `Drawings=11`, `Tablas=14` y `Refs=113`.
 
+### 8.31. Hito 31: Migración de Capítulo 2 (Diseño Teórico) hacia tanda_10 y Adición de Cormack et al. (2009) y Robertson y Zaragoza (2009) (115 Referencias)
+* **Script ejecutor:** `scripts/apply_cap2_tanda10.py` y sincronización en `scripts/apply_cap4_bloque_tecnico.py` (commit `5947f6f`).
+* **Fundamentación teórica y limpieza de Jev en Cap. 2:**
+  - En `2.2.2.6` se agregó un tercer párrafo fundamentando recuperación híbrida denso-léxica (`KNN + BM25`; `Robertson & Zaragoza, 2009`), Fusión Recíproca de Rangos (`RRF`; `Cormack et al., 2009`), expansión contextual de vecinos (`chunkIndex ± 1`) y diversidad documental (`Brown et al., 2025; Gao et al., 2023`).
+  - En `2.2.2.8` se eliminó el segundo párrafo dedicado a `TypeSafe AI Jev` y se sustituyó por la fundamentación estricta en `Gu et al. (2026)` sobre arbitraje ciego entre proveedores distintos (*cross-provider blind evaluation*), mitigación de *self-enhancement bias* (p. 14) y *compassion-fade bias* (p. 14), junto con meta-evaluación inter-evaluador mediante porcentaje de acuerdo y `kappa de Cohen (κ)` (p. 13).
+  - En `2.2.3` se matizaron las expresiones absolutas a *"alta fidelidad fáctica y trazabilidad normativa verificable"* y *"rigor normativo verificable"*; en `2.2.4.3` se retiró la cláusula sobre `Vercel AI Gateway`; en `2.2.4.5` se precisó la hidratación RAM en índice exacto (`Float32Array` KNN) en servidores VPS persistentes manteniendo `pgvector` habilitado para HNSW; y en `2.3.2`, `Tabla 1` y su nota `Fuente:` se retiró toda mención a Jev sustituyéndola por arbitraje ciego *cross-provider* y motor híbrido.
+  - Inserción alfabética de `Cormack et al. (2009)` y `Robertson & Zaragoza (2009)` (`113 → 115` refs) sin alterar las previas.
+
+### 8.32. Hito 32: Migración de Capítulo 3 (Diseño Metodológico), Figura 1 (300 DPI) hacia Rama B tanda_10 y Juez gpt-6.2-astra (117 Referencias)
+* **Scripts ejecutores:** `scripts/generate_figura1_flujo.py`, `scripts/apply_cap3_tanda10.py` y sincronización en `scripts/apply_cap4_bloque_tecnico.py` (commit `b41fc3f`).
+* **Actualización metodológica y diagrama de flujo:**
+  - Retiro total de menciones a `TypeSafe AI Jev`, `System One`, `Li et al. (2026)` y `Vercel AI Gateway` en `3.1`, `Tabla 2` (Fase 4), `3.3`, `Figura 1` (+ `Nota.`), `Tabla 3`, `3.5.2.c`, `3.6.1`, `3.6.2` y `3.6.4`.
+  - Actualización de la Rama B en `Tabla 2`, `3.3`, `Figura 1` y `3.6.4` hacia `tanda_10`: índice híbrido exacto en RAM (`Float32Array KNN + BM25 + RRF`) hidratado desde `db-prod` (PostgreSQL 16 con `pgvector` habilitado para HNSW), poda ToC, expansión `chunkIndex ± 1`, filtro penalizador de resoluciones, diversidad documental (`topK = 8`) y generación con `gemini-4-hydrogen` (`thinking_level='low'`).
+  - Documentación del juez independiente ciego *cross-provider* `gpt-6.2-astra` vía Azure OpenAI / OpenAI Responses API en una sola pasada con salida estructurada `Pydantic v2`, normalización del protocolo multiturno (`role="system"` preservado, historial `messages` y evaluación contra `gpt_turns[-1]`) y concordancia inter-evaluador (`κ`), regeneración e inspección visual de `figures/figura_1_flujo_sistema.png` (300 DPI) e inserción alfabética de `Microsoft (2026)` y `OpenAI (2026)` (`115 → 117` refs).
+
+### 8.33. Hito 33: Migración Integral de Capítulo 4 (Resultados 4.1–4.5.3), Figuras 4 y 8–10, Tablas 11–14, Meta-Evaluación e Hito Ético OCR
+* **Scripts ejecutores:** `scripts/generate_cap4_figures.py --only-tanda10` y `scripts/apply_cap4_tanda10.py` (commit `679f8c1`).
+* **Migración completa del bloque de resultados hacia `tanda_10`:**
+  - **Intro Cap. 4 y `4.3` (`4.3.1`–`4.3.4`):** Incorporación del *guardrail* `detectTranscriptionLaziness` y bloques `[Captura de pantalla - Interfaz]` (`4.3.1`), *query rewriter* multiturno con `recentHistory`/`expandedQuery`, `RAG_APPROVAL_RESOLUTION_PENALTY = 0,22` y `RAG_COST_TABLE_BOOST = 0,11` (`4.3.2`), e índice híbrido exacto en RAM (`Float32Array KNN + BM25 + RRF`), `RAG_MAX_CHUNKS_PER_DOC = 3`, expansión `chunkIndex ± 1`, `topK = 8` y directriz anti-contaminación en `prompts.ts` (`4.3.4`).
+  - **`4.4.1`, `Tabla 11`, `4.4.2` (`Figura 4`) y `4.4.4`:** Actualización de latencia media a `12,46 s` (`12,74 s` mediana, `17,85 s` máx.) y argumento del servidor Node.js persistente en VPS Docker indispensable para mantener residente en RAM el índice vectorial exacto evitando reconstrucción en arranques en frío y cortes de `10 s` en planes *serverless*; regeneración y reincrustación de `Figura 4` (300 DPI) con Capa 2 (`ToC + Float32Array KNN + BM25 + RRF`) y Capa 3 (`gemini-4-hydrogen (thinking: low)` + `gemini-3.1-flash-lite`); alineación de `4.4.4` a `gemini-4-hydrogen`.
+  - **`4.5.1` y `4.5.2` (`Tablas 12–13`, `Figuras 8–9`):** Documentación del juez `gpt-6.2-astra` vía Azure OpenAI Responses API (sin parámetro `temperature` expuesto; reproducibilidad mediante evaluación ciega en una pasada, `Pydantic v2` y caché por caso frente a `0,0` en Gemini históricos) y normalización multiturno (`get_inference_messages()`/`format_for_judge()`). Reescritura de `4.5.2` con `Tabla 12` en dos etapas (exploratoria `tanda_1`–`tanda_4` declarando el hallazgo crítico de `45/50` *fallbacks* silenciosos por HTTP 503 en `tanda_4` que invalidó el `99,00%` aparente; y oficial bajo `gpt-6.2-astra` `38,00% → 45,00% → 57,00% → 67,00% → 72,00% → 77,00%`), `Tabla 13` con resultados oficiales vigentes de `tanda_10` (`77,00%` RAG vs `2,00%` FT, `90,0%` útiles, `8,0%` aluc., `12,46 s` vs `11,28 s`, 5 módulos con `Normativa 100,00%` y `Monoturno 70,59%` vs `Multiturno 90,62%` con `0 fallos I`, justificando reutilización de FT `tanda_6` ante `HTTP 530`) y gráficos 300 DPI `Figura 8` y `Figura 9` de `tanda_10`.
+  - **Nueva `4.5.3` y actualización de Índices:** Retiro completo de `TypeSafe AI Jev` / `System One`, antigua `Tabla 14` y `Figura 11`, reemplazado por `4.5.3. Meta-evaluación del árbitro, dificultades técnicas resueltas y auditoría ética documental` con: (1) concordancia inter-juez (`94,00%` = `47/50`, `κ = 0,3878` y explicación de la paradoja de prevalencia de Cohen), (2) nueva `Tabla 14` con las `8` dificultades resueltas (`tanda_4`–`tanda_10`, sin menciones a `"USS"`), (3) `Figura 10` (evolución Tandas 5–10 a 300 DPI con coma decimal) y (4) auditoría ética píxel a píxel contra PDFs nativos (corrección `#23` y `7` divergencias GT vs PDF que explican `4/5` fallos `I`). Actualización sincronizada del TOC (`4.5.3`), Índice de figuras (`10` campos `PAGEREF`) e Índice de tablas (`14` campos `PAGEREF`), validando `Drawings=10`, `Tablas=14`, `Refs=117`, `Dollars=0`, `BoldProsaCap34=0` y `audit_style_grammar.py` con `0` hallazgos.
+
 ---
 
 ## 9. Guía Integral de Compatibilidad Multiplataforma (macOS y Windows)
@@ -1099,8 +1125,8 @@ pip install -r requirements.txt
 # 4. Ejecutar auditoría de estilo y directivas académicas
 python scripts\audit_style_grammar.py
 
-# 5. Aplicar o actualizar cambios
-python scripts\update_resumen_benchmark.py
+# 5. Regenerar Figura 4 y gráficos tanda_10 (opcional)
+python scripts\generate_cap4_figures.py --only-tanda10
 ```
 
 #### En macOS (Zsh / Terminal):
@@ -1119,8 +1145,8 @@ pip install -r requirements.txt
 # 4. Ejecutar auditoría de estilo
 python3 scripts/audit_style_grammar.py
 
-# 5. Aplicar o actualizar cambios
-python3 scripts/update_resumen_benchmark.py
+# 5. Regenerar Figura 4 y gráficos tanda_10 (opcional)
+python3 scripts/generate_cap4_figures.py --only-tanda10
 ```
 
 ---
@@ -1154,11 +1180,9 @@ git grep -E "(api[_-]?key|secret|token|password|bearer|ghp_)"
 Si un nuevo agente de IA o desarrollador asume la continuidad de este proyecto:
 
 1. **Revisar `agents.md`:** Leer detenidamente este documento como la fuente única de verdad operativa y metodológica.
-2. **Respetar el Límite Estricto (*Strict Boundary*) y Traspaso de Migración `tanda_4 → tanda_10`:**
-   - **Estado vigente verificado:** Capítulos 1, 2, 3 y el bloque técnico `4.1`–`4.5.3` están redactados y auditados (`11` figuras a 300 DPI, `14` tablas APA 7 y `113` referencias). Permanecen con marcador pendiente exclusivamente **`4.5.4` (Validación de usabilidad con Escala SUS)**, **`4.5.5` (Contrastación de hipótesis)** y los **Capítulos 5, 6 y 7**; no redactar ni rellenar ninguno de esos apartados sin autorización expresa del usuario ni datos empíricos verificables.
-   - **Migración en curso hacia Décima Tanda (`tanda_10`, juez *cross-provider* `gpt-6.2-astra` y motor `gemini-4-hydrogen` + `Float32Array KNN + BM25 + RRF`):**
-     - *Ya migrado a `tanda_10`:* `RESUMEN` y `ABSTRACT` en Páginas Preliminares (commit `3eadf48`, `scripts/update_resumen_benchmark.py`).
-     - *Pendiente de migrar a `tanda_10` (según `F:\TRABAJOS\TESIS\V2\codigo_para_evaluar_sipangpt_benchmark\README.md`, `data/results/tanda_10` y `reports/figures/tanda_10`):* Capítulos 1, 2, 3 y 4 (`4.1`–`4.5.3`, tablas comparativas `Tabla 12`–`13` y gráficos de benchmark `Figura 8`–`9`), que actualmente conservan cifras y arquitectura de la etapa histórica `tanda_4` (`99,00%` vs. `5,00%`, `gemini-3.8-flash`).
+2. **Respetar el Límite Estricto (*Strict Boundary*) y Traspaso Tras Migración Completa a `tanda_10`:**
+   - **Estado vigente verificado:** Páginas Preliminares (`RESUMEN`/`ABSTRACT`, `TOC`, Índices `Fig:10`/`Tab:14`), **Capítulos 1, 2, 3 y el bloque técnico `4.1`–`4.5.3`** están completamente redactados, migrados a **`tanda_10`** (juez *cross-provider* `gpt-6.2-astra` vía Azure OpenAI Responses API y motor `gemini-4-hydrogen` + `Float32Array KNN + BM25 + RRF` + expansión `chunkIndex ± 1`, con `10` figuras a 300 DPI, `14` tablas APA 7 y `117` referencias). Permanecen con marcador pendiente exclusivamente **`4.5.4` (Validación de usabilidad con Escala SUS)**, **`4.5.5` (Contrastación de hipótesis)** y los **Capítulos 5, 6 y 7**; no redactar ni rellenar ninguno de esos apartados sin autorización expresa del usuario ni datos empíricos verificables.
+   - **Pendientes opcionales futuros (bajo solicitud explícita del usuario):** reemplazo de `Figura 5` (`figures/figura_5_ui_chat_citas.png`) con captura generada por `gemini-4-hydrogen` mostrando sus 8 citas RAG y depuración final de referencias no citadas en Capítulo 8 (`Li et al., 2026`, `TypeSafe AI, 2026`, `Vercel, 2026`) al cerrar el documento.
 3. **Mantener la Sincronía Espejo Dual y Seguridad Previa:** Comprobar que no existan archivos temporales de bloqueo `~$...`, crear `.backup.docx` antes de modificar y replicar exactamente cada cambio entre `TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx` y `TESIS.md`.
-4. **Ejecutar los Auditores de Estilo y Consistencia:** Antes de finalizar cualquier turno, correr `python scripts/audit_style_grammar.py` (0 comas Oxford, 0 guiones largos, 0 citas numéricas) y, siempre que se altere contenido o citas del Capítulo 4, validar adicionalmente con `python scripts/apply_cap4_bloque_tecnico.py --dry-run` y comprobar ausencia de negritas inline en prosa corrida y signos `$` en `.docx`.
+4. **Ejecutar los Auditores de Estilo y Consistencia:** Antes de finalizar cualquier turno, correr `python scripts/audit_style_grammar.py` (`0` comas Oxford, `0` guiones largos, `0` citas numéricas) y verificar ausencia de negritas inline en prosa corrida de Cap. 3–4, `0` signos `$` en `.docx`, orden alfabético estricto de `8. REFERENCIAS` y conteo íntegro de dibujos, tablas y campos `PAGEREF`.
 5. **Generar Commits Semánticos y Recordar Actualización en Word:** Confirmar cada hito de avance en Git con mensajes atómicos y descriptivos (`feat(...)`, `fix(...)`, `docs(...)`) sin rastrear `.pdf` ni `.backup.docx`, y recordar siempre al usuario presionar `Ctrl + E` → `F9` (*Actualizar toda la tabla*) al reabrir el archivo en Word.
