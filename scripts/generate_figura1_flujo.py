@@ -177,8 +177,8 @@ def build_diagram(output_path: Path) -> None:
 
     # Banners superiores de las 3 grandes etapas
     draw_banner(ax, 1.8, 50.5, 19.6, 3.8, "1. Ingesta y Normalización", NAVY)
-    draw_banner(ax, 24.8, 50.5, 48.2, 3.8, "2. Flujo Experimental Dual (Edge vs. Producción RAG)", STEEL)
-    draw_banner(ax, 76.4, 50.5, 21.8, 3.8, "3. Evaluación Comparativa Dual", GREEN)
+    draw_banner(ax, 24.8, 50.5, 48.2, 3.8, "2. Flujo Experimental de 3 Vías (LoRA, Control Zero-Shot y RAG)", STEEL)
+    draw_banner(ax, 76.4, 50.5, 21.8, 3.8, "3. Evaluación (2 Etapas + SUS)", GREEN)
 
     # --- ETAPA 1: INGESTA DOCUMENTAL ---
     stage1_bg = FancyBboxPatch(
@@ -233,9 +233,9 @@ def build_diagram(output_path: Path) -> None:
 
     # --- ETAPA 2 - RAMA A (EDGE FINE-TUNING) ---
     lane_a = FancyBboxPatch(
-        (24.8, 29.0),
+        (24.8, 31.5),
         48.2,
-        19.8,
+        17.3,
         boxstyle="round,pad=0.3,rounding_size=1.0",
         facecolor=AMBER_BG,
         edgecolor=AMBER_BORDER,
@@ -245,7 +245,7 @@ def build_diagram(output_path: Path) -> None:
     ax.add_patch(lane_a)
     ax.text(
         48.9,
-        46.9,
+        47.1,
         "Rama A: Ajuste Fino LoRA Local (Nodo Edge Apple Silicon M4)",
         ha="center",
         va="center",
@@ -258,37 +258,37 @@ def build_diagram(output_path: Path) -> None:
     draw_box(
         ax,
         26.1,
-        31.2,
+        32.5,
         13.8,
-        13.2,
+        12.6,
         "Fábrica ShareGPT",
-        "400 diálogos JSONL\nCuotas 70% / 30%\n(350 Train / 50 Test)",
+        "400 diálogos JSONL\nCuotas 70% / 30%\n(350 Train / 50 Dev)",
         facecolor="#FFFFFF",
         edgecolor=AMBER_BORDER,
         title_color=AMBER,
     )
-    draw_arrow(ax, (40.3, 37.8), (41.7, 37.8), color=AMBER)
+    draw_arrow(ax, (40.3, 38.8), (41.7, 38.8), color=AMBER)
 
     draw_box(
         ax,
         42.1,
-        31.2,
+        32.5,
         13.8,
-        13.2,
+        12.6,
         "Fine-Tuning LoRA",
         "Unsloth / Apple MLX\nLoRA Gemma-4-E2B-it\nMemoria Unificada M4",
         facecolor="#FFFFFF",
         edgecolor=AMBER_BORDER,
         title_color=AMBER,
     )
-    draw_arrow(ax, (56.3, 37.8), (57.7, 37.8), color=AMBER)
+    draw_arrow(ax, (56.3, 38.8), (57.7, 38.8), color=AMBER)
 
     draw_box(
         ax,
         58.1,
-        31.2,
+        32.5,
         13.6,
-        13.2,
+        12.6,
         "GGUF Q4_K_M + Ollama",
         "Inferencia local Nodo M4\nExposición Zero Trust\n(Cloudflare Tunnels)",
         facecolor="#FFF3E0",
@@ -296,11 +296,45 @@ def build_diagram(output_path: Path) -> None:
         title_color=AMBER,
     )
 
+    # --- ETAPA 2 - CONTROL ZERO-SHOT (ABLACIÓN CETERIS PARIBUS) ---
+    control_band = FancyBboxPatch(
+        (24.8, 23.5),
+        48.2,
+        6.1,
+        boxstyle="round,pad=0.3,rounding_size=1.0",
+        facecolor="#EEF3F8",
+        edgecolor=BORDER_GRAY,
+        linewidth=1.3,
+        zorder=1,
+    )
+    ax.add_patch(control_band)
+    ax.text(
+        48.9,
+        27.7,
+        "Control Zero-Shot (Ablación Ceteris Paribus)",
+        ha="center",
+        va="center",
+        fontsize=8.7,
+        fontweight="bold",
+        color=NAVY,
+        zorder=4,
+    )
+    ax.text(
+        48.9,
+        25.2,
+        "gemini-4-hydrogen (thinking_level='low') sin RAG ni manuales · Aísla el aporte causal de Sipán-STAIR",
+        ha="center",
+        va="center",
+        fontsize=7.6,
+        color=TEXT_DARK,
+        zorder=4,
+    )
+
     # --- ETAPA 2 - RAMA B (SIPÁN-STAIR RAG VPS) ---
     lane_b = FancyBboxPatch(
         (24.8, 4.0),
         48.2,
-        22.0,
+        17.9,
         boxstyle="round,pad=0.3,rounding_size=1.0",
         facecolor=GREEN_BG,
         edgecolor=GREEN_BORDER,
@@ -310,7 +344,7 @@ def build_diagram(output_path: Path) -> None:
     ax.add_patch(lane_b)
     ax.text(
         48.9,
-        24.0,
+        20.4,
         "Rama B: Arquitectura Sipán-STAIR RAG (Producción VPS OVHcloud)",
         ha="center",
         va="center",
@@ -323,56 +357,57 @@ def build_diagram(output_path: Path) -> None:
     draw_box(
         ax,
         26.1,
-        6.2,
+        5.1,
         13.8,
-        15.2,
+        13.6,
         "Árbol ToC Canónico",
         "Document.tocTree\nChunking con breadcrumbs\nEmbeddings densos\n(Gemini Embedding)",
         facecolor="#FFFFFF",
         edgecolor=GREEN_BORDER,
         title_color=GREEN,
+        sub_size=7.4,
     )
-    draw_arrow(ax, (40.3, 13.8), (41.7, 13.8), color=GREEN)
+    draw_arrow(ax, (40.3, 11.9), (41.7, 11.9), color=GREEN)
 
     draw_box(
         ax,
         42.1,
-        6.2,
+        5.1,
         13.8,
-        15.2,
+        13.6,
         "db-prod + Índice RAM",
         "PostgreSQL 16 + pgvector (HNSW)\nHidratación RAM: Float32Array KNN\n+ BM25 + RRF (exacto)\nDocker Compose + CI/CD",
         facecolor="#FFFFFF",
         edgecolor=GREEN_BORDER,
         title_color=GREEN,
-        sub_size=7.3,
+        sub_size=7.1,
     )
-    draw_arrow(ax, (56.3, 13.8), (57.7, 13.8), color=GREEN)
+    draw_arrow(ax, (56.3, 11.9), (57.7, 11.9), color=GREEN)
 
     draw_box(
         ax,
         58.1,
-        6.2,
+        5.1,
         13.6,
-        15.2,
+        13.6,
         "Sipán-STAIR + Web",
         "Poda ToC + Vecinos (chunkIndex ± 1)\nFiltro resoluciones + Div. (topK = 8)\ngemini-4-hydrogen (thinking='low')\nNext.js / Vercel AI SDK / SSE / RBAC",
         facecolor="#E6F4EE",
         edgecolor=GREEN,
         title_color=GREEN,
-        sub_size=7.1,
+        sub_size=6.9,
     )
 
     # --- BIFURCACIÓN DESDE ETAPA 1 HACIA RAMA A Y RAMA B ---
     draw_orthogonal_arrow(
         ax,
-        [(20.6, 11.8), (22.8, 11.8), (22.8, 37.8), (25.7, 37.8)],
+        [(20.6, 11.8), (22.8, 11.8), (22.8, 38.8), (25.7, 38.8)],
         color=NAVY,
         lw=1.5,
     )
     draw_arrow(ax, (20.6, 11.8), (25.7, 11.8), color=NAVY, lw=1.5)
 
-    # --- ETAPA 3: EVALUACIÓN COMPARATIVA DUAL ---
+    # --- ETAPA 3: EVALUACIÓN DE 3 VÍAS EN 2 ETAPAS + SUS ---
     stage3_bg = FancyBboxPatch(
         (76.4, 4.0),
         21.8,
@@ -391,12 +426,13 @@ def build_diagram(output_path: Path) -> None:
         36.0,
         19.4,
         10.5,
-        "Banco Ciego (50 Casos)",
-        "Verdad terreno (Ground Truth)\n34 monoturno / 16 multiturno\nNormalizado (messages + gpt_turns[-1])",
+        "Baterías (50 Dev + 25 Held-Out)",
+        "Dev: 50 casos (34 mono / 16 multi)\nHeld-Out: 25 vírgenes (Jaccard ≤ 0,238)\nNormalizado (messages + gpt_turns[-1])",
         facecolor="#FFF9EF",
         edgecolor=AMBER,
         title_color=AMBER,
-        sub_size=7.3,
+        title_size=8.2,
+        sub_size=6.9,
     )
     draw_arrow(ax, (87.3, 35.6), (87.3, 32.1), color=STEEL)
 
@@ -406,12 +442,13 @@ def build_diagram(output_path: Path) -> None:
         20.2,
         19.4,
         11.5,
-        "Evaluación Automatizada",
-        "Juez Ciego Cross-Provider\ngpt-6.2-astra (Azure Responses API)\nPydantic v2 (C / P / I) + Latencia",
+        "Arbitraje Ciego (3 Vías)",
+        "Juez Cross-Provider gpt-6.2-astra\nAzure Responses API + Pydantic v2\nC / P / I + Alucinaciones + Latencia",
         facecolor=BLUE_BOX,
         edgecolor=STEEL,
         title_color=NAVY,
-        sub_size=7.3,
+        title_size=8.8,
+        sub_size=7.2,
     )
 
     draw_box(
@@ -427,18 +464,25 @@ def build_diagram(output_path: Path) -> None:
         title_color=GREEN,
     )
 
-    # Conexiones Rama A y Rama B hacia Evaluación
-    # Rama A -> Banco Ciego (recto superior)
-    draw_arrow(ax, (72.1, 41.2), (77.2, 41.2), color=AMBER, lw=1.5)
-    # Rama B -> Banco Ciego (sube por carril intermedio x=74.5 sin cruzar A)
+    # Conexiones Rama A, Control Zero-Shot y Rama B hacia Evaluación
+    # Rama A -> Baterías (recto superior)
+    draw_arrow(ax, (72.1, 41.5), (77.2, 41.5), color=AMBER, lw=1.5)
+    # Control Zero-Shot -> Baterías (carril x=74.1)
     draw_orthogonal_arrow(
         ax,
-        [(72.1, 17.5), (74.5, 17.5), (74.5, 37.8), (77.2, 37.8)],
+        [(73.3, 26.5), (74.1, 26.5), (74.1, 39.5), (77.2, 39.5)],
+        color=BORDER_GRAY,
+        lw=1.4,
+    )
+    # Rama B -> Baterías (carril x=75.2 sin cruzar A ni Control)
+    draw_orthogonal_arrow(
+        ax,
+        [(72.1, 15.0), (75.2, 15.0), (75.2, 37.5), (77.2, 37.5)],
         color=GREEN,
         lw=1.5,
     )
     # Rama B (Plataforma Web desplegada) -> Validación con Usuarios SUS
-    draw_arrow(ax, (72.1, 11.2), (77.2, 11.2), color=GREEN, lw=1.5)
+    draw_arrow(ax, (72.1, 10.5), (77.2, 10.5), color=GREEN, lw=1.5)
 
     # Nota inferior discreta de borde
     ax.text(
