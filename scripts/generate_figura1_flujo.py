@@ -376,11 +376,11 @@ def build_diagram(output_path: Path) -> None:
         13.8,
         13.6,
         "db-prod + Índice RAM",
-        "PostgreSQL 16 + pgvector (HNSW)\nHidratación RAM: Float32Array KNN\n+ BM25 + RRF (exacto)\nDocker Compose + CI/CD",
+        "PostgreSQL 16 (JSONB; pgvector prov.)\nRAM (< 10 MB): Float32Array KNN\n+ BM25 + RRF (100% exacto)\nDocker Compose + CI/CD",
         facecolor="#FFFFFF",
         edgecolor=GREEN_BORDER,
         title_color=GREEN,
-        sub_size=7.1,
+        sub_size=6.8,
     )
     draw_arrow(ax, (56.3, 11.9), (57.7, 11.9), color=GREEN)
 

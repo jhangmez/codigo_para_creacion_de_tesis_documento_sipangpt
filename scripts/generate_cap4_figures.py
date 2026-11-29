@@ -393,7 +393,7 @@ def generate_fig4_arch_4_layers(out_path: Path) -> None:
     _draw_box(
         ax, 54.0, 33.2, 40.0, 10.6,
         "Contenedor Base de Datos: db-prod",
-        "PostgreSQL 16 + Extensión pgvector (CREATE EXTENSION vector)\nTablas Prisma 7.9.1: Document (tocTree JSONB), DocumentChunk,\nConversation, Message, MessageCitation, TokenUsageLog y UserUsage",
+        "PostgreSQL 16 (JSONB; extensión pgvector provisionada)\nTablas Prisma 7.9.1: Document (tocTree JSONB), DocumentChunk,\nConversation, Message, MessageCitation, TokenUsageLog y UserUsage",
         "#FFFFFF", GREEN_BORDER, GREEN, title_size=8.7, sub_size=7.35, title_y_ratio=0.78, sub_y_ratio=0.36,
     )
 
