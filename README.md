@@ -33,16 +33,16 @@ El sistema resuelve las limitaciones de edición remota en Word Online y provee 
    - Partición formal en secciones independientes: preliminares con pie vacío (sin foliación visible en portada) y cuerpo capitular desvinculado (`is_linked_to_previous = False`) con campo dinámico nativo `PAGE` reiniciando en página 1 desde la Introducción.
 4. **Tabla de Contenidos (TOC) e Índices Dinámicos Automatizados:**
    - Contenedor Structured Document Tag (`<w:sdt>`) con instrucción de campo `TOC \o "1-3" \h \z \u` y tabulación derecha con puntos guía fijada a 15,0 cm (`8504 dxa`), erradicando desbordes de línea en títulos largos.
-   - Índice de Figuras (`10` entradas con campos dinámicos `PAGEREF _RefFig1..10`) e Índice de Tablas (`14` entradas con campos `PAGEREF _RefTab1..14`) vinculados a títulos APA 7 en dos líneas sin nivel de esquema (`outlineLvl`).
+   - Índice de Figuras (`12` entradas con campos dinámicos `PAGEREF _RefFig1..12`) e Índice de Tablas (`20` entradas del cuerpo con campos `PAGEREF _RefTab1..20`, más `8` tablas APA 7 de anexos `A1`–`F2`).
 5. **Auditoría Estricta de Normas Académicas y Estilo en Español:**
    - **0 comas de Oxford:** Erradicación del vicio anglosajón de coma previa a conjunción copulativa (`", y"` / `", e"`).
    - **0 guiones largos o em-dashes (`—`):** Normalización a paréntesis o comas explicativas para evitar inconsistencias tipográficas.
    - **0 citas numéricas entre corchetes:** Adhesión estricta al sistema autor-año de las normas APA 7ma edición.
-   - **0 negritas inline en prosa corrida y 0 residuos LaTeX (`$`):** Cumplimiento de la sección 6.22 de APA 7 en todos los párrafos narrativos, limpieza de sintaxis `$...$` en el `.docx` y coma decimal española uniforme en texto, tablas y gráficos.
+   - **0 negritas inline en prosa corrida y 0 residuos LaTeX (`$`):** Cumplimiento de la sección 6.22 de APA 7 en todos los párrafos narrativos, limpieza de sintaxis `$...$` en el `.docx`, subíndices reales OpenXML (`κ_lin` / `κ_quad`), signo multiplicador (`×`) y coma decimal española uniforme en texto, tablas y gráficos.
 6. **Gestión Dinámica de Referencias:**
-   - Compilación y ordenamiento alfabético automatizado (con normalización Unicode de tildes y política de solo-inserción) de **117 fuentes bibliográficas** consolidadas en el Capítulo 8 (antecedentes nacionales e internacionales, bases teóricas de Transformers/RAG híbrido `KNN + BM25 + RRF` (`Robertson & Zaragoza, 2009`; `Cormack et al., 2009`)/*LLM-as-a-Judge* `cross-provider`/SUS/ShareGPT/ChatML/Apple MLX/Pydantic v2/NextAuth v5, Azure OpenAI / OpenAI Responses API (`Microsoft, 2026`; `OpenAI, 2026`), infraestructura real Docker/GHCR/Cloudflare/OVHcloud, literatura Open Access 2024–2026 de calidad de servicio/satisfacción, encuesta `Gu et al. (2026)`, fundamentos STAIR `Kumar et al. (2026)`/`Majri (2026)` y marcos metodológicos CRISP-ML(Q)/CRISP-ML(QS)/Kanban), aplicando sangría francesa de 1,27 cm (0,5 pulg.) e interlineado 1.5.
+   - Compilación y ordenamiento alfabético automatizado (con normalización Unicode de tildes, alineación izquierda y política de solo-inserción) de **116 fuentes bibliográficas** consolidadas en el Capítulo 8 (incluyendo retiro de referencias históricas no citadas `Li et al., 2026`, `TypeSafe AI, 2026` y `Vercel, 2026`, e incorporación de `Feinstein & Cicchetti, 1990` y `Landis & Koch, 1977`, además de `Cormack et al., 2009`, `Robertson & Zaragoza, 2009`, `Microsoft, 2026`, `OpenAI, 2026`, `Gu et al., 2026`, `Kumar et al., 2026`, `Majri, 2026`, infraestructura Docker/GHCR/Cloudflare/OVHcloud y CRISP-ML(Q)/CRISP-ML(QS)/Kanban), aplicando sangría francesa de 1,27 cm (0,5 pulg.) e interlineado 1.5.
 7. **Pipeline Programático de Figuras 300 DPI y Tablas APA 7:**
-   - Generación automatizada de **10 figuras a 300 DPI** (`figures/figura_1..10`) a partir de arquitectura del sistema, telemetría real de entrenamiento (`trainer_state.json`), capturas UI limpias y anonimizadas desde origen (`--only-ui`, sin parches) y resultados oficiales vigentes de **`tanda_10`** bajo juez independiente `gpt-6.2-astra` (`figura_8_exactitud_comparada_t10.png`, `figura_9_latencia_boxplots_t10.png` y `figura_10_evolucion_tandas_5_10.png`), junto con **14 tablas APA 7** calibradas al ancho útil de 15,0 cm.
+   - Integración de **12 figuras a 300 DPI** en el manuscrito (`figures/figura_1..7`, `figura_8_ablacion_exactitud_3vias.png`, `figura_9_ablacion_latencia_3vias.png`, `figura_10_heldout_exactitud_3vias.png`, `figura_11_heldout_latencia_3vias.png` y `figura_10_evolucion_tandas_5_10.png` como **Figura 12**), cubriendo arquitectura del sistema, telemetría LoRA (`trainer_state.json`), capturas UI limpias anonimizadas desde origen, ablación *ceteris paribus* de tres vías en *Dev* (`N = 50`) y validación ciega final *Held-Out* (`N = 25`), junto con **28 tablas APA 7** (`20` en el cuerpo + `8` en los Anexos A–F) calibradas al ancho útil de 15,0 cm.
 
 ---
 
@@ -57,7 +57,7 @@ codigo_para_creacion_de_tesis_documento_sipangpt/
 ├── agents.md                 # Guía de operación, lecciones aprendidas y bitácora técnica para agentes IA
 ├── TESIS.md                  # Versión completa del documento de tesis en formato Markdown
 ├── TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx # Documento oficial de tesis en formato Word
-├── figures/                  # Figuras oficiales a 300 DPI generadas programáticamente (Figuras 1–10)
+├── figures/                  # Figuras oficiales a 300 DPI (Figuras 1–12 activas en el manuscrito e históricos)
 │   ├── figura_1_flujo_sistema.png
 │   ├── figura_2_curvas_perdida_lora.png
 │   ├── figura_3_gradiente_y_lr_lora.png
@@ -65,9 +65,11 @@ codigo_para_creacion_de_tesis_documento_sipangpt/
 │   ├── figura_5_ui_chat_citas.png
 │   ├── figura_6_ui_admin_ingesta.png
 │   ├── figura_7_ui_politicas_rag.png
-│   ├── figura_8_exactitud_comparada_t10.png
-│   ├── figura_9_latencia_boxplots_t10.png
-│   └── figura_10_evolucion_tandas_5_10.png
+│   ├── figura_8_ablacion_exactitud_3vias.png
+│   ├── figura_9_ablacion_latencia_3vias.png
+│   ├── figura_10_heldout_exactitud_3vias.png
+│   ├── figura_11_heldout_latencia_3vias.png
+│   └── figura_10_evolucion_tandas_5_10.png # Figura 12 (Tandas 5–10)
 └── scripts/                  # Scripts de automatización, generación gráfica y auditoría multiplataforma
     ├── __init__.py
     ├── platform_utils.py     # Detección de rutas OneDrive, backup y guardado dual (macOS/Windows)
@@ -104,6 +106,25 @@ codigo_para_creacion_de_tesis_documento_sipangpt/
     ├── apply_cap2_tanda10.py # Migración Cap. 2 a tanda_10 (KNN+BM25+RRF, vecinos, RAM, Gu et al., limpieza Jev, +2 refs -> 115)
     ├── apply_cap3_tanda10.py # Migración Cap. 3 y Fig. 1 a Rama B tanda_10 y juez gpt-6.2-astra (+2 refs -> 117)
     ├── apply_cap4_tanda10.py # Migración integral Cap. 4 (4.1–4.5.3), Fig. 4/8–10, Tablas 11–14, meta-evaluación y auditoría OCR
+    ├── clean_refs_tanda10.py # Depuración de referencias no citadas en Cap. 8 (117 -> 114)
+    ├── apply_obs_alucinacion_auditoria.py # Desdoble tasa de fallos vs. alucinación (Asgari et al.) y 11/23 casos en 4.5.3
+    ├── apply_obs_3_a_6.py    # Feinstein y Cicchetti (1990) (114 -> 115 refs), cronología 4.5.3, cuotas 68%/32% y Nota Fig. 5
+    ├── apply_obs_7_a_9.py    # Compactación Resumen/Abstract a 1 página y limpieza de prosa RAG (4.3.2 y 4.3.4)
+    ├── apply_pulido_apa7_final.py # Alineación izquierda en 8. Referencias y retiro de constantes en prosa
+    ├── apply_obs_sustentacion.py # 6 ajustes de sustentación (LoRA vs. RAG, SUS/muestra, 4.2.3, 1.1 y Wh en 4.2.1)
+    ├── apply_justificacion_paradigmas_2227.py # Justificación de contraste LoRA vs. RAG en 2.2.2.7
+    ├── apply_micro_detalles_finales.py # Pulido conceptual 2.2.2.7, razonamiento integrado 4.4.1 y espejo Tabla 5/9
+    ├── apply_matiz_sft_452_453.py # Precisiones metodológicas sobre SFT compacto (350 diálogos / unseen domain facts)
+    ├── apply_integridad_dataset_hf.py # Integridad data.jsonl/Parquet (0/400 errores) y aislamiento de hf_loader.py
+    ├── apply_ablacion_heldout_abc.py # Ablación 3 vías y Held-Out (N = 25) en Resumen, Cap. 2 y Cap. 3 (+ Fig. 1)
+    ├── apply_puntos_41_32_43.py # Métricas IR (Tabla 15), meta-evaluación humana + Landis y Koch (1977) (-> 116 refs) y TCO
+    ├── apply_puntos_31_42_51.py # Precisión GT sintético vs. verbatim (3.1), pgvector provisionado < 10 MB RAM y alcance FRT
+    ├── apply_cierre_cap4_ablacion_heldout.py # Cierre Cap. 4: 4.5.2 (3 vías), nueva 4.5.3 Held-Out, Tablas 14–20 y Figuras 8–12
+    ├── apply_pulido_final_cap4.py # Casos #1/#4/#7 en 4.5.2, limpieza 'banco ciego' y tipografía × / subíndices κ
+    ├── apply_pulido_ir_h1.py # Document-Level Chunk P@K en Tabla 17, Article-Level Full Recall@8 y alineación H1/Tabla 1
+    ├── apply_fuga_semantica_y_blindaje_454.py # Fuga semántica gemini-embedding-2 (0,8259 / 80,00%), sensibilidad 75%/76,32% y blindaje 4.5.4
+    ├── apply_microajustes_pre_fase4.py # Arquitecturas candidatas (2.2.2.7), pipeline integral (4.3.2), Landis & Koch (4.5.4) y Ollama/M4
+    ├── apply_anexos_a_f.py   # Redacción completa de Anexos A–F (8 tablas APA 7, Prisma, HF anonimizado, registros 50 + 25)
     └── evidence_tools/       # Utilidades de procesamiento de evidencia científica bibliográfica
         ├── __init__.py
         ├── scan_topics.py
@@ -176,17 +197,17 @@ python3 scripts/generate_cap4_figures.py --only-tanda10
 
 | Sección de la Tesis | Estado | Contenido Incorporado |
 | :--- | :---: | :--- |
-| **Páginas Preliminares** | ✅ Completo (`tanda_10`) | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, **Resumen (`371` palabras)** y **Abstract (`340` palabras)** actualizados con las métricas oficiales de **`tanda_10`** (juez ciego *cross-provider* `gpt-6.2-astra` en Azure OpenAI y motor Sipán-STAIR optimizado con `gemini-4-hydrogen` + `Float32Array KNN + BM25 + RRF` + expansión de vecinos: `77,00%` vs. `2,00%`, `90,0%` útiles, alucinaciones `96,0% → 8,0%`, latencia `12,46 s` vs. `11,28 s`), Índice General automático (`TOC`), Índice de Figuras (`10` campos `PAGEREF _RefFig1..10`) e Índice de Tablas (`14` campos `PAGEREF _RefTab1..14`). |
-| **Capítulo 1: Introducción** | ✅ Completo | 1.1 Síntesis de la situación problemática, 1.2 Formulación del problema, 1.3 Hipótesis de la investigación (general y específicas contrastables), 1.4 Objetivos (general y 5 específicos), 1.5 Justificación cuatridimensional (teórica, práctica, social ODS y ambiental Green AI) y 1.6 Estructura del informe (armonizada a 7 capítulos). |
-| **Capítulo 2: Antecedentes (2.1)** | ✅ Completo | 25 estudios empíricos cuantitativos categorizados formalmente en 10 Nacionales y 15 Internacionales, con métricas inferenciales/descriptivas y párrafo de cierre de brecha científica. |
-| **Capítulo 2: Bases Teóricas y Variables (2.2 y 2.3)** | ✅ Completo (`tanda_10`) | Redacción íntegra de las Bases Teóricas (2.2): recuperación híbrida denso-léxica `KNN + BM25 + RRF` (`Robertson & Zaragoza, 2009`; `Cormack et al., 2009`) con expansión de vecinos (`chunkIndex ± 1`) y diversidad documental en `2.2.2.6`, arbitraje ciego *cross-provider* y meta-evaluación inter-evaluador (`Gu et al., 2026`, *self-enhancement bias*, *compassion-fade bias*, porcentaje de acuerdo y `kappa de Cohen (κ)`) en `2.2.2.8` y `2.3.2`, hidratación en memoria RAM (`Float32Array` KNN) sobre PostgreSQL VPS con `pgvector` para HNSW en `2.2.4.5`, retiro completo de Jev/Vercel AI Gateway en `2.2.2.8`, `2.2.4.3`, `2.3.2` y `Tabla 1`, suavización de afirmaciones absolutas en `2.2.3`, perplejidad/ShareGPT/ChatML (`2.2.2.5`), `Apple MLX` (`2.2.3.1`), `AdamW 8 bits`/Cut Cross-Entropy (`2.2.3.3`), `NextAuth v5` (`2.2.4.3`), CRISP-ML(Q)/CRISP-ML(QS) y Kanban (`2.2.4.8`), Operacionalización (`2.3`) y `Tabla 1` unificada APA 7. |
-| **Capítulo 3: Metodología** | ✅ Completo (`tanda_10`) | Redacción integral (`3.1`–`3.6.5`): diseño cuasi-experimental de contrastación pareada (`N = 50`), Rama B `tanda_10` (índice híbrido exacto en RAM `Float32Array KNN + BM25 + RRF` hidratado desde `db-prod` PostgreSQL 16 con `pgvector` habilitado para HNSW, poda ToC, expansión `chunkIndex ± 1`, filtro de resoluciones, diversidad documental `topK = 8` y generación `gemini-4-hydrogen` con `thinking_level='low'`), juez independiente ciego *cross-provider* `gpt-6.2-astra` vía Azure OpenAI / OpenAI Responses API con salida `Pydantic v2`, normalización del protocolo multiturno (`role="system"`, `messages`, `gpt_turns[-1]`) y concordancia inter-evaluador, **Figura 1** regenerada (300 DPI), retiro completo de Jev/Vercel AI Gateway en `3.1`–`3.6.4` y `Tablas 2–3`, ciclos CRISP-ML(Q)/CRISP-ML(QS), Kanban WIP y aspectos éticos (**Tablas 2–5** APA 7). |
-| **Capítulo 4: Resultados** | 🟡 En progreso (`4.1`–`4.5.3` migrado a `tanda_10`; pendientes `4.5.4` y `4.5.5`) | Bloque técnico (`4.1`–`4.5.3`) completamente migrado a **`tanda_10`**, sin negritas inline en prosa y auditado: `4.3` (`detectTranscriptionLaziness`, bloques `[Captura de pantalla - Interfaz]`, *query rewriter* multiturno, `RAG_APPROVAL_RESOLUTION_PENALTY = 0,22`, `RAG_COST_TABLE_BOOST = 0,11`, RAM `Float32Array KNN + BM25 + RRF`, `RAG_MAX_CHUNKS_PER_DOC = 3`, `chunkIndex ± 1`, `topK = 8` y directriz anti-contaminación en `prompts.ts`), `4.4.1`/`Tabla 11` (latencia media `12,46 s` y servidor Node.js persistente para mantener el índice exacto en RAM evitando arranques en frío y cortes de `10 s`), `4.4.2`/`Figura 4` regenerada (300 DPI), `4.4.4` (`gemini-4-hydrogen`), `4.5.1` (`gpt-6.2-astra` Responses API sin `temperature` expuesto + `get_inference_messages()`/`format_for_judge()`), `4.5.2` (`Tabla 12` en dos fases incluyendo hallazgo crítico `45/50` fallback Tanda 4 y evolución `38,00% → 77,00%`, `Tabla 13` oficial `tanda_10` `77,00%` vs `2,00%` y multiturno `90,62%` con `0 I`, reutilización auditable FT `tanda_6` ante `HTTP 530`, **Figuras 8–9** a 300 DPI) y nueva `4.5.3` (*Meta-evaluación del árbitro, dificultades técnicas resueltas y auditoría ética documental*: concordancia `94,00%` / `κ = 0,3878` y paradoja de prevalencia, `Tabla 14` con 8 dificultades resueltas, **Figura 10** evolución Tandas 5–10 y auditoría píxel a píxel contra PDFs nativos `#23` + 7 divergencias GT vs. PDF). Pendientes `4.5.4` (Escala SUS con usuarios finales) y `4.5.5` (Contrastación de hipótesis). |
-| **Capítulo 5: Discusión** | ⏳ Borrador | Estructura lista para contrastación una vez completados 4.5.4 y 4.5.5. |
-| **Capítulo 6: Conclusiones** | ⏳ Borrador | Estructura lista para síntesis de objetivos e hipótesis. |
-| **Capítulo 7: Recomendaciones** | ⏳ Borrador | Estructura lista para directivas de trabajo futuro. |
-| **Capítulo 8: Referencias** | ✅ Actualizado | **117 fuentes bibliográficas** rigurosamente formateadas en APA 7ma edición con sangría francesa y orden alfabético estricto (sumando `Cormack et al., 2009`, `Robertson & Zaragoza, 2009`, `Microsoft, 2026` y `OpenAI, 2026` en política de solo-inserción). |
-| **Anexos** | ✅ Actualizado | Estructura definida de Anexos A a G e incorporación transcrita y depurada del Anexo H (Guía de entrevista diagnóstica aplicada al personal de operaciones de TI). |
+| **Páginas Preliminares** | ✅ Completo (`tanda_10` + `Held-Out`) | Portada institucional UNPRG, Aprobación, Dedicatoria, Agradecimientos, **Resumen** y **Abstract** compactados a 1 página cada uno con ablación de tres vías en *Dev* (`N = 50`: `77,00%` RAG vs. `11,00%` *Zero-Shot* vs. `2,00%` LoRA) y prueba ciega *Held-Out* (`N = 25`: `68,00%` vs. `8,00%` vs. `2,00%`), Índice General automático (`TOC`), Índice de Figuras (`12` campos `PAGEREF _RefFig1..12`) e Índice de Tablas (`20` campos `PAGEREF _RefTab1..20`). |
+| **Capítulo 1: Introducción** | ✅ Completo | 1.1 Síntesis de la situación problemática, 1.2 Formulación del problema, 1.3 Hipótesis (con `H1` alineada a consultas Tier-0/Tier-1 frente al piso diagnóstico de `5` a `10` min dentro de una dispersión asistencial de hasta `72 h`, más `Nota aclaratoria`), 1.4 Objetivos (general y 5 específicos), 1.5 Justificación cuatridimensional y 1.6 Estructura del informe (7 capítulos). |
+| **Capítulo 2: Antecedentes (2.1)** | ✅ Completo | 25 estudios empíricos cuantitativos categorizados en 10 Nacionales y 15 Internacionales, con métricas inferenciales/descriptivas y párrafo de cierre de brecha científica. |
+| **Capítulo 2: Bases Teóricas y Variables (2.2 y 2.3)** | ✅ Completo (`tanda_10`) | 19 subsecciones teóricas (`2.2.1.1`–`2.2.4.8`), justificación de contraste LoRA vs. RAG frente a preentrenamiento, *Long-Context Prompt Stuffing* y GraphRAG (`2.2.2.7`), almacenamiento `JSONB` hidratado en RAM `< 10 MB` con `pgvector` provisionado para escalabilidad futura (`2.2.4.5`), operacionalización (`2.3`) en dos etapas (`Dev` `N = 50` + *Held-Out* `N = 25`) y **`Tabla 1`** APA 7 unificada. |
+| **Capítulo 3: Metodología** | ✅ Completo (`tanda_10` + `Held-Out`) | Diseño cuasi-experimental con ablación *ceteris paribus* de tres vías en dos etapas (`Dev` `N = 50` + *Held-Out* `N = 25`), auditoría de fuga semántica con `gemini-embedding-2` (coseno máx. `0,8259` vs. *Dev*, `80,00%` de capítulos padre disjuntos, Jaccard `≤ 0,238`) en `3.5.2.c`, juez `gpt-6.2-astra`, **Figura 1** (300 DPI) y **`Tablas 2–5`** (con `Tabla 4` de 6 columnas). |
+| **Capítulo 4: Resultados** | 🟡 En progreso (`4.1`–`4.5.4` completos; pendientes `4.5.5` SUS y `4.5.6` Hipótesis) | Bloque técnico integral (`4.1`–`4.5.4`) con **`Tablas 6–20`** y **`Figuras 2–12`** a 300 DPI, cero negritas en prosa: TCO productivo (`Tabla 12`), progresión oficial (`Tabla 13`), ablación 3 vías en *Dev* (`4.5.2`, `Tabla 14`, **Figuras 8–9**), nueva **`4.5.3`** *Held-Out* `N = 25` (`Tabla 15`, `Tabla 16`, **Figuras 10–11**, sensibilidad `75,00%`–`76,32%` sin inflación, métricas IR en **`Tabla 17`** con `Doc-Chunk P@K` y `Article-Level Full Recall@8 = 35,71%`) y **`4.5.4`** (auditoría interna anti-inflación de `gpt-6.2-astra`, `Tablas 18–19` con subíndices reales `κ_lin`/`κ_quad`, `Tabla 20` con 8 dificultades y restablecimiento Ollama/M4, **Figura 12** y auditoría OCR). Pendientes **`4.5.5`** (Escala SUS) y **`4.5.6`** (Contrastación de hipótesis). |
+| **Capítulo 5: Discusión** | ⏳ Borrador | Estructura reservada para Fase 5 tras completar `4.5.5` y `4.5.6`. |
+| **Capítulo 6: Conclusiones** | ⏳ Borrador | Estructura reservada para síntesis de objetivos e hipótesis. |
+| **Capítulo 7: Recomendaciones** | ⏳ Borrador | Estructura reservada para directivas de trabajo futuro. |
+| **Capítulo 8: Referencias** | ✅ Actualizado | **116 fuentes bibliográficas** en APA 7ma edición con sangría francesa `1,27 cm`, alineación izquierda y orden alfabético estricto (incluyendo `Feinstein & Cicchetti, 1990` y `Landis & Koch, 1977`). |
+| **Anexos** | 🟡 Casi completo (`A–F` y `H` completos; pendiente `G`) | **`Anexos A` (`A.1`–`A.4`) a `F`** completos con **`8` tablas APA 7 (`Tabla A1` a `Tabla F2`)**: 4 repositorios GitHub (`A`), topología y `12` rutas web/API (`B`), diccionario Prisma completo de `23` tablas y `9` *enums* (`C`), manual operativo (`D`), enlaces anonimizados en Hugging Face (`jhangmez/sipangpt-V2` y `jhangmez/sipangpt-gemma-4-e2b-it-gguf`) con cláusula de no oficialidad y transferibilidad (`E`), registro completo `50` casos *Dev* + `25` casos *Held-Out* (`F`) y **`Anexo H`** completo; solo pendiente **`Anexo G`** (Cuestionario SUS). |
 
 ---
 
