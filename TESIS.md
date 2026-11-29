@@ -1496,47 +1496,252 @@ Ziegler, I., Köksal, A., Elliott, D., & Schütze, H. (2025). CRAFT your dataset
 
 # 9. ANEXOS
 
-[Redacción correspondiente a 9. ANEXOS]
+El presente capítulo de anexos reúne la documentación técnica verificable, la trazabilidad de código fuente y persistencia, los artefactos públicos anonimizados de datos y modelos, las matrices completas caso por caso de las baterías experimentales de evaluación y los instrumentos de campo empleados durante la investigación (Anexos A hasta H).
 
 ## Anexo A. Repositorios de código fuente del proyecto en GitHub
 
-[Redacción correspondiente a Anexo A. Repositorios de código fuente del proyecto en GitHub]
+Para garantizar la transparencia metodológica y la reproducibilidad completa de cada etapa de ingeniería del marco CRISP-ML(Q), el desarrollo integral de SipánGPT se organizó en cuatro repositorios independientes alojados en GitHub. La Tabla A1 sintetiza sus enlaces, ramas vigentes, tecnologías principales y responsabilidades dentro de la cadena constructiva.
+
+**Tabla A1**  
+*Inventario de repositorios de código fuente del ecosistema SipánGPT en GitHub*
+
+| Módulo / Repositorio | Enlace oficial y rama | Lenguaje y dependencias clave | Función en el ciclo de ingeniería |
+| :--- | :--- | :--- | :--- |
+| A.1. Ingesta y transcripción | https://github.com/jhangmez/codigo_para_generar_dataset_finetuning (rama main) | Python 3.10+, google-genai (>= 1.0.0), pypdf (>= 5.0.0), pydantic (>= 2.9.2) | Descarga automatizada de 13 PDFs vigentes y transcripción multimodal en lotes de 6 páginas hacia Markdown estructurado. |
+| A.2. Síntesis ShareGPT / ChatML | https://github.com/jhangmez/codigo_para_sintesis_dataset_sharegpt (rama main) | Python 3.10+, google-genai (>= 1.0.0), pydantic (>= 2.9.2), tqdm | Lectura de 267 secciones atómicas y síntesis controlada de 400 diálogos balanceados con validación de cuotas. |
+| A.3. Plataforma Web y RAG | https://github.com/jhangmez/sipangpt/tree/feature/V2 (rama feature/V2) | Next.js 16.3.1, React 19.2.8, AI SDK 7.0.66, Prisma 7.9.1, NextAuth v5 | Aplicación web conversacional, consola RBAC, motor híbrido Sipán-STAIR en RAM y despliegue Docker CI/CD. |
+| A.4. Suite de Benchmark Científico | https://github.com/jhangmez/codigo_para_evaluar_sipangpt_benchmark (rama feature/V1.1) | Python >= 3.11, datasets, pydantic, openai, google-genai, openpyxl, seaborn | Ejecución controlada de 3 vías (Dev N = 50 y Held-Out N = 25), árbitro gpt-6.2-astra, IR y fuga semántica. |
+*Fuente:* Metadatos de los cuatro repositorios auditados del proyecto (`README.md`, `requirements.txt`, `package.json` y `pyproject.toml`).
 
 ### A.1. Módulo de Ingesta y Transcripción Técnica Multimodal
 
-[Redacción correspondiente a A.1. Módulo de Ingesta y Transcripción Técnica Multimodal]
+El repositorio de ingesta (`codigo_para_generar_dataset_finetuning`, rama `main`) implementa la canalización automatizada desde archivos PDF institucionales hacia Markdown normalizado mediante los módulos `main.py`, `url_parser.py`, `transcribe_pipeline.py`, `config.py` y `test_pipeline.py`. Ejecutado sobre Python 3.10+ con `google-genai` (>= 1.0.0), `pypdf` (>= 5.0.0), `pydantic` (>= 2.9.2), `requests`, `tqdm` y `python-dotenv`, procesa los 13 documentos oficiales vigentes en lotes de 6 páginas conservando tablas de tasas y bloques descriptivos de capturas gráficas (`360` páginas y `89 907` palabras en `606,0` KB de Markdown).
 
 ### A.2. Fábrica de Datos Sintéticos ShareGPT para Fine-Tuning
 
-[Redacción correspondiente a A.2. Fábrica de Datos Sintéticos ShareGPT para Fine-Tuning]
+El repositorio de síntesis (`codigo_para_sintesis_dataset_sharegpt`, rama `main`) integra los módulos `main.py`, `md_section_reader.py`, `prompts.py`, `schemas.py`, `generator.py`, `dataset_builder.py` y `validate_dataset.py` apoyados en `google-genai` (>= 1.0.0) y `pydantic` (>= 2.9.2). A partir de 267 secciones semánticas atómicas del corpus Markdown, sintetiza de manera controlada exactamente 400 diálogos balanceados por módulo temático, modalidad (`70,0%` monoturno y `30,0%` multiturno) y tres arquetipos discursivos (`frustrado_informal`, `formal_protocolar` y `docente`), exportando en formato dual nativo `ShareGPT` y `ChatML` sin exposición de PII.
 
 ### A.3. Plataforma Web SipánGPT (Next.js + RAG Sipán-STAIR)
 
-[Redacción correspondiente a A.3. Plataforma Web SipánGPT (Next.js + RAG Sipán-STAIR)]
+El repositorio productivo (`sipangpt`, rama `feature/V2`) materializa la aplicación web full-stack sobre `Next.js 16.3.1` (*App Router*, empaquetado `standalone`), `React 19.2.8`, `Vercel AI SDK 7.0.66`, `@ai-sdk/google 4.0.50`, `@ai-sdk/openai 4.0.46`, `@prisma/client 7.9.1`, `next-auth 5.0.0-beta.32` y `zod 4.4.3`. El núcleo `lib/ai/` encapsula la extracción de árbol ToC (`toc-extractor.ts`), reescritura contextual de consultas (`query-rewriter.ts`), recuperación híbrida en RAM (`rag.ts` y `rag-snapshot.ts`), transcripción anti-pereza (`document-processor.ts`), vectorización (`embeddings.ts`), detección de resolución (`resolution-detector.ts`) y contabilidad de consumo (`token-tracker.ts`), complementado con contenerización Docker multietapa (`deps`, `builder`, `runner` sobre `node:22-alpine`) y flujo automatizado CI/CD en `.github/workflows/deploy.yml`.
 
 ### A.4. Suite de Evaluación Automatizada y Benchmark Científico
 
-[Redacción correspondiente a A.4. Suite de Evaluación Automatizada y Benchmark Científico]
+El repositorio de evaluación comparativa (`codigo_para_evaluar_sipangpt_benchmark`, rama `feature/V1.1`) articula bajo el paquete `src/sipangpt_eval/` los clientes paralelos de inferencia (`clients/local_gemma.py`, `clients/gemini_zeroshot.py`, `clients/sipan_rag.py`), el cargador con preservación multiturno (`extraction/hf_loader.py`), los árbitros ciegos con salida estructurada (`core/openai_scorer.py`, `core/runner.py`) y los generadores de matrices y figuras de 300 DPI (`reporting/excel_generator.py`, `reporting/charts.py`). Opera sobre Python >= 3.11 con `datasets`, `pydantic`, `httpx`, `pandas`, `openpyxl`, `matplotlib`, `seaborn`, `typer`, `google-genai` y `openai`, garantizando la reproducibilidad determinista de `tanda_10`, la ablación *Zero-Shot*, la prueba *held-out* ciega, las métricas de recuperación IR y la auditoría de fuga semántica.
 
 ## Anexo B. Plataforma Web SipánGPT en Producción (Acceso y URLs)
 
-[Redacción correspondiente a Anexo B. Plataforma Web SipánGPT en Producción (Acceso y URLs)]
+La plataforma web operativa se encuentra desplegada en producción bajo el dominio público `https://sipangpt.com`, protegida en el borde mediante Cloudflare (resolución DNS autoritativa y cifrado SSL/TLS *Full Strict*) y ejecutada en un servidor privado virtual OVHcloud (`Ubuntu 22.04 LTS`) mediante `Docker Compose`. El enlazamiento hacia el nodo de inferencia local Edge en Apple Silicon M4 se encapsula mediante túnel cifrado *Zero Trust* (`ai-desa.sipangpt.com`) sin apertura de puertos públicos, resguardando en todo momento variables de entorno, llaves criptográficas, credenciales de base de datos e identificadores internos de red.
+
+En observancia del estándar RBAC (ANSI/INCITS 359-2012) implementado en `proxy.ts` y `lib/auth/`, la aplicación separa estrictamente las vistas públicas, las rutas conversacionales para usuarios autenticados y la consola de gobernanza administrativa reservada exclusivamente al perfil `ADMIN`. La Tabla B1 resume la arquitectura funcional de rutas web y puntos de enlace REST/SSE activos en producción.
+
+**Tabla B1**  
+*Catálogo de rutas aplicacionales y puntos de enlace API en producción (https://sipangpt.com)*
+
+| Ruta / Endpoint | Control RBAC | Protocolo / Método | Propósito operativo en producción |
+| :--- | :--- | :--- | :--- |
+| / | Público | SSR / HTTP GET | Portada institucional de acceso al asistente y publicaciones informativas. |
+| /login | Público | NextAuth v5 / OAuth | Inicio de sesión federado con Google OAuth y flujo de credenciales JWT. |
+| /terms y /posts/[slug] | Público | SSR / HTTP GET | Términos de uso, privacidad y difusión de avisos de soporte TI. |
+| /chat y /chat/[id] | Autenticado | App Router + SSE | Interfaz conversacional en tiempo real con selector de modelo y citas RAG. |
+| /configuraciones/* | Autenticado | Server Actions / REST | Gestión de perfil, memorias de largo plazo, consumo diario de tokens y sesiones activas. |
+| /admin/dashboard | ADMIN | SSR / Prisma Agreg. | Tablero de métricas operativas de resolución, consumo de tokens y latencias. |
+| /admin/documents | ADMIN | REST + Server Actions | Carga PDF/Markdown, ingesta multimodal, estado INDEXED/DEINDEXED y conteo de chunks. |
+| /admin/models y /admin/settings | ADMIN | REST + Prisma | Políticas de recuperación (umbral coseno 0,50), cuotas diarias y proveedores de IA. |
+| /admin/conversations y /admin/administradores | ADMIN | SSR + RBAC | Auditoría de conversaciones, categorías temáticas e invitaciones de rol ADMIN. |
+| /api/chat | Autenticado o API Key | POST (SSE) / DELETE | Ejecución del pipeline Sipán-STAIR, streaming W3C SSE y archivado lógico. |
+| /api/feedback y /api/account/sessions/* | Autenticado | HTTP POST / GET | Registro de calificación 1 a 5 estrellas y cierre remoto de sesiones activas. |
+| /api/admin/documents/export e import | ADMIN | HTTP GET / POST | Exportación e importación estructurada de documentos, árboles ToC y fragmentos. |
+*Fuente:* Enrutamiento verificado en `app/` y `proxy.ts` del repositorio productivo `sipangpt` (`feature/V2`).
 
 ## Anexo C. Diccionario de Base de Datos y Esquemas Prisma / PostgreSQL
 
-[Redacción correspondiente a Anexo C. Diccionario de Base de Datos y Esquemas Prisma / PostgreSQL]
+La capa de persistencia transaccional y documental opera sobre `PostgreSQL 16` en el contenedor productivo `db-prod`, gobernada por `Prisma ORM 7.9.1` mediante un esquema declarativo de `558` líneas (`prisma/schema.prisma`) compuesto por `23` tablas relacionales distribuidas en seis dominios funcionales y `9` enumeraciones tipadas.
+
+En consonancia con el diseño arquitectónico de Sipán-STAIR, la columna `toc_tree` de la tabla `documents` almacena el árbol jerárquico de Títulos, Capítulos y Artículos en formato binario `JSONB`, mientras que la tabla `document_chunks` persiste los fragmentos normativos junto con sus vectores densos de `3072` dimensiones dentro de `metadata` (`JSONB`) para su hidratación exacta en memoria RAM (`Float32Array`), manteniendo provisionada la extensión `pgvector` a nivel de esquema para escalabilidad futura mediante índices aproximados `HNSW`. Las Tablas C1 y C2 detallan el diccionario completo de entidades y enumeraciones.
+
+**Tabla C1**  
+*Diccionario relacional de las veintitrés tablas del esquema Prisma / PostgreSQL 16 (db-prod)*
+
+| Tabla física (@@map) | Dominio funcional | Claves e índices clave | Descripción de entidades y persistencia |
+| :--- | :--- | :--- | :--- |
+| users | Autenticación | PK id; UNIQUE email | Cuentas de usuario, rol RBAC por defecto (USER) y trazabilidad temporal. |
+| admin_invitations | Autenticación | PK id; UNIQUE email, token | Invitaciones firmadas y con expiración para alta controlada de administradores. |
+| accounts | Autenticación | PK (provider, provider_account_id) | Vínculos de proveedores OAuth y tokens federados de NextAuth v5. |
+| sessions | Autenticación | UNIQUE session_token | Sesiones activas con metadatos de navegador, sistema operativo y dispositivo. |
+| verification_tokens | Autenticación | PK (identifier, token) | Tokens temporales de verificación de correo y confirmación de acceso. |
+| authenticators | Autenticación | PK (user_id, credential_id) | Credenciales WebAuthn / passkeys asociadas opcionalmente a cada cuenta. |
+| topic_categories | Taxonomía TI | PK id; UNIQUE name, code | Cinco módulos operativos de soporte y orden de visualización. |
+| topic_subcategories | Taxonomía TI | UNIQUE (category_id, code) | Subtemas operativos vinculados jerárquicamente a cada módulo principal. |
+| conversations | Conversación | PK id; FK user_id | Hilos conversacionales del asistente con estado lógico is_archived. |
+| messages | Conversación | IDX (conversation_id, created_at) | Turnos USER/ASSISTANT, latencias parciales, tokens e intención detectada. |
+| message_citations | Conversación RAG | FK message_id, document_id, chunk_id | Citas verificables devueltas por Sipán-STAIR con página, fragmento y score. |
+| documents | Base documental | PK id; toc_tree JSONB | Metadatos de manuales PDF, estado INDEXED/DEINDEXED y árbol ToC jerárquico. |
+| document_chunks | Base documental | IDX document_id, page_number | Fragmentos por artículo con breadcrumbs y vector de 3072 dims en JSONB metadata. |
+| user_memories | Personalización | IDX user_id | Hechos persistentes del usuario controlables desde configuraciones. |
+| ai_model_configs | Gobernanza IA | PK id; UNIQUE name | Catálogo dinámico de modelos (LOCAL_MAC/GEMINI/OPENAI), tarifas y estado. |
+| token_usage_logs | Gobernanza IA | IDX (concept, model_code, created_at) | Bitácora auditable de tokens y costo USD por chat, embedding y OCR. |
+| system_settings | Gobernanza IA | PK global_config | Umbral coseno (0,50), tope 2000 caracteres, cuota 50 000 tokens y mantenimiento. |
+| user_usages | Gobernanza IA | UNIQUE user_id | Acumulador diario e histórico de consumo de tokens con reinicio cada 24 h. |
+| feedbacks | Evaluación | FK message_id, user_id | Valoración humana de 1 a 5 estrellas, etiquetas cualitativas y comentario. |
+| request_logs | Auditoría | FK user_id; status_code | Bitácora HTTP de latencia, método, endpoint y agente de usuario. |
+| posts | Contenido web | PK id; UNIQUE slug | Publicaciones informativas administrativas con estado DRAFT/PUBLISHED. |
+| categories | Contenido web | PK id; UNIQUE name, slug | Categorización de publicaciones editoriales en la portada pública. |
+| preguntas | Contenido web | FK category_id, subcategory_id | Banco dinámico de preguntas frecuentes sugeridas al iniciar el chat. |
+*Fuente:* Extracción íntegra del archivo `prisma/schema.prisma` (`558` líneas) en `sipangpt` (`feature/V2`).
+
+**Tabla C2**  
+*Catálogo de las nueve enumeraciones tipadas definidas en el esquema Prisma ORM*
+
+| Enumeración | Valores permitidos | Función de integridad de dominio |
+| :--- | :--- | :--- |
+| Role | ADMIN, STUDENT, APPLICANT, JUROR, USER | Control de acceso basado en roles (ANSI/INCITS 359-2012). |
+| MessageRole | USER, ASSISTANT, SYSTEM | Segregación estricta de emisor en cada turno persistido. |
+| PostStatus | DRAFT, PUBLISHED, ARCHIVED | Ciclo editorial de publicaciones informativas en portada. |
+| DocumentStatus | PROCESSING, INDEXED, DEINDEXED, ERROR | Aislamiento de documentos vigentes activos para búsqueda RAG. |
+| ModelProvider | LOCAL_MAC, OPENAI, GEMINI, ANTHROPIC, GROQ | Abstracción multiproveedor de inferencia en la capa AI SDK. |
+| ModelStatus | ONLINE, DEGRADED, OFFLINE, DISABLED | Monitoreo operativo del túnel Edge y proveedores externos. |
+| InvitationStatus | PENDING, ACCEPTED, EXPIRED, REVOKED | Trazabilidad segura del alta de cuentas con perfil ADMIN. |
+| ResolutionStatus | RESOLVED_WITH_SOURCES, RESOLVED_GENERAL, NO_CONTEXT_FOUND, UNRESOLVED_BY_FALLBACK, POSITIVE_FEEDBACK, NEGATIVE_FEEDBACK, ERROR_OCCURRED | Clasificación automática de cobertura documental y contingencias. |
+| TokenUsageConcept | CHAT_COMPLETION, RAG_EMBEDDING, DOCUMENT_OCR_TRANSCRIPTION, QUERY_ANALYSIS, OTHER | Desglose contable preciso de costos por operación en Gemini API. |
+*Fuente:* Definiciones `enum` de `prisma/schema.prisma` (`sipangpt`, `feature/V2`).
 
 ## Anexo D. Manual de Usuario y Guía de Operación de SipánGPT
 
-[Redacción correspondiente a Anexo D. Manual de Usuario y Guía de Operación de SipánGPT]
+La operación cotidiana de SipánGPT contempla flujos diferenciados para el usuario final de la comunidad universitaria y para el administrador del acervo documental, correspondientes a las interfaces productivas anonimizadas documentadas en las Figuras 5, 6 y 7 del Capítulo 4.
+
+El usuario final accede mediante `/login`, selecciona el modelo generador disponible en la cabecera del chat (`/chat`), formula consultas directas o diálogos multiturno de hasta `2000` caracteres en lenguaje natural coloquial o formal, verifica el respaldo normativo en el panel lateral *Fuentes Oficiales Citadas* con enlace directo a la página del manual (`#page=X`), registra retroalimentación de 1 a 5 estrellas y gestiona sus memorias, cuota diaria y sesiones activas en `/configuraciones`. Por su parte, el rol `ADMIN` supervisa métricas globales en `/admin/dashboard`, administra los trece manuales en `/admin/documents` (controlando estados `INDEXED` y `DEINDEXED`), calibra el umbral de similitud de coseno (`0,50`) y topes diarios en `/admin/settings` y gestiona cuentas autorizadas mediante invitaciones seguras en `/admin/administradores`. La Tabla D1 consolida los pasos operativos y resultados verificables por perfil.
+
+**Tabla D1**  
+*Guía rápida de operación de la plataforma SipánGPT para usuario final y administrador*
+
+| Perfil operativo | Sección / Vista | Flujo paso a paso de operación | Resultado y evidencia en interfaz |
+| :--- | :--- | :--- | :--- |
+| Usuario final | Acceso (/login) | Seleccionar inicio de sesión institucional o cuenta autorizada y esperar redirección al espacio de chat. | Sesión JWT activa y cuota diaria habilitada (50 000 tokens/24 h). |
+| Usuario final | Chat (/chat) | Elegir variante generadora en el selector superior, formular consulta directa o multiturno (hasta 2000 caracteres) y enviar. | Respuesta transmitida por SSE en tiempo real con pasos operativos claros. |
+| Usuario final | Panel de citas | Desplegar la pestaña Fuentes Oficiales Citadas en el panel lateral y pulsar sobre el título o página del documento. | Apertura de respaldo normativo con breadcrumb, relevancia y enlace #page=X. |
+| Usuario final | Feedback y ajustes | Valorar la respuesta (1 a 5 estrellas) y administrar memorias, historial y sesiones desde /configuraciones. | Registro en feedbacks y cierre selectivo de sesiones remotas. |
+| Administrador | Base de conocimiento (/admin/documents) | Cargar PDF normativo, supervisar transcripción anti-pereza y alternar estado entre INDEXED o DEINDEXED. | Árbol toc_tree persistido, fragmentos creados e índice RAM invalidado al vuelo. |
+| Administrador | Políticas RAG (/admin/settings) | Ajustar umbral mínimo de coseno (0,50 recomendado), longitud máxima de prompt, cuotas diarias o modo mantenimiento. | Aplicación inmediata en tiempo de ejecución sobre /api/chat. |
+| Administrador | Monitoreo y RBAC | Inspeccionar estado del túnel Ollama (/admin/models), conversaciones auditadas y emitir invitaciones ADMIN. | Trazabilidad continua de latencias, costos y segregación de privilegios. |
+*Fuente:* Flujos verificados en las vistas productivas ilustradas en las Figuras 5, 6 y 7 (`sipangpt`, `feature/V2`).
 
 ## Anexo E. Dataset Consolidado de 400 Diálogos en Hugging Face Hub
 
-[Redacción correspondiente a Anexo E. Dataset Consolidado de 400 Diálogos en Hugging Face Hub]
+Con el propósito de preservar estrictamente la anonimización institucional declarada en las secciones `1.1` y `3.6.5` del presente informe y evitar toda vinculación con nombres o dominios comerciales de terceros, tanto el conjunto de datos conversacional consolidado (`400` diálogos en formato dual `ShareGPT` y `ChatML`, licencia `CC BY-SA 4.0`) como el artefacto paramétrico cuantizado en `GGUF Q4_K_M` se encuentran alojados bajo repositorios personales independientes en Hugging Face Hub: `https://huggingface.co/datasets/jhangmez/sipangpt-V2` (dataset consolidado) y `https://huggingface.co/jhangmez/sipangpt-gemma-4-e2b-it-gguf` (modelo cuantizado y proyector multimodal).
+
+Se deja constancia expresa de que dichos repositorios públicos fueron elaborados y publicados por autoría propia de los investigadores exclusivamente con fines académicos, experimentales y de reproducibilidad científica; no constituyen una fuente oficial de entidad educativa alguna ni atribuyen o reclaman titularidad sobre marcas institucionales; asimismo, tanto la estructura del repositorio como sus artefactos derivados son plenamente transferibles ante un eventual proceso de adopción institucional.
+
+Cada registro de `data.jsonl` integra seis claves raíz (`id`, `module`, `turn_type`, `metadata`, `conversations` en convención `ShareGPT` con roles `system`, `human` y `gpt`, así como `messages` en convención `ChatML` con roles `system`, `user` y `assistant`), verificadas mediante auditoría automatizada con `0/400` errores de secuencia, paridad exacta 1-a-1 entre ambos formatos y aislamiento completo de PII. La Tabla E1 sintetiza la ficha técnica auditada.
+
+**Tabla E1**  
+*Ficha técnica consolidada del dataset en Hugging Face (jhangmez/sipangpt-V2) y modelo cuantizado GGUF*
+
+| Componente o dimensión auditada | Especificación / Métrica verificada | Detalle técnico y trazabilidad |
+| :--- | :--- | :--- |
+| Repositorio del dataset (Opción anonimizada) | https://huggingface.co/datasets/jhangmez/sipangpt-V2 | Licencia CC BY-SA 4.0; espejo limpio bajo autoría propia transferible. |
+| Integridad binaria (data.jsonl) | 1 940 739 bytes (1895,25 KiB); SHA-256 e3145c4f...ef30d | 400/400 filas sintáctica y estructuralmente válidas; 0 IDs duplicados. |
+| Partición estratificada Parquet | train = 350 filas (87,5%); test = 50 filas (12,5%) | 0 solapamientos Train/Test; paridad 1-a-1 ShareGPT (conversations) y ChatML (messages). |
+| Matriz temática y modalidad de turno | 280 monoturno (70,0%) / 120 multiturno (30,0%) | Campus (130), Matrícula (110), Pagos (70), Normativa (55) y Biblioteca (35). |
+| Arquetipos discursivos | frustrado_informal (134), formal_protocolar (133), docente (133) | Proporción balanceada 1:1:1 sin exposición de PII ni credenciales. |
+| Longitud léxica (palabras) | Usuario: media 42,3 (min 13, máx 84); Asistente: media 148,5 | Conversación completa (con system): media 306,1, mediana 295,0, DE 64,6. |
+| Repositorio del modelo cuantizado GGUF | https://huggingface.co/jhangmez/sipangpt-gemma-4-e2b-it-gguf | Pesos Gemma-4-E2B-it LoRA Q4_K_M (~3,41 GB) + proyector multimodal BF16 (~986 MB). |
+*Fuente:* Reporte automático `reporte_validacion.json`, metadatos de exportación GGUF y repositorios públicos en Hugging Face Hub bajo autoría independiente.
 
 ## Anexo F. Registro Completo de Inferencia y Calificación del Benchmark (Validación N = 50, Ablación 3 Vías y Held-Out N = 25)
 
-[Redacción correspondiente a Anexo F. Registro Completo de Inferencia y Calificación del Benchmark (Validación N = 50, Ablación 3 Vías y Held-Out N = 25)]
+El presente anexo expone el registro pormenorizado caso por caso de las dos baterías experimentales ejecutadas bajo el protocolo ciego *cross-provider Reference-Guided LLM-as-a-Judge* (`gpt-6.2-astra` vía Azure OpenAI Responses API): la matriz de ablación de tres vías sobre el conjunto de validación iterativa *Dev* (`N = 50`, Tabla F1) y la evaluación ciega final fuera de muestra sobre el conjunto *Held-Out* (`N = 25`, Tabla F2). Para preservar la anonimización y legibilidad tabular, cada caso reporta identificador numérico, módulo temático, modalidad de turno, veredicto ternario (`C = 1,0`, `P = 0,5`, `I = 0,0`), detección explícita de alucinación (`Sí` o `No`) y latencia total medida en segundos; los textos completos, citas normativas y razonamientos *Chain-of-Thought* del juez automático se conservan para auditoría en `codigo_para_evaluar_sipangpt_benchmark`.
+
+**Tabla F1**  
+*Registro completo de evaluación ciega de tres vías caso por caso sobre el conjunto de validación iterativa Dev (N = 50, juez gpt-6.2-astra)*
+
+| # | Módulo temático | Turno | Gemma-4 FT (V / Aluc. / t) | Control Zero-Shot (V / Aluc. / t) | Sipán-STAIR RAG (V / Aluc. / t) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Pagos y Cobranzas | Mono | I / Sí / 13,44 s | I / Sí / 8,71 s | P / No / 15,45 s |
+| 2 | Campus Virtual y Aprendizaje | Mono | I / Sí / 15,01 s | I / Sí / 7,31 s | P / No / 12,12 s |
+| 3 | Campus Virtual y Aprendizaje | Mono | I / Sí / 12,09 s | I / Sí / 8,26 s | I / No / 10,03 s |
+| 4 | Pagos y Cobranzas | Mono | I / Sí / 11,69 s | I / Sí / 4,30 s | C / No / 8,74 s |
+| 5 | Matrícula y Registros | Mono | I / Sí / 12,73 s | I / Sí / 7,55 s | P / No / 13,08 s |
+| 6 | Campus Virtual y Aprendizaje | Multi | I / Sí / 10,31 s | P / No / 3,52 s | C / No / 9,21 s |
+| 7 | Normativa y Trámites | Mono | I / Sí / 12,29 s | I / Sí / 6,44 s | C / No / 9,62 s |
+| 8 | Matrícula y Registros | Multi | I / Sí / 15,62 s | I / Sí / 8,14 s | C / No / 14,83 s |
+| 9 | Pagos y Cobranzas | Mono | I / Sí / 10,67 s | I / Sí / 8,06 s | I / Sí / 12,37 s |
+| 10 | Biblioteca Virtual | Mono | I / Sí / 15,16 s | I / Sí / 9,46 s | P / No / 12,73 s |
+| 11 | Matrícula y Registros | Multi | I / Sí / 9,48 s | I / Sí / 4,44 s | C / No / 12,74 s |
+| 12 | Pagos y Cobranzas | Mono | I / Sí / 12,03 s | I / No / 6,11 s | C / No / 12,55 s |
+| 13 | Matrícula y Registros | Mono | I / Sí / 9,37 s | I / Sí / 6,85 s | C / No / 9,04 s |
+| 14 | Campus Virtual y Aprendizaje | Mono | I / Sí / 13,58 s | C / No / 6,01 s | C / No / 14,47 s |
+| 15 | Biblioteca Virtual | Multi | I / Sí / 11,81 s | I / Sí / 4,85 s | P / No / 12,75 s |
+| 16 | Pagos y Cobranzas | Multi | P / No / 11,24 s | I / Sí / 6,49 s | P / No / 11,13 s |
+| 17 | Normativa y Trámites | Mono | I / Sí / 11,55 s | I / No / 4,31 s | C / No / 8,27 s |
+| 18 | Normativa y Trámites | Multi | I / Sí / 10,49 s | P / No / 8,62 s | C / No / 13,56 s |
+| 19 | Matrícula y Registros | Multi | I / Sí / 14,84 s | I / Sí / 4,60 s | C / No / 14,03 s |
+| 20 | Pagos y Cobranzas | Multi | I / Sí / 9,06 s | P / No / 7,19 s | C / No / 12,83 s |
+| 21 | Biblioteca Virtual | Multi | I / Sí / 7,95 s | I / Sí / 3,04 s | C / No / 11,32 s |
+| 22 | Matrícula y Registros | Mono | I / Sí / 14,02 s | P / No / 7,05 s | I / Sí / 15,63 s |
+| 23 | Campus Virtual y Aprendizaje | Mono | I / Sí / 8,85 s | I / No / 5,80 s | I / Sí / 16,38 s |
+| 24 | Pagos y Cobranzas | Multi | I / Sí / 8,76 s | I / No / 5,43 s | C / No / 13,96 s |
+| 25 | Pagos y Cobranzas | Multi | I / Sí / 9,72 s | I / No / 5,56 s | C / No / 11,84 s |
+| 26 | Campus Virtual y Aprendizaje | Multi | I / Sí / 9,54 s | I / Sí / 4,39 s | C / No / 11,72 s |
+| 27 | Biblioteca Virtual | Mono | I / Sí / 12,34 s | I / No / 4,55 s | P / No / 14,63 s |
+| 28 | Biblioteca Virtual | Mono | I / Sí / 11,68 s | I / No / 5,47 s | P / No / 16,46 s |
+| 29 | Campus Virtual y Aprendizaje | Mono | I / Sí / 9,68 s | I / Sí / 6,46 s | C / No / 13,52 s |
+| 30 | Normativa y Trámites | Mono | I / Sí / 12,28 s | I / Sí / 8,54 s | C / No / 11,46 s |
+| 31 | Matrícula y Registros | Mono | I / Sí / 9,05 s | P / No / 5,77 s | C / No / 13,43 s |
+| 32 | Matrícula y Registros | Mono | P / No / 8,56 s | I / Sí / 6,51 s | C / No / 11,36 s |
+| 33 | Campus Virtual y Aprendizaje | Multi | I / Sí / 11,81 s | I / Sí / 9,07 s | P / No / 12,07 s |
+| 34 | Biblioteca Virtual | Mono | I / Sí / 12,61 s | P / No / 6,76 s | I / Sí / 17,85 s |
+| 35 | Matrícula y Registros | Mono | I / Sí / 10,00 s | I / Sí / 7,39 s | P / No / 13,37 s |
+| 36 | Normativa y Trámites | Mono | I / Sí / 9,20 s | I / Sí / 6,48 s | C / No / 8,35 s |
+| 37 | Pagos y Cobranzas | Mono | I / Sí / 12,83 s | I / Sí / 9,25 s | C / No / 15,24 s |
+| 38 | Biblioteca Virtual | Mono | I / Sí / 11,64 s | I / Sí / 7,03 s | C / No / 12,33 s |
+| 39 | Campus Virtual y Aprendizaje | Mono | I / Sí / 10,29 s | I / Sí / 6,02 s | C / No / 12,77 s |
+| 40 | Campus Virtual y Aprendizaje | Mono | I / Sí / 12,00 s | I / Sí / 8,63 s | C / No / 11,30 s |
+| 41 | Pagos y Cobranzas | Mono | I / Sí / 10,55 s | I / No / 5,20 s | C / No / 8,39 s |
+| 42 | Campus Virtual y Aprendizaje | Mono | I / Sí / 10,35 s | P / No / 4,64 s | P / No / 9,80 s |
+| 43 | Campus Virtual y Aprendizaje | Mono | I / Sí / 13,85 s | I / Sí / 8,75 s | C / No / 13,73 s |
+| 44 | Matrícula y Registros | Mono | I / Sí / 11,78 s | I / No / 4,93 s | P / No / 12,96 s |
+| 45 | Biblioteca Virtual | Multi | I / Sí / 9,83 s | I / Sí / 4,78 s | C / No / 9,38 s |
+| 46 | Campus Virtual y Aprendizaje | Multi | I / Sí / 10,08 s | I / Sí / 6,85 s | C / No / 9,82 s |
+| 47 | Campus Virtual y Aprendizaje | Multi | I / Sí / 8,92 s | I / Sí / 4,50 s | C / No / 12,99 s |
+| 48 | Normativa y Trámites | Mono | I / Sí / 12,09 s | P / No / 4,84 s | C / No / 13,30 s |
+| 49 | Pagos y Cobranzas | Mono | I / Sí / 10,35 s | I / No / 3,46 s | C / No / 12,16 s |
+| 50 | Pagos y Cobranzas | Mono | I / Sí / 10,80 s | P / No / 6,27 s | P / No / 15,70 s |
+| Total | 5 módulos (N = 50) | 34 / 16 | 2,00% (48/50 aluc.; 11,28 s) | 11,00% (30/50 aluc.; 6,29 s) | 77,00% (4/50 aluc.; 12,46 s) |
+*Fuente:* Registros JSON auditados de `tanda_10` (`run_gemma4_finetuned.json`, `run_sipan_stair_rag.json`, `judge_evaluations_cache.json`) y `ablacion_zeroshot` (`run_gemini_zeroshot.json`, `ablation_judge_cache.json`). Códigos: V = veredicto (C = 1,0; P = 0,5; I = 0,0); Aluc. = alucinación explícita detectada; t = latencia total en segundos.
+
+**Tabla F2**  
+*Registro completo de evaluación ciega fuera de muestra caso por caso sobre el conjunto Held-Out (N = 25, juez gpt-6.2-astra)*
+
+| # | Módulo temático | Turno | Jac. / Cos. Dev | Gemma-4 FT (V / Aluc. / t) | Zero-Shot (V / Aluc. / t) | Sipán-STAIR RAG (V / Aluc. / t) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Matrícula y Registros | Mono | 0,081 / 0,7636 | I / Sí / 15,08 s | I / Sí / 8,40 s | C / No / 43,07 s |
+| 2 | Matrícula y Registros | Mono | 0,080 / 0,7801 | I / Sí / 13,82 s | I / No / 8,06 s | P / No / 12,59 s |
+| 3 | Matrícula y Registros | Multi | 0,161 / 0,8207 | P / No / 6,50 s | I / Sí / 6,42 s | P / No / 9,76 s |
+| 4 | Matrícula y Registros | Mono | 0,118 / 0,7376 | I / Sí / 17,17 s | I / Sí / 11,29 s | C / No / 9,20 s |
+| 5 | Matrícula y Registros | Multi | 0,116 / 0,7599 | I / Sí / 7,18 s | I / Sí / 4,55 s | C / No / 8,68 s |
+| 6 | Campus Virtual y Aprendizaje | Mono | 0,103 / 0,6829 | I / Sí / 11,10 s | C / No / 7,08 s | C / No / 9,64 s |
+| 7 | Campus Virtual y Aprendizaje | Mono | 0,136 / 0,8259 | I / Sí / 14,41 s | P / No / 7,39 s | P / No / 12,35 s |
+| 8 | Campus Virtual y Aprendizaje | Multi | 0,096 / 0,7875 | I / Sí / 7,72 s | I / Sí / 3,79 s | C / No / 9,09 s |
+| 9 | Campus Virtual y Aprendizaje | Mono | 0,238 / 0,7278 | I / Sí / 11,00 s | I / Sí / 6,87 s | P / No / 9,48 s |
+| 10 | Campus Virtual y Aprendizaje | Multi | 0,111 / 0,7348 | I / Sí / 10,69 s | I / Sí / 2,99 s | C / No / 8,25 s |
+| 11 | Pagos y Cobranzas | Mono | 0,207 / 0,7182 | I / Sí / 12,86 s | I / No / 4,71 s | C / No / 6,88 s |
+| 12 | Pagos y Cobranzas | Mono | 0,091 / 0,7798 | I / Sí / 13,85 s | I / No / 7,69 s | I / Sí / 7,30 s |
+| 13 | Pagos y Cobranzas | Mono | 0,087 / 0,7583 | I / Sí / 14,99 s | I / No / 3,35 s | I / Sí / 12,92 s |
+| 14 | Pagos y Cobranzas | Multi | 0,109 / 0,8055 | I / Sí / 11,06 s | I / No / 6,03 s | P / No / 10,55 s |
+| 15 | Pagos y Cobranzas | Mono | 0,067 / 0,7983 | I / Sí / 13,65 s | I / No / 5,43 s | I / Sí / 11,78 s |
+| 16 | Biblioteca Virtual | Mono | 0,135 / 0,7110 | I / Sí / 9,52 s | I / No / 3,30 s | I / Sí / 9,06 s |
+| 17 | Biblioteca Virtual | Mono | 0,125 / 0,7439 | I / Sí / 9,43 s | P / No / 4,51 s | C / No / 10,13 s |
+| 18 | Biblioteca Virtual | Multi | 0,174 / 0,7984 | I / Sí / 8,64 s | I / Sí / 2,95 s | C / No / 9,68 s |
+| 19 | Biblioteca Virtual | Mono | 0,081 / 0,7914 | I / Sí / 13,11 s | I / Sí / 7,35 s | C / No / 9,78 s |
+| 20 | Biblioteca Virtual | Multi | 0,196 / 0,7948 | I / Sí / 11,76 s | I / Sí / 5,20 s | P / No / 12,80 s |
+| 21 | Normativa y Trámites | Mono | 0,150 / 0,7621 | I / Sí / 18,29 s | I / Sí / 8,29 s | C / No / 11,75 s |
+| 22 | Normativa y Trámites | Mono | 0,109 / 0,7423 | I / Sí / 12,53 s | I / No / 4,72 s | P / No / 9,17 s |
+| 23 | Normativa y Trámites | Mono | 0,194 / 0,7592 | I / Sí / 15,29 s | I / No / 6,76 s | C / No / 39,83 s |
+| 24 | Normativa y Trámites | Multi | 0,109 / 0,7667 | I / Sí / 10,34 s | I / No / 7,82 s | C / No / 10,31 s |
+| 25 | Normativa y Trámites | Mono | 0,080 / 0,7422 | I / Sí / 11,61 s | I / No / 3,96 s | P / No / 11,78 s |
+| Total | 5 módulos (N = 25) | 17 / 8 | Máx. 0,238 / 0,8259 | 2,00% (24/25; 12,06 s) | 8,00% (11/25; 5,96 s) | 68,00% (4/25 aluc.; 12,63 s) |
+*Fuente:* Corrida única ciega sobre `heldout_ciego` (`run_gemma4_finetuned.json`, `run_gemini_zeroshot.json`, `run_sipan_stair_rag.json`, `heldout_judge_cache.json`) y auditoría de fuga semántica (`gemini-embedding-2`).
 
 ## Anexo G. Instrumento de Evaluación de Usabilidad (Cuestionario SUS)
 
