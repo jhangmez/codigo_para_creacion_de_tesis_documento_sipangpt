@@ -22,13 +22,19 @@ Dr. Ing. Juan Elías Villegas Cubas
 
 # APROBACIÓN DEL JURADO
 
+[Redacción correspondiente a APROBACIÓN DEL JURADO. Por completar antes de la entrega final con las firmas y nombres oficiales exactos según la Resolución Decanal N.° 749-2024: Presidente (Dr. Ing. Alberto Enrique Samillán Ayala), Secretario (MSc. Ing. Omar Wilton Saavedra Salazar), Vocal (MSc. Ing. Oscar Efraín Capuñay Uceda) y Asesor (Dr. Ing. Juan Elías Villegas Cubas).]
+
 ---
 
 # DEDICATORIA
 
+[Redacción correspondiente a DEDICATORIA. Por completar con la dedicatoria personal de ambos tesistas (Bach. Jhan Carlos Gómez Padilla y Bach. Anthony Guillermo Pantaleón Sirlopú) antes de la entrega final.]
+
 ---
 
 # AGRADECIMIENTOS
+
+[Redacción correspondiente a AGRADECIMIENTOS. Por completar con los agradecimientos a la Universidad Nacional Pedro Ruiz Gallo (UNPRG), al asesor Dr. Ing. Juan Elías Villegas Cubas, al personal de TI colaborador y a los participantes anónimos de la evaluación de usabilidad.]
 
 ---
 
@@ -1231,29 +1237,29 @@ Paralelamente, la auditoría documentó siete divergencias verificadas entre el 
 
 ### 4.5.5. Validación de usabilidad y satisfacción con usuarios finales (Escala SUS)
 
-[Redacción correspondiente a 4.5.5. Validación de usabilidad y satisfacción con usuarios finales (Escala SUS)]
+[Redacción correspondiente a 4.5.5. Validación de usabilidad y satisfacción con usuarios finales (Escala SUS). Guía obligatoria por completar tras el trabajo de campo en sipangpt.com: 1) Muestra y consentimiento: aplicar el instrumento completo del Anexo G a n = 15 a 30 usuarios reales (meta recomendada n = 20 a 25 entre estudiantes, egresados, docentes y personal de TI) bajo consentimiento informado anónimo conforme al D.S. N.° 016-2024-JUS tras ejecutar 3 tareas guiadas (Campus Virtual, Pagos/Matrícula y Normativa/Trámites). 2) Cálculo reproducible en Python: computar el puntaje individual mediante SUS_i = 2,5 × (suma de ítems impares (x - 1) + suma de ítems pares (5 - x)) (Brooke, 1996); reportar en tabla APA 7 y una o dos figuras a 300 DPI media, mediana, desviación estándar, mínimo, máximo, intervalo de confianza al 95%, subfactores de Usabilidad (8 ítems) y Facilidad de aprendizaje (ítems 4 y 10; Khan et al., 2025), junto con el porcentaje de satisfacción global y calidad informativa a partir de los ítems Likert 1 a 5 adaptados de Gelibolu (2026), Promsiri et al. (2025) y Yu et al. (2024) (claridad y utilidad de citas normativas, rapidez percibida, satisfacción global y disposición de uso futuro). 3) Confiabilidad interna: calcular el alfa de Cronbach (α) sobre los 10 ítems SUS invirtiendo previamente los 5 ítems pares (6 - x) antes del cálculo, contrastando con el rango 0,86 a 0,91 reportado en 2.2.1.4 (Khan et al., 2025; Mol et al., 2020). 4) Contraste inferencial contra baremo SUS = 68: aplicar prueba de normalidad Shapiro-Wilk; si p ≥ 0,05 ejecutar prueba t de Student unilateral de una muestra o, si p < 0,05, prueba de Wilcoxon de una muestra frente al umbral referencial de 68 puntos (Brooke, 1996; Lorincz et al., 2026). 5) Cierre editorial obligatorio: reemplazar los marcadores Z, X e Y en RESUMEN y ABSTRACT manteniendo exactamente 1 página por idioma e incorporar al Capítulo 8 en orden alfabético APA 7 cualquier nueva referencia estadística citada.]
 
 ### 4.5.6. Contrastación de las hipótesis de investigación
 
-[Redacción correspondiente a 4.5.6. Contrastación de las hipótesis de investigación]
+[Redacción correspondiente a 4.5.6. Contrastación de las hipótesis de investigación. Guía obligatoria por completar con script Python reproducible sobre los registros JSON de Dev (N = 50), Held-Out (N = 25) y la matriz de 4.5.5: 1) Hipótesis específica H1 (eficiencia temporal): ejecutar prueba unilateral de Wilcoxon de una muestra sobre las latencias de Sipán-STAIR RAG en Dev (N = 50; media 12,46 s; mediana 12,74 s; máximo 17,85 s) y Held-Out (N = 25; media 12,63 s; mediana 9,78 s; picos puntuales de 39,83 s y 43,07 s) frente al umbral objetivo de 60 s y al piso diagnóstico conservador de 300 s (5 min; p < 0,001), precisando explícitamente el alcance sobre consultas Tier-0/Tier-1 frente a los escalamientos humanos de 24 a 72 h. 2) Hipótesis específica H2 (exactitud fáctica y alucinaciones en Dev N = 50 y Held-Out N = 25): aplicar prueba pareada de rangos con signo de Wilcoxon sobre puntuaciones ordinales (0,0; 0,5; 1,0) reportando tamaño del efecto r = |Z| / raíz(N) al contrastar Sipán-STAIR frente a Gemma-4 LoRA y frente al Control Zero-Shot; aplicar prueba exacta de McNemar sobre tasas binarias pareadas de respuestas útiles (C+P) y alucinaciones explícitas; y calcular intervalos de confianza al 95% (Wilson para proporciones y bootstrap para exactitud ponderada), tratando los subgrupos modulares n = 5 del Held-Out con cautela exploratoria. 3) Hipótesis general: articular los resultados inferenciales de H1, H2 y la prueba SUS > 68 (4.5.5) en una tabla APA 7 síntesis de decisión estadística. 4) Limpieza obligatoria al cerrar Fase 4: retirar la frase provisional sobre apartados 4.5.5 y 4.5.6 reservados al final del segundo párrafo introductorio del Capítulo 4 y actualizar índices TOC y PAGEREF en Word.]
 
 ---
 
 # 5. DISCUSIÓN DE RESULTADOS
 
-[Redacción correspondiente a 5. DISCUSIÓN DE RESULTADOS]
+[Redacción correspondiente a 5. DISCUSIÓN DE RESULTADOS. Guía estructurada en cuatro bloques obligatorios tras cerrar 4.5.5 y 4.5.6: 1) Contraste técnico frente a antecedentes: discutir la ablación de tres vías (2,00% frente a 11,00% frente a 77,00% en Dev; 2,00% frente a 8,00% frente a 68,00% en Held-Out) y recuperación IR (DocRecall@8 = 100,00%; MRR@8 = 0,8708 a 0,9033; Article-Level Hit@8 = 92,86%; Full Recall@8 = 35,71%) frente a Hartono et al. (2025) sobre superioridad de RAG frente a QLoRA en Gemma 2B, Dahl et al. (2024) sobre alucinaciones Zero-Shot, Kumar et al. (2026) aclarando la adaptación heurística léxica frente al STAIR generativo diferenciable, Majri (2026), Neupane et al. (2024), Neumann et al. (2025; costo 1,65 USD por estudiante frente al TCO propio de 0,032 a 0,037 USD por consulta) y Anaya y Rodríguez (2026). 2) Contraste de latencia, usabilidad SUS y satisfacción: contrastar los resultados humanos de 4.5.5 y latencias medias (12,46 a 12,63 s) con Choque (2018; 81,875 SUS), Neupane et al. (2024; 67,75 SUS), Espinosa-Luna et al. (2023; 73,40 CUQ), Musayón (2023), Gelibolu (2026), Promsiri et al. (2025) y Yu et al. (2024). 3) Análisis crítico de ingeniería: documentar el desplome de Pagos y Cobranzas (79,17% en Dev a 30,00% en Held-Out con 60% de alucinaciones en #12, #13 y #15) como evidencia empírica del límite de heurísticas fijas calibradas en Dev (impulso +0,11 a tarifarios y expansión chunkIndex ± 1 que saturó hasta 5 de 8 ranuras con el Art. 27°) frente a un reranker neuronal cross-encoder; asimismo, sustentar el trade-off Green AI frente a rigor normativo explicando el descarte del nodo Edge paramétrico (~37,8 Wh con 96% de alucinaciones) y las prácticas de software sostenible conservadas en el VPS de 6,56 USD mensuales. 4) Subapartado de ocho Limitaciones Metodológicas explícitas: a) ausencia de la cuarta celda factorial 2×2 (Gemma-4 local acoplado a Sipán-STAIR RAG) y de línea base Naive/Flat RAG; b) ausencia de ablación aislada de la poda ToC activada frente a desactivada; c) desbalance intra-documento por heurísticas fijas (saturación del Art. 27°); d) opacidad energética de APIs comerciales en la nube (black-box emissions; Schwartz et al., 2020) junto a ausencia de telemetría directa con powermetrics y Time-to-First-Token (TTFT); e) sesgo benigno del consenso coautor en la meta-evaluación de 4.5.4 (sin evaluadores externos ni personal de TI), ausencia de panel externo en preguntas Held-Out y cautela exploratoria en subgrupos modulares con n = 5; f) línea base diagnóstica sustentada en una entrevista cualitativa sin bitácoras internas de tickets (D.S. N.° 016-2024-JUS) ni medición empírica de tasa de desvío real (deflection rate) al operar en modo solo lectura; g) tasa de error o circularidad no auditada píxel a píxel en los 39 casos restantes de Dev y 350 diálogos de Train frente a los manuales PDF nativos; y h) índice vectorial Float32Array en RAM diseñado para una sola instancia VPS, precisando que escalar a múltiples réplicas concurrentes exigiría activar consultas nativas pgvector HNSW para evitar duplicación de memoria e invalidación de caché distribuida.]
 
 ---
 
 # 6. CONCLUSIONES
 
-[Redacción correspondiente a 6. CONCLUSIONES]
+[Redacción correspondiente a 6. CONCLUSIONES. Por completar tras cerrar Cap. 4 y Cap. 5 redactando exactamente 1 conclusión general y 5 conclusiones específicas en correspondencia 1-a-1 con los cinco Objetivos Específicos de la Resolución Decanal N.° 749-2024 (OE1: corpus de 13 manuales y 400 diálogos ShareGPT/ChatML sin PII; OE2: contraste empírico LoRA vs. Zero-Shot vs. Sipán-STAIR en Dev N = 50 y Held-Out N = 25; OE3: plataforma web contenerizada e índice híbrido en RAM; OE4: contrastación inferencial H1/H2, recuperación IR y TCO productivo; OE5: usabilidad SUS, alfa de Cronbach y satisfacción reportados en 4.5.5), respaldando cada conclusión exclusivamente con cifras definitivas verificadas.]
 
 ---
 
 # 7. RECOMENDACIONES
 
-[Redacción correspondiente a 7. RECOMENDACIONES]
+[Redacción correspondiente a 7. RECOMENDACIONES. Por completar formulando seis recomendaciones técnicas y metodológicas derivadas directamente de las limitaciones del Capítulo 5: 1) sustituir heurísticas fijas por un reranker neuronal cross-encoder y desacoplar tablas tarifarias (Art. 27°) del articulado jurídico normativo; 2) ejecutar un diseño factorial 2×2 completo acoplando Gemma-4 local al motor Sipán-STAIR RAG e incluir una línea base Naive/Flat RAG para validar soberanía y Green AI; 3) ejecutar una ablación controlada de la poda ToC activada frente a desactivada para cuantificar su aporte causal aislado; 4) migrar desde JSONB/RAM hacia columnas vector(3072) con índices HNSW nativos en pgvector cuando el acervo supere decenas de miles de fragmentos o el despliegue requiera múltiples réplicas horizontales concurrentes; 5) replicar la meta-evaluación ciega con al menos dos anotadores externos independientes (incluido personal de TI), auditar una muestra ampliada del corpus de entrenamiento contra PDF nativos e instrumentar telemetría directa de TTFT, powermetrics y tasa real de desvío (deflection rate); y 6) integrar a futuro la derivación controlada de incidencias transaccionales Tier-2 y Tier-3 hacia la mesa de ayuda institucional.]
 
 ---
 
@@ -1745,7 +1751,7 @@ El presente anexo expone el registro pormenorizado caso por caso de las dos bate
 
 ## Anexo G. Instrumento de Evaluación de Usabilidad (Cuestionario SUS)
 
-[Redacción correspondiente a Anexo G. Instrumento de Evaluación de Usabilidad (Cuestionario SUS)]
+[Redacción correspondiente a Anexo G. Instrumento de Evaluación de Usabilidad (Cuestionario SUS). Por completar adjuntando la transcripción limpia y anónima del instrumento aplicado en campo: 1) consentimiento informado breve anónimo conforme al D.S. N.° 016-2024-JUS (sin nombres, códigos institucionales ni correos); 2) selector de perfil general no identificable (estudiante, egresado, docente o personal de TI); 3) las 3 tareas guiadas ejecutadas en sipangpt.com alineadas a 3.5.2.d (Campus Virtual, Pagos/Matrícula y Normativa/Trámites); 4) los 10 ítems estándar de la Escala SUS en formato Likert de 1 a 5 (5 ítems impares positivos y 5 ítems pares negativos; Brooke, 1996); y 5) de 3 a 4 ítems Likert de satisfacción y calidad informativa adaptados de Gelibolu (2026), Promsiri et al. (2025) y Yu et al. (2024) más 1 pregunta abierta opcional de mejora, verificando al cierre 0 ocurrencias residuales de marcadores en corchetes o filtraciones institucionales.]
 
 
 ## Anexo H. Guía de entrevista diagnóstica aplicada al personal de operaciones de TI
