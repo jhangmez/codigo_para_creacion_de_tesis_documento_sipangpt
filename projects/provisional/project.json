@@ -1,0 +1,47 @@
+{
+  "id": "provisional",
+  "name": "Proyecto de Tesis V2 (Código Provisional)",
+  "status": "in_progress",
+  "type": "informe_final",
+  "university": "Universidad Nacional Pedro Ruiz Gallo (UNPRG)",
+  "faculty": "Facultad de Ingeniería Civil, de Sistemas y Arquitectura (FICSA)",
+  "school": "Ingeniería de Sistemas",
+  "code": "PROVISIONAL",
+  "title": "Asistente conversacional basado en recuperación jerárquica híbrida contrastado con ajuste fino local para soporte de TI en una universidad privada de Lambayeque",
+  "authors": [
+    "Gomez Padilla, Jhan Carlos",
+    "Pantaleón Sirlopú, Anthony Guillermo"
+  ],
+  "advisor": "[Por asignar]",
+  "documents": {
+    "docx": "TESIS_FINAL_PROVISIONAL_GOMEZ_PANTALEON.docx",
+    "markdown": "TESIS.md",
+    "figures_dir": "figures",
+    "anteproyecto_docx": "anteproyecto/PROYECTO_DE_INVESTIGACION_PROVISIONAL.docx",
+    "anteproyecto_markdown": "anteproyecto/PROYECTO_DE_INVESTIGACION_PROVISIONAL.md"
+  },
+  "onedrive": {
+    "sync_enabled": false,
+    "filename": "TESIS_FINAL_PROVISIONAL_GOMEZ_PANTALEON.docx",
+    "subfolders": [
+      "Documentos",
+      "Documents",
+      ""
+    ]
+  },
+  "formatting": {
+    "page_size": "A4",
+    "margins_cm": {
+      "left": 3.5,
+      "right": 2.5,
+      "top": 2.5,
+      "bottom": 2.5
+    },
+    "printable_width_dxa": 8504,
+    "font_family": "Times New Roman",
+    "font_size_pt": 12,
+    "line_spacing": 1.5,
+    "citation_style": "APA 7"
+  },
+  "notes": "Proyecto V2 con identificador y carpeta provisionales hasta que la Unidad de Investigación FICSA-UNPRG asigne el código oficial definitivo en SELGESTIUN."
+}

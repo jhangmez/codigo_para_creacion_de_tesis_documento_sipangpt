@@ -1,0 +1,33 @@
+{
+  "fecha_texto": "Lambayeque, 06 de diciembre de 2026",
+  "fecha_corta": "06/12/2026",
+  "fecha_inicio": "06 de diciembre de 2026",
+  "fecha_termino": "06 de junio de 2027",
+  "anio_oficial": "Año de la Esperanza y el Fortalecimiento de la Democracia",
+  "codigo_proyecto_solicitud": "[CÓDIGO PROVISIONAL]",
+  "condicion": "bachiller",
+  "asesor_nombre": "",
+  "numero_constancia": "",
+  "director_ui_nombre": "",
+  "lugar_proyecto": "Universidad privada de la región Lambayeque (área de operaciones de TI)",
+  "autores": [
+    {
+      "slug_archivo": "GOMEZ_PADILLA",
+      "nombre_completo": "Gomez Padilla Jhan Carlos",
+      "nombre_constancia": "GOMEZ PADILLA, JHAN CARLOS",
+      "dni": "00000000",
+      "codigo_universitario": "000000X",
+      "telefono": "900000000",
+      "correo": "usuario1@unprg.edu.pe"
+    },
+    {
+      "slug_archivo": "PANTALEON_SIRLOPU",
+      "nombre_completo": "Pantaleón Sirlopú Anthony Guillermo",
+      "nombre_constancia": "PANTALEON SIRLOPU, ANTHONY GUILLERMO",
+      "dni": "00000000",
+      "codigo_universitario": "000000Y",
+      "telefono": "900000000",
+      "correo": "usuario2@unprg.edu.pe"
+    }
+  ]
+}
