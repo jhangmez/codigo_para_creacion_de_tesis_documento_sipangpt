@@ -1,0 +1,45 @@
+{
+  "id": "ISV24025",
+  "name": "SipánGPT — Proyecto Legacy (IS_V_2024_025)",
+  "status": "legacy",
+  "type": "informe_final",
+  "university": "Universidad Nacional Pedro Ruiz Gallo (UNPRG)",
+  "faculty": "Facultad de Ingeniería Civil, de Sistemas y Arquitectura (FICSA)",
+  "school": "Ingeniería de Sistemas",
+  "code": "IS_V_2024_025",
+  "title": "Chatbot basado en Transformers como asistente en las operaciones de TI en una universidad privada en la región Lambayeque",
+  "authors": [
+    "Gómez Padilla, Jhan Carlos",
+    "Pantaleón Sirlopú, Anthony Guillermo"
+  ],
+  "advisor": "Villegas Cubas, Juan Elías",
+  "documents": {
+    "docx": "TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx",
+    "markdown": "TESIS.md",
+    "figures_dir": "figures"
+  },
+  "onedrive": {
+    "sync_enabled": true,
+    "filename": "TESIS_FINAL_IS_V_2024_025_GOMEZ_PANTALEON.docx",
+    "subfolders": [
+      "Documentos",
+      "Documents",
+      ""
+    ]
+  },
+  "formatting": {
+    "page_size": "A4",
+    "margins_cm": {
+      "left": 3.5,
+      "right": 2.5,
+      "top": 2.5,
+      "bottom": 2.5
+    },
+    "printable_width_dxa": 8504,
+    "font_family": "Times New Roman",
+    "font_size_pt": 12,
+    "line_spacing": 1.5,
+    "citation_style": "APA 7"
+  },
+  "notes": "Proyecto original iniciado en octubre de 2024 (IS_V_2024_025 / ISV24025). Archivado como referencia histórica tras solicitud de baja administrativa para iniciar un nuevo proyecto de tesis (provisional)."
+}

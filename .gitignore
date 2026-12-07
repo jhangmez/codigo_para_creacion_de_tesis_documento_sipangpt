@@ -57,12 +57,17 @@ $RECYCLE.BIN/
 *.msp
 *.lnk
 
-# Word temporary and lock files
+# Word temporary, backup and exported PDF files
 ~$*.docx
 *.tmp
 *.bak
 *.backup.docx
+*.pdf
 *.log
+
+# Project outgoing folders and local personal data (PII)
+**/archivos_a_enviar/
+*.local.json
 
 # Secrets, API Keys and Credentials (STRICT)
 .env
